@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0a">
+  <meta name="description" content="손끝의 움직임이 지형이 되고, 잠시 머문 흔적은 다시 모래가 된다. 살아 있는 언어의 키네틱 모래 연구.">
+  <title>살아 있는 언어 — 모래의 기억</title>
+  <style>@font-face{font-family:Pretendard;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;color:#d2cdc1;background:#090a0a;font-synthesis:none}*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}button:focus-visible,canvas:focus-visible{outline:1px solid #e1cfaa;outline-offset:5px}#artwork{height:100svh;min-height:360px;position:relative;overflow:hidden}#sand{width:100%;height:100%;display:block;touch-action:none;outline:none}header{position:absolute;top:42px;left:48px;right:48px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .8s}.identity h1{font-size:23px;font-weight:300;letter-spacing:.17em;margin:0}.identity p{font-size:10px;letter-spacing:.38em;margin:12px 0;color:#8b887e}.chapter{text-align:right;padding-top:2px}.chapter span{font-size:14px;font-weight:300;letter-spacing:.13em}.chapter small{display:block;margin-top:12px;font-size:10px;letter-spacing:.21em;color:#77776f}.margin-note{position:absolute;left:48px;top:45%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.14em;font-weight:300;color:#797a71;pointer-events:none;transition:opacity 1s}#arrival{position:absolute;top:45%;left:0;right:0;text-align:center;pointer-events:none;animation:arrive 7s both;text-shadow:0 2px 28px #000}#arrival p{font-weight:300;font-size:30px;letter-spacing:.13em}#arrival span{font-size:13px;color:#bbb5a8;letter-spacing:.12em}@keyframes arrive{0%{opacity:0;transform:translateY(10px)}20%,45%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}footer{position:absolute;bottom:26px;left:48px;right:48px;pointer-events:none;transition:opacity .8s}.interaction{display:flex;align-items:center;flex-direction:column;gap:17px}.interaction>p{font-size:13px;font-weight:300;letter-spacing:.06em;margin:0;color:#a8a395;text-shadow:0 1px 8px #000}.tools{display:flex;gap:8px;pointer-events:auto;padding:5px 7px;background:#111210a6;border:1px solid #44423766;border-radius:4px;backdrop-filter:blur(16px)}.tools button{display:flex;align-items:center;gap:10px;padding:11px 17px;color:#898b81;transition:background .3s,color .3s;min-height:44px;border-radius:2px;font-size:14px}.tools button:hover{color:#e4dfd0}.tools button[aria-pressed=true]{background:#35362c94;color:#e3d9c3}.tools svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.tools kbd{font:10px Pretendard,sans-serif;opacity:.5;margin-left:6px}.bottom-line{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:12px;color:#777a70}.bottom-line>div{display:flex;align-items:center;gap:13px;pointer-events:auto}.bottom-line button{font-size:12px;padding:8px 0}.bottom-line button:hover{color:#ded8ca}.separator{opacity:.45}#help{position:absolute;right:38px;bottom:87px;width:355px;padding:28px;background:#121511f2;border:1px solid #4b4e3d;backdrop-filter:blur(24px);box-shadow:0 10px 80px #0008}#help h2{font-size:19px;font-weight:400;letter-spacing:.03em;margin:6px 0 22px}#help p{font-size:14px;line-height:1.85;color:#b6b7aa}#help .hint{font-size:12px;color:#959b8d}#closeHelp{float:right;font-size:12px;color:#a4ab9d}dl{display:grid;grid-template-columns:50px 1fr;font-size:13px;row-gap:15px;margin:24px 0}dt{color:#dfd6bd}dd{margin:0;line-height:1.5;color:#b4b6a7}#error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090a0a;padding:30px;text-align:center}#error[hidden],#help[hidden]{display:none}#error p{max-width:500px;line-height:1.8}#error button{padding:12px 24px;border:1px solid #666}.quiet header,.quiet footer,.quiet .margin-note{opacity:0;pointer-events:none}.quiet footer button,.quiet .tools{pointer-events:none}body:not(.quiet).working .margin-note{opacity:.35}
+@media(max-width:700px){header{left:24px;right:24px;top:27px}.identity h1{font-size:20px}.identity p,.chapter small{font-size:9px}.chapter span{font-size:12px}.margin-note{display:none}footer{left:20px;right:20px;bottom:15px}.bottom-line{font-size:10px;align-items:flex-end;gap:10px}.bottom-line>div{gap:9px}.bottom-line button{font-size:11px}.tools{gap:3px}.tools button{padding:10px 13px;gap:8px}.tools kbd{display:none}#help{right:20px;left:20px;width:auto;bottom:80px}#arrival p{font-size:24px}.interaction>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#arrival{display:none}*{transition:none!important}}
+.camera-select-label{display:block;font-size:14px;margin-top:20px;margin-bottom:8px}#cameraSelect{width:100%;padding:12px 32px 12px 12px;font:inherit;font-size:14px;background:#20231a;color:#ddd7c5;border:1px solid #626550;border-radius:2px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23bbb8a8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.camera-secondary{font-size:12px!important;margin-right:14px;text-decoration:underline;text-underline-offset:4px}#cameraConsent button:disabled{opacity:.4;cursor:default}#cameraConsent{max-height:calc(100svh - 40px);overflow:auto}
+#cameraConsent{max-width:440px;width:calc(100% - 40px);padding:32px;background:#141610;color:#d5cfbf;border:1px solid #555746;border-radius:3px;box-shadow:0 20px 100px #000b}#cameraConsent::backdrop{background:#0009;backdrop-filter:blur(8px)}#cameraConsent h2{font-weight:300;font-size:23px;line-height:1.5;margin:0 0 20px}#cameraConsent p{font-size:15px;line-height:1.9}#cameraConsent .camera-detail{font-size:13px;color:#a9ad9e}#cameraConsent>div{display:flex;justify-content:flex-end;gap:18px;margin-top:26px}#cameraConsent button{min-height:44px;font-size:14px}#cameraStart{border-bottom:1px solid #c5bc9f}#cameraButton[aria-pressed=true]{color:#d7caab}#state{max-width:45%;line-height:1.6}#cameraPreview{position:absolute;left:48px;bottom:95px;width:160px;height:120px;opacity:0;pointer-events:none;overflow:hidden;border:1px solid #44483a;background:#111;transition:opacity .4s}#cameraPreview.visible{opacity:1}#handVideo{display:block;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}#cameraPreview>span{position:absolute;bottom:5px;left:8px;font-size:10px;text-shadow:0 1px 4px #000}.preview-control{display:flex;align-items:center;gap:8px;font-size:13px;color:#bcc2b2}.preview-control input{accent-color:#a99d78}#help{max-height:calc(100svh - 130px);overflow:auto}@media(max-width:700px){.bottom-line{flex-direction:column;align-items:center;margin-top:14px;gap:2px}#state{max-width:100%;text-align:center}#cameraPreview{left:18px;bottom:160px;width:120px;height:90px}.bottom-line>div{gap:12px}}
+
+.camera-version{display:block;color:#929783;font-size:11px;letter-spacing:.04em;margin-bottom:12px}
+
+/* Stage 4 — time capsule view */
+.interaction{transition:opacity 1.2s}.capsule-view .interaction{opacity:0;pointer-events:none}.capsule-view .interaction .tools{pointer-events:none}
+#capsuleButton[aria-pressed=true]{color:#d7caab}
+#capsuleLabel{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .7s;max-width:260px;text-shadow:0 1px 14px #000,0 0 3px #000}
+#capsuleLabel.visible{opacity:1}
+#capsuleLabel h3{margin:0;font-weight:300;font-size:26px;letter-spacing:.14em;color:#ece3cf}
+#capsuleLabel .phase{margin:8px 0 0;font-size:11px;letter-spacing:.16em;color:#a59d89}
+#capsuleLabel .meaning{margin:8px 0 0;font-size:12px;line-height:1.7;color:#b9b2a1}#capsuleLabel .meaning:empty{display:none}
+#capsuleLabel svg{display:block;width:120px;height:28px;margin-top:10px;overflow:visible}#capsuleLabel polyline{fill:none;stroke:#d9c59a;stroke-width:.8;stroke-linejoin:round;opacity:.85}
+#capsuleCursor{--p:0;position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s;
+ background:conic-gradient(#e4d3ab calc(var(--p)*360deg),#e4d3ab22 0);-webkit-mask:radial-gradient(circle,transparent 12px,#000 12.5px,#000 13.5px,transparent 14px);mask:radial-gradient(circle,transparent 12px,#000 12.5px,#000 13.5px,transparent 14px)}
+#capsuleCursor.visible{opacity:.9}#capsuleCursor[data-mode=close]{background:conic-gradient(#c9a57a calc(var(--p)*360deg),#c9a57a33 0)}
+@media(max-width:700px){#capsuleLabel h3{font-size:21px}}
+.capsule-view .bottom-line{text-shadow:0 1px 10px #000,0 0 2px #000}
+#capsuleLabel{padding:16px 22px 18px;margin:-16px 0 0 -22px;background:radial-gradient(ellipse 70% 60% at 35% 50%,#08090ae6 0%,#08090a99 55%,#08090a00 100%);border-radius:40px}
+#capsuleLabel.flip{text-align:right}#capsuleLabel.flip svg{margin-left:auto}
+
+/* Stage 4.1 — visitor capsules */
+#plantComposer{background:transparent;border:0;padding:0;color:#e6dcc6;max-width:560px;width:calc(100% - 48px);overflow:visible}
+#plantComposer::backdrop{background:radial-gradient(ellipse at 50% 45%,#050606cc,#050606ee);backdrop-filter:blur(3px)}
+#plantForm{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.plant-kicker{margin:0;font-size:11px;letter-spacing:.38em;color:#8d887a}
+#plantForm input{width:100%;background:transparent;border:0;border-bottom:1px solid #5d5a4c;color:#efe6d2;font:inherit;text-align:center;padding:10px 4px;outline:none;transition:border-color .4s}
+#plantForm input:focus{border-bottom-color:#cdb88c}
+#plantTerm{font-size:34px;font-weight:300;letter-spacing:.16em}
+#plantMemory{font-size:15px;font-weight:300;letter-spacing:.04em;color:#c9c0ac!important}
+#plantForm input::placeholder{color:#5f5d53}
+.plant-note{margin:0;font-size:11px;letter-spacing:.06em;color:#7f7c70;min-height:1.4em}.plant-note.error{color:#d2a77c}
+.plant-actions{display:flex;gap:30px;margin-top:6px}.plant-actions button{font-size:13px;color:#9c988b;padding:10px 2px;min-height:44px}.plant-actions button:hover{color:#ede3cd}
+#plantNext{color:#e2d5b6;border-bottom:1px solid #b8a57c}
+.plant-clear{font-size:11px!important;color:#8b8a80;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+#plantButton[aria-pressed=true]{color:#d7caab}
+.planting .interaction{opacity:0;pointer-events:none}.planting .interaction .tools{pointer-events:none}
+
+/* The cinematic and the interactive work share the same canvas. */
+#arrival[hidden], #openingSkip[hidden] { display: none; }
+.opening-active header, .opening-active footer { visibility: hidden; }
+.opening-landed header, .opening-landed #guidance, .opening-landed #state { visibility: hidden; }
+#openingSkip {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(19px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 12px;
+  color: #a29b88;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+#openingSkip span { margin-left: .6em; opacity: .6; }
+#openingSkip:hover, #openingSkip:focus-visible { color: #dfd7c3; }
+
+#inkPrompt[hidden],.ink-replay[hidden],#inkPreview[hidden],#inkTransfer[hidden]{display:none!important}
+#inkPrompt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:4px 10px 4px 14px;background:#12120ff0;border:1px solid #393527;color:#ded0ad;font-size:13px;pointer-events:auto}
+#inkPrompt button{min-height:38px;color:#f0dfbb}
+#inkPrompt button:last-child{color:#a49a83}
+#inkTransfer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#inkTransfer path{fill:none;stroke:#e0bd7b;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.45 3.2}
+#capsuleLabel .ink-replay,#inkPreview{width:min(180px,40vw);height:96px}
+#inkPreview{display:block;margin:8px auto}
+.ink-replay path,#inkPreview path{fill:none;stroke:#e1c89f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.bottom-line>div{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+#previewToggle{white-space:nowrap}
+@media(max-width:700px){.bottom-line>div{justify-content:center}}
+</style>
+</head>
+<body>
+  <main id="artwork" aria-label="살아 있는 언어, 키네틱 모래 공간">
+    <canvas id="sand" tabindex="0" aria-label="모래 조형 화면. 누른 채 움직여 조형하세요. 키보드는 방향키로 위치 이동, 스페이스로 조형, 1·2·3으로 도구 선택."></canvas>
+    <header><div class="identity"><p>LIVING LANGUAGE</p></div><div class="chapter"><small>KINETIC STUDY</small></div></header>
+    <div id="arrival" aria-hidden="true" hidden><p>움직임이 머문 자리.</p><span>모래를 천천히 쓸어보세요</span></div>
+    <button id="openingSkip" type="button" hidden>건너뛰기 <span aria-hidden="true">Esc</span></button>
+    <footer>
+      <div class="interaction">
+        <div id="inkPrompt" hidden><span>이 손글씨를 캡슐에 담을까요?</span><button id="inkSave" type="button">담기</button><button id="inkDiscard" type="button">새 글씨</button></div><p id="guidance" aria-live="polite">누른 채 움직여 모래를 쓸어보세요</p>
+        <div class="tools" role="group" aria-label="모래 조형 도구">
+          <button data-mode="sweep" aria-pressed="true" title="쓸기 (1)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10c5-6 15 6 20 0M4 15c5-6 15 6 20 0M4 20c5-6 15 6 20 0"/></svg><span>쓸기</span><kbd>1</kbd></button>
+          <button data-mode="gather" aria-pressed="false" title="모으기 (2)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22c6 0 6-16 11-16s5 16 11 16M7 22h14"/></svg><span>모으기</span><kbd>2</kbd></button>
+          <button data-mode="draw" aria-pressed="false" title="손글씨 (3)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21C22 24 1 9 19 6M17 4l5 1-2 5"/></svg><span>손글씨</span><kbd>3</kbd></button>
+        </div>
+      </div>
+      <div class="bottom-line"><span id="state" role="status">순간의 지형 · 4단계 연구</span><div><button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button><span class="separator">/</span><button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button><span class="separator">/</span><button id="cameraButton" aria-pressed="false">손으로 참여</button><span id="previewSeparator" class="separator" hidden>/</span><button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
+    </footer>
+    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 묻힌 자리를 쓸어내면 다시 드러납니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
+    <svg id="inkTransfer" aria-hidden="true" hidden></svg>
+    <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
+    <div id="capsuleCursor" aria-hidden="true"></div>
+    <dialog id="plantComposer" aria-labelledby="plantTitle"><form method="dialog" id="plantForm" autocomplete="off">
+      <p id="plantTitle" class="plant-kicker">모래에 묻을 말</p>
+      <input id="plantTerm" name="term" maxlength="24" placeholder="남기고 싶은 말" aria-label="묻을 말, 12자까지">
+      <input id="plantMemory" name="memory" maxlength="120" placeholder="그 말에 담긴 기억 한 줄 (선택)" aria-label="기억 한 줄, 80자까지">
+      <svg id="inkPreview" aria-label="모래에 쓴 손글씨" hidden></svg>
+      <p id="plantNote" class="plant-note" role="status">이 기기의 브라우저에만 보관됩니다 · 서버로 보내지 않습니다</p>
+      <div class="plant-actions"><button type="button" id="plantCancel">그만두기</button><button type="submit" id="plantNext">묻을 자리 고르기</button></div>
+    </form></dialog>
+    <div id="cameraPreview" aria-hidden="true"><video id="handVideo" playsinline muted></video><span>이 기기에서 처리 중</span></div>
+    <dialog id="cameraConsent" aria-labelledby="cameraTitle"><h2 id="cameraTitle">손으로 모래를 움직여보세요</h2><p>손바닥은 쓸기, 주먹은 모으기,<br>검지는 새기기로 이어집니다.</p><p class="camera-detail">허용하면 카메라를 켭니다. 영상은 브라우저에서 처리하며 이 작품은 영상을 저장하거나 서버로 전송하지 않습니다. 손 인식 프로그램과 모델을 내려받기 위해 인터넷 연결이 필요합니다. 마이크는 사용하지 않습니다.</p><label class="camera-select-label" for="cameraSelect">연결할 카메라</label><select id="cameraSelect"><option value="">카메라 목록 확인 중</option></select><p id="cameraNote" class="camera-detail" role="status"></p><small class="camera-version">카메라 연결 v0.3.2</small><button id="cameraRefresh" class="camera-secondary">목록 새로고침</button><button id="cameraUnlock" class="camera-secondary" hidden>권한 허용 후 이름 확인</button><div><button id="cameraCancel">마우스로 계속</button><button id="cameraStart" disabled>카메라 켜기</button></div></dialog>
+    <div id="error" role="alert" hidden><h2>모래 공간을 열지 못했어요</h2><p id="errorMessage"></p><button onclick="location.reload()">다시 열기</button></div>
+  </main>
+  <script type="module">
+window.__LIVING_WORDS__={
+ "meta": {
+  "generated": "2026-11-21",
+  "now": 2026,
+  "rules": {
+   "birth": 0.1,
+   "death": 0.1,
+   "settle": 0.4
+  }
+ },
+ "RAW": [
+  [
+   "엽기",
+   1999,
+   2001,
+   2018,
+   "d"
+  ],
+  [
+   "캡숑",
+   1997,
+   2005,
+   2010,
+   "d"
+  ],
+  [
+   "빵터짐",
+   2010,
+   2012,
+   2020,
+   "d",
+   "빵터"
+  ],
+  [
+   "즐",
+   1999,
+   2005,
+   2027,
+   "p"
+  ],
+  [
+   "OTL",
+   2004,
+   2006,
+   2040,
+   "p"
+  ],
+  [
+   "멘붕",
+   2011,
+   2012,
+   2021,
+   "d"
+  ],
+  [
+   "빡침",
+   2012,
+   2026,
+   null,
+   "s",
+   "빡치"
+  ],
+  [
+   "킹받네",
+   2018,
+   2022,
+   2025,
+   "d",
+   "킹받"
+  ],
+  [
+   "캡",
+   1991,
+   1998,
+   null,
+   "s"
+  ],
+  [
+   "짱",
+   2000,
+   2014,
+   null,
+   "s"
+  ],
+  [
+   "쩐다",
+   2007,
+   2009,
+   2018,
+   "d"
+  ],
+  [
+   "넘사벽",
+   2010,
+   2012,
+   2036,
+   "p"
+  ],
+  [
+   "찢었다",
+   2020,
+   2022,
+   2027,
+   "p",
+   "찢었"
+  ],
+  [
+   "폼 미쳤다",
+   2021,
+   2023,
+   2027,
+   "p",
+   "폼 미쳤"
+  ],
+  [
+   "방가방가",
+   2000,
+   2002,
+   2016,
+   "d",
+   "방가"
+  ],
+  [
+   "하이루",
+   1996,
+   2003,
+   2027,
+   "p"
+  ],
+  [
+   "안냐세여",
+   1995,
+   2001,
+   2007,
+   "d",
+   "안냐"
+  ],
+  [
+   "ㅎㅇ",
+   2007,
+   2025,
+   null,
+   "s"
+  ],
+  [
+   "안뇽",
+   2011,
+   2026,
+   null,
+   "s"
+  ],
+  [
+   "허걱",
+   2000,
+   2001,
+   2027,
+   "p"
+  ],
+  [
+   "헐",
+   2005,
+   2026,
+   null,
+   "s"
+  ],
+  [
+   "대박",
+   2000,
+   2014,
+   null,
+   "s"
+  ],
+  [
+   "실화냐",
+   2016,
+   2017,
+   2032,
+   "p",
+   "실화"
+  ],
+  [
+   "레전드",
+   2011,
+   2025,
+   null,
+   "s"
+  ],
+  [
+   "완전",
+   1995,
+   2014,
+   null,
+   "s"
+  ],
+  [
+   "ㄹㅇ",
+   2010,
+   2026,
+   null,
+   "s"
+  ],
+  [
+   "찐",
+   2011,
+   2026,
+   null,
+   "s"
+  ],
+  [
+   "안습",
+   2006,
+   2012,
+   2016,
+   "d"
+  ],
+  [
+   "지못미",
+   2011,
+   2015,
+   2027,
+   "p"
+  ],
+  [
+   "광광 우럭따",
+   2014,
+   2016,
+   2019,
+   "d",
+   "우럭따"
+  ],
+  [
+   "따봉",
+   1990,
+   2023,
+   null,
+   "s"
+  ],
+  [
+   "완소",
+   2009,
+   2012,
+   2025,
+   "d"
+  ],
+  [
+   "ㅇㅈ",
+   2009,
+   2012,
+   null,
+   "s"
+  ],
+  [
+   "럭키비키",
+   2023,
+   2024,
+   2027,
+   "p"
+  ],
+  [
+   "칭구",
+   1997,
+   2025,
+   null,
+   "s"
+  ],
+  [
+   "절친",
+   2007,
+   2014,
+   2042,
+   "p"
+  ],
+  [
+   "베프",
+   2010,
+   2016,
+   null,
+   "s"
+  ],
+  [
+   "찐친",
+   2021,
+   2026,
+   2032,
+   "p"
+  ],
+  [
+   "꿀맛",
+   2005,
+   2007,
+   2012,
+   "d"
+  ],
+  [
+   "존맛",
+   2014,
+   2018,
+   2034,
+   "p"
+  ],
+  [
+   "JMT",
+   2017,
+   2019,
+   2043,
+   "p"
+  ],
+  [
+   "맛도리",
+   2021,
+   2025,
+   2031,
+   "p"
+  ],
+  [
+   "빡세게",
+   2008,
+   2026,
+   null,
+   "s",
+   "빡세"
+  ],
+  [
+   "열공",
+   2005,
+   2010,
+   null,
+   "s"
+  ],
+  [
+   "노오력",
+   2014,
+   2015,
+   2018,
+   "d"
+  ],
+  [
+   "갓생",
+   2021,
+   2023,
+   2035,
+   "p"
+  ],
+  [
+   "중꺾마",
+   2021,
+   2023,
+   2027,
+   "p"
+  ],
+  [
+   "꽃미남",
+   2002,
+   2012,
+   2018,
+   "d"
+  ],
+  [
+   "얼짱",
+   2003,
+   2011,
+   2019,
+   "d"
+  ],
+  [
+   "훈남",
+   2009,
+   2012,
+   2027,
+   "p"
+  ],
+  [
+   "존잘",
+   2013,
+   2023,
+   2046,
+   "p"
+  ],
+  [
+   "얼굴 천재",
+   2018,
+   2022,
+   2037,
+   "p"
+  ],
+  [
+   "어쩔티비",
+   2020,
+   2022,
+   2027,
+   "p",
+   "어쩔"
+  ]
+ ]
+};
+// Deterministic, fixed-step heightfield. No DOM/WebGL dependency.
+const SIZE=14;
+class SandField {
+  constructor(n=160){this.n=n;this.base=new Float32Array(n*n);this.height=new Float32Array(n*n);this.velocity=new Float32Array(n*n);this.next=new Float32Array(n*n);this.sculpt=new Float32Array(n*n);this.time=0;this.cut=new Float32Array(n*n);this.ridge=new Float32Array(n*n);this.textureData=new Float32Array(n*n*2);this.reset();}
+  reset(){const n=this.n;for(let z=0;z<n;z++)for(let x=0;x<n;x++){
+    const u=(x/(n-1)-.5)*SIZE,v=(z/(n-1)-.5)*SIZE;
+    const envelope=Math.exp(-.014*(u*u+v*v));
+    const dunes=.33*Math.sin(u*.61+v*.34)+.21*Math.sin(v*.83-u*.29)+.09*Math.cos(u*1.32+v*.72);
+    const ripples=.035*Math.sin(u*13+v*3+2*Math.sin(v*.71)+dunes*7);
+    this.base[z*n+x]=.1+(dunes+ripples)*envelope;
+  }this.height.set(this.base);this.velocity.fill(0);this.next.fill(0);this.sculpt.fill(0);this.clearEngraving();}
+  sample(x,z,heights=this.height,engraving=heights===this.height){
+    const n=this.n;
+    const u=Math.max(0,Math.min(n-1.001,(x/SIZE+.5)*(n-1)));
+    const v=Math.max(0,Math.min(n-1.001,(z/SIZE+.5)*(n-1)));
+    const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*n+i;
+    const read=index=>heights[index]+(engraving?this.ridge[index]*(1-this.cut[index])-.24*this.cut[index]:0);
+    return (read(k)*(1-a)+read(k+1)*a)*(1-b)+(read(k+n)*(1-a)+read(k+n+1)*a)*b;
+  }
+  clearEngraving(){this.cut.fill(0);this.ridge.fill(0);}
+  engrave(x0,z0,x1,z1){
+    if(!Number.isFinite(x0+z0+x1+z1))return;
+    const n=this.n,cell=SIZE/(n-1),limit=.36;
+    const grid=value=>(value+SIZE/2)/cell;
+    const dx=x1-x0,dz=z1-z0,length2=dx*dx+dz*dz;
+    const startX=Math.max(1,Math.floor(grid(Math.min(x0,x1)-limit)));
+    const endX=Math.min(n-2,Math.ceil(grid(Math.max(x0,x1)+limit)));
+    const startZ=Math.max(1,Math.floor(grid(Math.min(z0,z1)-limit)));
+    const endZ=Math.min(n-2,Math.ceil(grid(Math.max(z0,z1)+limit)));
+    for(let j=startZ;j<=endZ;j++)for(let i=startX;i<=endX;i++){
+      const px=i*cell-SIZE/2-x0,pz=j*cell-SIZE/2-z0;
+      const t=length2?Math.max(0,Math.min(1,(px*dx+pz*dz)/length2)):0;
+      const d=Math.hypot(px-t*dx,pz-t*dz);
+      if(d>=limit)continue;
+      const k=j*n+i;
+      const groove=Math.max(0,1-(d/.18)**2)**2;
+      const edge=Math.max(0,1-((d-.215)/.106)**2)**2;
+      const clumps=.58+.42*(.5+.5*Math.sin(i*34.13+j*71.71));
+      this.cut[k]=Math.max(this.cut[k],groove);
+      this.ridge[k]=Math.max(this.ridge[k],edge*.14*clumps);
+    }
+  }
+  renderHeights(){
+    for(let i=0;i<this.height.length;i++){
+      this.textureData[i*2]=this.height[i]+this.ridge[i]*(1-this.cut[i])-.24*this.cut[i];
+      this.textureData[i*2+1]=this.cut[i];
+    }
+    return this.textureData;
+  }
+  brush(x,z,mode,speed=0,dt=1/60){
+    if(!Number.isFinite(x+z+speed+dt))return;
+    const n=this.n,r=mode==='draw'?.19:mode==='gather'?.68:.8;
+    const cx=(x/SIZE+.5)*(n-1),cz=(z/SIZE+.5)*(n-1),extent=Math.ceil(r*3*(n-1)/SIZE);
+    const strength=Math.min(1,Math.max(0,dt)*60),boost=1+Math.min(speed,12)*.045;
+    for(let j=Math.max(1,Math.floor(cz-extent));j<Math.min(n-1,cz+extent);j++)for(let i=Math.max(1,Math.floor(cx-extent));i<Math.min(n-1,cx+extent);i++){
+      const dx=(i-cx)*SIZE/(n-1),dz=(j-cz)*SIZE/(n-1),q=(dx*dx+dz*dz)/(r*r),core=Math.exp(-q*2),rim=Math.exp(-q*.55)*.275;
+      const k=j*n+i;const sign=mode==='gather'?1:-1;
+      const amount=(core-rim)*sign*(mode==='draw'?.027:.016)*strength*boost;
+      this.sculpt[k]=Math.max(-1,Math.min(1.65,this.sculpt[k]+amount));
+      this.velocity[k]+=(core-rim)*sign*.002*strength*boost;
+    }
+  }
+  step(){const n=this.n;for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){
+    const k=j*n+i,h=this.height[k]-this.base[k],lap=(this.height[k-1]-this.base[k-1])+(this.height[k+1]-this.base[k+1])+(this.height[k-n]-this.base[k-n])+(this.height[k+n]-this.base[k+n])-4*h;
+    this.sculpt[k]*=.99972;
+    const v=(this.velocity[k]+lap*.19+(this.sculpt[k]-h)*.024)*.91;
+    this.next[k]=Math.max(-1.8,Math.min(2.4,this.height[k]+v));this.velocity[k]=v;
+  }for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++)this.height[j*n+i]=this.next[j*n+i];this.time+=1/60;}
+}
+
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function cameraBasis(eye,target){const forward=norm(sub(target,eye)),right=norm(cross(forward,[0,1,0])),up=cross(right,forward);return {forward,right,up};}
+function view(eye,target){const {forward:f,right:r,up:u}=cameraBasis(eye,target);return new Float32Array([r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,eye),-dot(u,eye),dot(f,eye),1]);}
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]);}
+function ray(ndcX,ndcY,eye,target,fov,aspect){const b=cameraBasis(eye,target),s=Math.tan(fov/2);return norm(b.forward.map((v,i)=>v+b.right[i]*ndcX*s*aspect+b.up[i]*ndcY*s));}
+
+const openingGroundGLSL = `
+float openingGround(vec2 p,float natural,float time){
+  float spread=smoothstep(16.7,25.6,time);
+  float settle=smoothstep(23.6,29.4,time);
+  float deposits=0.;
+  vec4 landTimes=vec4(17.,15.3,13.7,12.1);
+  for(int i=0;i<4;i++){
+    vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(1.4,2.3);
+    deposits+=exp(-dot(d,d))*.19*smoothstep(landTimes[i],landTimes[i]+1.6,time);
+  }
+  float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
+  float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
+  return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
+}
+`;
+
+const common=`
+precision highp float;
+uniform sampler2D uHeight;
+uniform float uGrid;
+vec2 sandAt(vec2 p){return texture(uHeight,clamp((p/14.+.5)*(1.-1./uGrid)+.5/uGrid,vec2(.5/uGrid),vec2(1.-.5/uGrid))).rg;}
+float heightAt(vec2 p){return sandAt(p).r;}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+float edge(vec2 p){return 1.-smoothstep(.68,1.,length(p/vec2(6.6,5.5)));}
+`;
+const surfaceVertex=`#version 300 es
+${common}
+in vec2 aPosition;
+uniform mat4 uView,uProjection;
+uniform float uOpening;
+${openingGroundGLSL}
+float surfaceHeight(vec2 p){ return uOpening<0.?heightAt(p):openingGround(p,heightAt(p),uOpening); }
+out vec3 vPosition;out vec3 vNormal;
+void main(){vec2 p=aPosition;float e=14./(uGrid-1.);float h=surfaceHeight(p);vPosition=vec3(p.x,h,p.y);vNormal=normalize(vec3(surfaceHeight(p-vec2(e,0))-surfaceHeight(p+vec2(e,0)),2.*e,surfaceHeight(p-vec2(0,e))-surfaceHeight(p+vec2(0,e))));gl_Position=uProjection*uView*vec4(vPosition,1.);}
+`;
+const surfaceFragment=`#version 300 es
+${common}
+in vec3 vPosition;in vec3 vNormal;
+uniform vec3 uEye;uniform vec2 uBrush;uniform float uRadius,uActive;
+uniform vec4 uCapsule,uCapsuleGlow;
+uniform float uOpening;
+out vec4 color;
+void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
+ vec3 n=normalize(vNormal);float grains=hash(floor(p*470.));float micro=hash(floor(p*980.));
+ n=normalize(n+vec3((grains-.5)*.19,0.,(micro-.5)*.19));
+ vec3 l=normalize(vec3(-.8,.55,-.45)),r=normalize(vec3(.5,.3,.8));
+ float diffuse=max(0.,dot(n,l));float rim=max(0.,dot(n,r));
+ float shadow=1.;for(int i=1;i<=6;i++){float t=float(i)*.2;float blocker=heightAt(p+l.xz*t)-vPosition.y-l.y*t;shadow*=1.-clamp(blocker*1.3,0.,.17);}
+ float ao=clamp(.95+vPosition.y*.13,.65,1.);
+ vec3 sand=mix(vec3(.31,.275,.21),vec3(.61,.55,.43),grains*.62+micro*.12);
+ vec3 c=sand*(.18+diffuse*1.45*shadow+rim*.13)*ao;
+ vec3 hv=normalize(l+normalize(uEye-vPosition));float sparkle=pow(max(dot(n,hv),0.),60.)*step(.982,grains)*.26;
+ c+=vec3(.76,.67,.45)*sparkle;
+ if(uOpening<0.)c*=1.-sandAt(p).g*(.42+.13*micro);
+ // Stage 4: soft cast shadow of the time capsule (light from -x,-z) and the warm pool of released light.
+ vec2 cs=p-uCapsule.xy;float along=clamp(dot(cs,vec2(.872,.49)),0.,uCapsule.z);float cd=length(cs-vec2(.872,.49)*along);
+ c*=1.-uCapsule.w*exp(-pow(cd/.36,2.))*(1.-.55*along/max(uCapsule.z,.001))-uCapsule.w*.35*exp(-pow(length(cs)/.5,2.));
+ c+=vec3(.62,.5,.32)*uCapsuleGlow.w*exp(-pow(length(p-uCapsuleGlow.xy)/uCapsuleGlow.z,2.));
+ float dist=length(p-uBrush);float ring=(1.-smoothstep(.012,.03,abs(dist-uRadius)))*uActive;
+ c+=ring*vec3(.15,.135,.10);
+ c=mix(vec3(.035,.039,.038),c,mask);
+ c=pow(max(c,vec3(0.)),vec3(.86));
+ if(uOpening>=0.){
+   float radius=length(p/vec2(6.6,5.5));
+   float sandFront=mix(.12,1.38,smoothstep(16.9,25.5,uOpening));
+   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(16.7,22.4,uOpening);
+   float pools=0.;
+   vec4 poolTimes=vec4(17.,15.3,13.7,12.1);
+   for(int i=0;i<4;i++){
+     vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(.95,1.6);
+     pools=max(pools,exp(-dot(d,d))*.32*smoothstep(poolTimes[i],poolTimes[i]+1.9,uOpening));
+   }
+   c=mix(vec3(.043,.047,.046)*smoothstep(25.,29.7,uOpening),c,max(exposed,pools));
+ }
+ color=vec4(c,1.);
+}
+`;
+const grainVertex=`#version 300 es
+${common}
+in vec3 aPosition;
+uniform mat4 uView,uProjection;
+uniform vec4 uBursts[12];
+uniform vec2 uDirections[12];
+uniform float uTime,uDpr;
+uniform float uOpening;
+out float vLight;out float vAlpha;
+void main(){vec2 p=aPosition.xz;float seed=aPosition.y;float lift=0.;vec2 drift=vec2(0.);
+ for(int i=0;i<12;i++){vec4 b=uBursts[i];float age=uTime-b.z;float d=length(p-b.xy);float affect=(1.-smoothstep(.1,1.1,d))*b.w;
+ if(age>0.&&age<1.8&&affect>.01){float duration=.7+seed*.8;float t=age/duration;float flight=max(0.,4.*t*(1.-t));lift+=flight*affect*(.2+seed*.55);drift+=uDirections[i]*age*affect*.17+normalize(p-b.xy+vec2(.001))*.22*flight*affect;}}
+ vec3 pos=vec3(p.x+drift.x,heightAt(p)+.012+lift,p.y+drift.y);
+ vec4 mv=uView*vec4(pos,1.);gl_Position=uProjection*mv;
+ gl_PointSize=clamp((1.+seed*.7)*uDpr*13./(-mv.z),.65,3.3);
+ vLight=.48+seed*.52+lift*.13;vAlpha=edge(pos.xz)*(.32+seed*.5)*(uOpening<0.?1.:smoothstep(24.2,29.75,uOpening));
+}
+`;
+const grainFragment=`#version 300 es
+precision highp float;in float vLight;in float vAlpha;out vec4 color;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=(1.-smoothstep(.2,.5,d))*vAlpha;color=vec4(vec3(.71,.64,.49)*vLight,a);}
+`;
+
+// Geometric gesture classification and filtering; independent from camera/DOM.
+const handDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,(a.z??0)-(b.z??0));
+const handClamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+function classifyHand(landmarks){
+  if(!Array.isArray(landmarks)||landmarks.length!==21||landmarks.some(p=>!p||!Number.isFinite(p.x+p.y+(p.z??0))))return null;
+  const palm=handDistance(landmarks[0],landmarks[9]);
+  if(palm<.035||palm>.6)return null;
+  const extended=[5,9,13,17].map(mcp=>{
+    const a=landmarks[mcp],b=landmarks[mcp+1],c=landmarks[mcp+3],w=landmarks[0];
+    const ab=[a.x-b.x,a.y-b.y,(a.z??0)-(b.z??0)],cb=[c.x-b.x,c.y-b.y,(c.z??0)-(b.z??0)];
+    const cosine=ab.reduce((sum,v,i)=>sum+v*cb[i],0)/(Math.hypot(...ab)*Math.hypot(...cb)+1e-8);
+    return cosine<-.65&&handDistance(c,w)>handDistance(b,w)*1.12;
+  });
+  const count=extended.filter(Boolean).length;
+  if(count>=3)return 'sweep';
+  if(extended[0]&&count===1)return 'draw';
+  if(count===0){
+    // Require all fingertips near their MCPs; ambiguous side poses are neutral.
+    const curled=[5,9,13,17].every(mcp=>handDistance(landmarks[mcp+3],landmarks[mcp])<palm*.85);
+    if(curled)return 'gather';
+  }
+  return null;
+}
+
+class HandInputFilter {
+  constructor(){this.reset();}
+  reset(){this.candidate=null;this.mode=null;this.since=0;this.last=0;this.position=null;this.motion=false;}
+  update(landmarks,now){
+    const next=classifyHand(landmarks);
+    if(!next){this.reset();return null;}
+    if(now-this.last>240&&this.last)this.reset();
+    if(next!==this.candidate){this.candidate=next;this.since=now;}
+    // Release immediately during transitions; only commit after a stable dwell.
+    if(next!==this.mode&&now-this.since>=180){this.mode=next;this.position=null;this.motion=false;}
+    const ready=next===this.mode;
+    const anchor=next==='draw'?landmarks[8]:{
+      x:(landmarks[0].x+landmarks[5].x+landmarks[9].x+landmarks[17].x)/4,
+      y:(landmarks[0].y+landmarks[5].y+landmarks[9].y+landmarks[17].y)/4
+    };
+    // Use the central camera region; mirrored horizontally like a mirror.
+    const x=handClamp((1-anchor.x-.16)/.68,0,1),y=handClamp((anchor.y-.16)/.68,0,1);
+    const dt=handClamp((now-this.last)/1000,.001,.12);this.last=now;
+    let speed=0;
+    if(!this.position)this.position={x,y};
+    else {const alpha=1-Math.exp(-dt/.065),px=this.position.x,py=this.position.y;
+      this.position.x+=(x-px)*alpha;this.position.y+=(y-py)*alpha;
+      speed=Math.hypot(this.position.x-px,this.position.y-py)/dt;
+    }
+    if(this.motion&&speed<.035)this.motion=false;
+    else if(!this.motion&&speed>.065)this.motion=true;
+    return {x:this.position.x,y:this.position.y,mode:this.mode,ready,active:ready&&(next==='gather'||this.motion),speed};
+  }
+}
+
+function cameraErrorMessage(error,phase='장치 연결'){
+  const code=error?.name||'Error',constraint=error?.constraint||'브라우저가 항목을 제공하지 않음';
+  if(code==='OverconstrainedError')return `${phase} 실패 · ${code} · 조건: ${constraint}. 카메라 목록을 새로고침해 다시 선택해주세요.`;
+  const messages={OverconstrainedError:'선택한 카메라에 연결하지 못했어요. 카메라 목록에서 다시 선택해주세요.',NotAllowedError:'카메라 권한이 허용되지 않았어요. 마우스로 계속 참여할 수 있어요.',NotFoundError:'연결된 카메라를 찾지 못했어요. 마우스로 계속 참여할 수 있어요.',NotReadableError:'다른 앱이 카메라를 사용 중이거나 장치에 접근할 수 없어요.',SecurityError:'카메라는 localhost 또는 HTTPS에서 열어주세요.',TimeoutError:'카메라 또는 손 모델 준비가 지연됐어요. 연결을 확인한 뒤 다시 시도해주세요.'};
+  return `${phase} · ${code}: ${messages[code]||'손 인식을 준비하지 못했어요. 인터넷 연결을 확인하거나 마우스로 참여해주세요.'}`;
+}
+
+
+function handWithTimeout(promise,ms,dispose=()=>{}){
+  let expired=false,timer;
+  return new Promise((resolve,reject)=>{
+    timer=setTimeout(()=>{expired=true;const error=new Error('Timed out');error.name='TimeoutError';reject(error);},ms);
+    Promise.resolve(promise).then(value=>{if(expired){dispose(value);return;}clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);if(!expired)reject(error);});
+  });
+}
+const stopHandStream=stream=>stream?.getTracks().forEach(track=>track.stop());
+
+function preferredHandCamera(devices){
+  return devices.find(device=>device.kind==='videoinput'&&device.deviceId&&
+    !/iphone|ipad|continuity|desk\s*view|아이폰|연속성|데스크\s*뷰/i.test(device.label)&&
+    /facetime|built[ -]?in|integrated|internal|macbook|내장/i.test(device.label))?.deviceId??'';
+}
+
+// Open the chosen camera at its native format; do not impose an FPS ceiling.
+// An expired deviceId can be refreshed only when the exact same label is unique.
+async function openSelectedHandCamera({deviceId,label='',getMedia,enumerate=async()=>[],isCurrent=()=>true}){
+  const request=id=>handWithTimeout(getMedia({video:{deviceId:{exact:id}},audio:false}),30000,stopHandStream);
+  try{return await request(deviceId);}
+  catch(error){
+    if(error.name!=='OverconstrainedError'||(error.constraint&&error.constraint!=='deviceId')||!label||!isCurrent())throw error;
+    let devices;try{devices=await enumerate();}catch{throw error;}
+    if(!isCurrent())throw error;
+    const same=devices.filter(d=>d.kind==='videoinput'&&d.label===label&&d.deviceId);
+    if(same.length!==1||same[0].deviceId===deviceId)throw error;
+    return await request(same[0].deviceId);
+  }
+}
+
+async function loadHandDetector(){
+  // Pin JS and WASM to the same published release. Loaded only on opt-in.
+  const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const {FilesetResolver,HandLandmarker}=await import(base+'/vision_bundle.mjs');
+  const vision=await FilesetResolver.forVisionTasks(base+'/wasm');
+  const options={runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.65,minHandPresenceConfidence:.65,minTrackingConfidence:.65,
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'}};
+  try{return await HandLandmarker.createFromOptions(vision,options);}
+  catch{options.baseOptions.delegate='CPU';return await HandLandmarker.createFromOptions(vision,options);}
+}
+
+class HandCamera {
+  constructor({video,onState=()=>{},onSample=()=>{},getMedia,enumerate,loadDetector=loadHandDetector,raf,caf,clock}={}){
+    this.video=video;this.onState=onState;this.onSample=onSample;
+    this.getMedia=getMedia??(constraints=>navigator.mediaDevices.getUserMedia(constraints));
+    this.enumerate=enumerate??(()=>navigator.mediaDevices.enumerateDevices());
+    this.loadDetector=loadDetector;this.raf=raf??(fn=>requestAnimationFrame(fn));this.caf=caf??(id=>cancelAnimationFrame(id));this.clock=clock??(()=>performance.now());
+    this.filter=new HandInputFilter();this.session=0;this.state='off';this.stream=null;this.detector=null;this.frame=null;this.lastVideo=-1;this.lastInference=-Infinity;this.lastSeen=0;this.period=50;
+  }
+  emit(state,message){this.state=state;this.onState(state,message);}
+  async start({deviceId,label=''}={}){
+    if(this.state==='starting'||this.state==='running')return;
+    if(!deviceId){this.emit('error','연결할 카메라를 먼저 선택해주세요.');return;}
+    const token=++this.session;let phase='장치 연결';this.lastError=null;this.emit('starting','카메라 권한을 허용해주세요');
+    try{
+      const stream=await openSelectedHandCamera({deviceId,label,getMedia:this.getMedia,enumerate:this.enumerate,isCurrent:()=>token===this.session});
+      if(token!==this.session){stopHandStream(stream);return;}
+      this.stream=stream;this.video.srcObject=stream;
+      stream.getVideoTracks().forEach(track=>track.addEventListener('ended',()=>{if(this.stream===stream)this.stop('카메라 연결이 종료됐어요. 마우스로 참여해주세요.');},{once:true}));
+      phase='영상 재생';await handWithTimeout(this.video.play(),10000);
+      if(token!==this.session)return;
+      phase='손 모델 준비';this.emit('starting','손 인식 모델을 불러오는 중 · 다시 누르면 취소');
+      const detector=await handWithTimeout(this.loadDetector(),40000,d=>d.close());
+      if(token!==this.session){detector.close();return;}
+      this.detector=detector;this.filter.reset();this.lastVideo=-1;this.lastInference=-Infinity;this.lastSeen=0;this.period=50;
+      this.emit('running','손바닥을 카메라 앞에 보여주세요');
+      this.frame=this.raf(now=>this.tick(now,token));
+    }catch(error){if(token!==this.session)return;this.lastError={phase,name:error?.name||'Error',constraint:error?.constraint||'',message:error?.message||''};this.stop();this.emit('error',cameraErrorMessage(error,phase));}
+  }
+  stop(message='마우스로 참여할 수 있어요'){
+    ++this.session;if(this.frame!==null)this.caf(this.frame);this.frame=null;
+    const stream=this.stream;this.stream=null;stopHandStream(stream);
+    this.video.pause();this.video.srcObject=null;
+    if(this.detector){try{this.detector.close();}catch{}this.detector=null;}
+    this.filter.reset();this.onSample(null);this.emit('off',message);
+  }
+  tick(now,token){
+    if(token!==this.session||this.state!=='running')return;
+    try{
+      if(this.video.readyState>=2&&this.video.currentTime!==this.lastVideo&&now-this.lastInference>=this.period){
+        this.lastVideo=this.video.currentTime;this.lastInference=now;
+        const began=this.clock();const result=this.detector.detectForVideo(this.video,now);
+        // Synchronous inference runs at 10–20Hz, independent of drawing frequency.
+        this.period=Math.max(50,Math.min(100,(this.clock()-began)*2.5));
+        const sample=this.filter.update(result.landmarks?.[0],now);
+        if(sample)this.lastSeen=now;
+        this.onSample(sample);
+      }else if(now-this.lastInference>220){this.filter.reset();this.onSample(null);}
+      this.frame=this.raf(next=>this.tick(next,token));
+    }catch(error){this.stop();this.emit('error','손 추적이 중단됐어요. 마우스로 계속하거나 카메라를 다시 켜주세요.');}
+  }
+}
+
+// Read-only adapter for the word lifecycle data produced by analyze.py (words.json).
+// The exact schema of the original file is not yet confirmed, so the adapter accepts
+// several common shapes and never invents values: missing fields stay null.
+const wordNumber=v=>{const n=typeof v==='string'?Number(v.replace(/,/g,'')):v;return Number.isFinite(n)?n:null;};
+const wordYear=v=>{if(v==null)return null;if(typeof v==='number')return v>1900&&v<2200?v:null;const m=String(v).match(/(19|20)\d\d/);return m?Number(m[0]):null;};
+const WORD_PHASES={
+  birth:'birth',born:'birth',emerging:'birth',new:'birth','탄생':'birth','등장':'birth',
+  rising:'rising',rise:'rising',growth:'rising',spreading:'rising',spread:'rising','확산':'rising','상승':'rising','성장':'rising',
+  peak:'peak',top:'peak',popular:'peak','정점':'peak','전성기':'peak','유행':'peak',
+  declining:'declining',decline:'declining',falling:'declining','쇠퇴':'declining','하락':'declining',
+  dead:'faded',extinct:'faded',faded:'faded',obsolete:'faded',vanished:'faded','소멸':'faded','사라짐':'faded','사어':'faded',
+  settled:'settled',standard:'settled',established:'settled',stable:'settled','정착':'settled','표준어':'settled','안착':'settled'
+};
+const PHASE_LABEL={birth:'탄생',rising:'확산',peak:'정점',declining:'쇠퇴',faded:'소멸',settled:'정착',user:'나의 말'};
+function wordSeries(item){
+  const raw=item.series??item.observations??item.timeline??item.counts??item.values??item.trend??item.monthly??item.yearly??null;
+  if(!raw)return [];
+  let points=[];
+  if(Array.isArray(raw))points=raw.map((p,i)=>{
+    if(typeof p==='number'||typeof p==='string')return {date:null,value:wordNumber(p)};
+    if(Array.isArray(p))return {date:p[0],value:wordNumber(p[1])};
+    return {date:p.date??p.t??p.period??p.month??p.year??null,value:wordNumber(p.value??p.v??p.count??p.ratio??p.score)};
+  });
+  else if(typeof raw==='object')points=Object.entries(raw).map(([date,value])=>({date,value:wordNumber(value)}));
+  return points.filter(p=>p.value!==null);
+}
+function wordPhaseFromSeries(series){
+  // Derived only from observed values; labelled as derived in the UI.
+  if(series.length<3)return null;
+  const values=series.map(p=>p.value),peak=Math.max(...values);if(!(peak>0))return null;
+  const peakAt=values.indexOf(peak),last=values[values.length-1]/peak,position=peakAt/(values.length-1);
+  if(last<.08)return 'faded';
+  if(position>.9)return last>.85?'peak':'rising';
+  if(last>.75)return 'peak';
+  return 'declining';
+}
+// analyze.py output: {meta:{now,rules}, RAW:[[term,birth,peak,death|null,'d'|'p'|'s',searchKey?]]}
+// d = 소멸(관측), p = 소멸 예측(death는 모델 추정 연도), s = 정착(death 없음).
+function wordsFromRaw(raw){
+  const now=wordNumber(raw.meta?.now)??new Date().getFullYear();
+  return raw.RAW.map((row,index)=>{
+    if(!Array.isArray(row)||!row[0])return null;
+    const [term,birth,peak,death,code,key]=row,b=wordYear(birth),p=wordYear(peak),d=wordYear(death);
+    const predicted=code==='p'&&d!==null&&d>now;
+    const phase=code==='s'?'settled':code==='d'||(code==='p'&&!predicted)?'faded':code==='p'?'declining':null;
+    const vitality=phase==='faded'?0:predicted&&p!==null&&d>p?Math.max(0,Math.min(1,(d-now)/(d-p))):null;
+    return {id:String(index),term:String(term),series:[],phase,phaseDerived:false,meaning:null,born:b,peakYear:p,deathYear:d,deathPredicted:predicted,searchKey:key??null,vitality,intensity:null,source:'raw'};
+  }).filter(Boolean);
+}
+function normalizeWords(raw){
+  if(raw&&Array.isArray(raw.RAW))return wordsFromRaw(raw);
+  let list=raw;
+  if(list&&!Array.isArray(list)&&typeof list==='object'){
+    list=list.words??list.data??list.items??list.terms??Object.entries(list).map(([term,v])=>typeof v==='object'&&v?{term,...v}:{term,value:v});
+  }
+  if(!Array.isArray(list))return [];
+  return list.map((item,index)=>{
+    if(typeof item==='string')item={term:item};
+    if(!item||typeof item!=='object')return null;
+    const term=String(item.term??item.word??item.name??item.keyword??item['단어']??'').trim();
+    if(!term)return null;
+    const series=wordSeries(item);
+    const values=series.map(p=>p.value),peak=values.length?Math.max(...values):null;
+    const statusRaw=String(item.status??item.stage??item.phase??item.lifecycle??item['상태']??item['단계']??'').trim().toLowerCase();
+    const given=WORD_PHASES[statusRaw]??null;
+    const derived=given?null:wordPhaseFromSeries(series);
+    return {
+      id:String(item.id??index),term,series,
+      phase:given??derived,phaseDerived:!given&&!!derived,
+      meaning:item.meaning??item.definition??item.desc??item.description??item['뜻']??null,
+      born:wordYear(item.firstObservedAt??item.first_seen??item.birth??item.born??item.start??item.year??series.find(p=>peak>0&&p.value>=peak*.05)?.date),
+      peakYear:wordYear(item.peakObservedAt??item.peak_at??item.peak??(peak!==null?series[values.indexOf(peak)]?.date:null)),
+      vitality:peak>0?values[values.length-1]/peak:null,
+      intensity:wordNumber(item.peakValue??item.peak_value)??peak
+    };
+  }).filter(Boolean);
+}
+async function loadWords(){
+  if(typeof window!=='undefined'&&window.__LIVING_WORDS__)return normalizeWords(window.__LIVING_WORDS__);
+  try{const response=await fetch('./data/words.json',{cache:'no-store'});if(!response.ok)return [];return normalizeWords(await response.json());}
+  catch{return [];}
+}
+
+const INK_LIMIT = 1400;
+const STROKE_LIMIT = 90;
+const INK_IDLE_MS = 1500;
+const svgNS = 'http://www.w3.org/2000/svg';
+
+function cleanHandwriting(strokes) {
+  if (!Array.isArray(strokes)) return [];
+  let remaining = INK_LIMIT;
+  const clean = [];
+  for (const stroke of strokes.slice(0, STROKE_LIMIT)) {
+    if (!Array.isArray(stroke) || !remaining) continue;
+    const points = stroke.slice(0, remaining)
+      .filter(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 7 && Math.abs(p[1]) <= 7)
+      .map(([x,z]) => [Math.round(x*1000)/1000,Math.round(z*1000)/1000]);
+    if (points.length) clean.push(points);
+    remaining -= points.length;
+  }
+  return clean;
+}
+
+class SandWriting {
+  constructor() { this.clear(); }
+  clear() { this.strokes = []; this.stroke = null; this.size = 0; this.finishedAt = Infinity; }
+  end(now) {
+    if (!this.stroke) return;
+    this.stroke = null;
+    this.finishedAt = now;
+  }
+  add(x,z) {
+    const previous = this.stroke?.at(-1);
+    if (previous && Math.hypot(x-previous[0],z-previous[1]) < .024) return false;
+    if (this.size >= INK_LIMIT || (!this.stroke && this.strokes.length >= STROKE_LIMIT)) return false;
+    if (!this.stroke) { this.stroke = []; this.strokes.push(this.stroke); }
+    this.stroke.push([x,z]); this.size++;
+    return true;
+  }
+  ready(now) { return this.size > 0 && !this.stroke && now-this.finishedAt >= INK_IDLE_MS; }
+}
+
+function paintWriting(svg, strokes, {width=180,height=96,project=null,replay=false}={}) {
+  svg.replaceChildren();
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  const source = project ? strokes.map(stroke=>stroke.map(project).filter(Boolean)) : strokes;
+  const points = source.flat();
+  if (!points.length) return;
+  const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2, cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const scale=project?1:Math.min((width-14)/Math.max(.1,Math.max(...xs)-Math.min(...xs)),(height-14)/Math.max(.1,Math.max(...ys)-Math.min(...ys)));
+  const group=document.createElementNS(svgNS,'g');
+  svg.append(group);
+  let delay=0;
+  for (const stroke of source) {
+    if(!stroke.length)continue;
+    const path=document.createElementNS(svgNS,'path');
+    const commands=stroke.map(([x,y],i)=>`${i?'L':'M'}${((x-cx)*scale+(project?cx:width/2)).toFixed(2)},${((y-cy)*scale+(project?cy:height/2)).toFixed(2)}`);
+    if(stroke.length===1)commands.push('l.1,0');
+    path.setAttribute('d',commands.join(' '));
+    group.append(path);
+    if(replay && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof path.animate==='function'){
+      const length=Math.max(1,path.getTotalLength());
+      const duration=Math.min(900,1400*stroke.length/points.length+65);
+      path.style.strokeDasharray=String(length);
+      path.animate([{strokeDashoffset:length},{strokeDashoffset:0}],{delay,duration,fill:'both'});
+      delay+=duration;
+    }
+  }
+  return {group,cx,cy};
+}
+
+// Visitor-planted capsules. Stored only in this browser (localStorage); the store object
+// is the single seam to replace with a server API later. No network, no personal data.
+const PLANT_KEY='living-language.planted.v1';
+const PLANT_LIMIT=60;
+const PLANT_TERM_MAX=12,PLANT_MEMORY_MAX=80;
+const plantClean=v=>String(v??'').replace(/[\t\n\r]/g,' ').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim();
+
+function validatePlant(term,memory=''){
+  const t=plantClean(term),m=plantClean(memory);
+  if(!t)return {ok:false,error:'남길 말을 적어주세요'};
+  if([...t].length>PLANT_TERM_MAX)return {ok:false,error:`말은 ${PLANT_TERM_MAX}자까지 묻을 수 있어요`};
+  if([...m].length>PLANT_MEMORY_MAX)return {ok:false,error:`기억은 ${PLANT_MEMORY_MAX}자까지 적을 수 있어요`};
+  return {ok:true,term:t,memory:m};
+}
+function plantValid(r){return r&&typeof r==='object'&&typeof r.id==='string'&&validatePlant(r.term,r.memory).ok&&Number.isFinite(r.x)&&Number.isFinite(r.z)&&!Number.isNaN(Date.parse(r.createdAt));}
+
+class PlantStore {
+  constructor(storage=(()=>{try{return globalThis.localStorage??null;}catch{return null;}})()){this.storage=storage;this.persistent=!!storage;this.items=this.read();}
+  read(){
+    if(!this.storage)return [];
+    try{const list=JSON.parse(this.storage.getItem(PLANT_KEY)||'[]');return Array.isArray(list)?list.filter(plantValid).slice(-PLANT_LIMIT).map(record=>{const handwriting=cleanHandwriting(record.handwriting);return handwriting.length?{...record,handwriting}:record;}):[];}
+    catch{return [];}
+  }
+  write(){if(!this.storage){this.persistent=false;return false;}try{this.storage.setItem(PLANT_KEY,JSON.stringify(this.items));this.persistent=true;return true;}catch{this.persistent=false;return false;}}
+  get full(){return this.items.length>=PLANT_LIMIT;}
+  add({term,memory,x,z,handwriting,now=new Date()}){
+    const strokes=cleanHandwriting(handwriting);
+    const v=validatePlant(term||(strokes.length?'손글씨':''),memory);if(!v.ok)return {ok:false,error:v.error};
+    if(this.full)return {ok:false,error:`이 기기에는 ${PLANT_LIMIT}개까지 묻을 수 있어요`};
+    if(!Number.isFinite(x)||!Number.isFinite(z))return {ok:false,error:'묻을 자리를 다시 골라주세요'};
+    const id=globalThis.crypto?.randomUUID?.()??`p${now.getTime().toString(36)}${Math.random().toString(36).slice(2,8)}`;
+    const record={id,term:v.term,memory:v.memory,x:+x.toFixed(3),z:+z.toFixed(3),createdAt:now.toISOString()};
+    if(strokes.length)record.handwriting=strokes;
+    this.items.push(record);const saved=this.write();
+    return {ok:true,record,saved};
+  }
+  clear(){this.items=[];return this.write();}
+}
+
+// Planted words join the constellation as newborn words.
+function plantedAsWords(items){
+  return items.map(r=>({id:'plant-'+r.id,term:r.term,series:[],phase:'user',phaseDerived:false,meaning:r.memory||null,born:new Date(r.createdAt).getFullYear(),peakYear:null,deathYear:null,deathPredicted:false,vitality:1,intensity:null,source:'plant',plantedAt:r.createdAt,handwriting:r.handwriting}));
+}
+function plantDate(iso){const d=new Date(iso);return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;}
+
+// Stage 4 — 3D time capsule. Raw WebGL2 sharing the sand context (no Three.js/CDN).
+// Translucent glass body, brushed-silver lid, thin seam, constellation spheres.
+// One master timeline (seconds) drives camera → opening → release; closing plays it backwards.
+
+const CAPSULE_LENGTH=9.4;
+const CAP_R=.38,CAP_SEAM=.88,CAP_WALL=.016,CAP_GAP=.0035,CAP_CYL=CAP_SEAM-CAP_R;
+const capClamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const capSmooth=x=>{x=capClamp(x);return x*x*x*(x*(x*6-15)+10);};
+const capInOut=x=>{x=capClamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const capMix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+
+// Pure timeline: camera approach, lid opening and sphere release overlap like a single camera move.
+function capsuleTimeline(t){
+  return {view:capInOut(t/3.4),open:capSmooth((t-2.6)/2.8),spread:capClamp((t-4.5)/4.9)};
+}
+
+// Column-major 4×4 helpers (same layout as math.js view/perspective).
+function capMul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
+const capTranslate=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
+const capRotY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);};
+const capRotZ=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]);};
+const capScale=k=>new Float32Array([k,0,0,0,0,k,0,0,0,0,k,0,0,0,0,1]);
+const MINI_SCALE=.36,MINI_HEIGHT=1.76*MINI_SCALE;
+const capRotX=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);};
+function capProject(m,p){const x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return w>0?[x/w,y/w,w]:null;}
+
+// Surface of revolution. profile rows: [r,y,nr,ny]; duplicate rows to make hard edges.
+function capLathe(profile,seg=112){
+  const cols=seg+1,pos=new Float32Array(profile.length*cols*3),nor=new Float32Array(profile.length*cols*3);let k=0;
+  for(const [r,y,nr,ny] of profile)for(let i=0;i<cols;i++){const a=i/seg*Math.PI*2,c=Math.cos(a),s=Math.sin(a);pos.set([r*c,y,r*s],k);nor.set([nr*c,ny,nr*s],k);k+=3;}
+  const idx=[];for(let j=0;j<profile.length-1;j++)for(let i=0;i<seg;i++){const a=j*cols+i,b=a+cols;idx.push(a,b,a+1,a+1,b,b+1);}
+  return {pos,nor,idx:new Uint16Array(idx)};
+}
+const capArc=(cx,cy,radius,from,to,steps,inward=false)=>Array.from({length:steps+1},(_,i)=>{const t=from+(to-from)*i/steps,c=Math.cos(t),s=Math.sin(t);return [Math.max(0,cx+radius*c),cy+radius*s,inward?-c:c,inward?-s:s];});
+function capProfiles(){
+  const R=CAP_R,W=CAP_WALL,top=CAP_SEAM-.05;
+  // Glass body: outer bowl → cylinder → rim → inner wall → inner bowl.
+  const body=[...capArc(0,R,R,-Math.PI/2,0,28),[R,top,1,0],[R,top,0,1],[R-W,top,0,1],[R-W,top,-1,0],[R-W,R,-1,0],...capArc(0,R,R-W,0,-Math.PI/2,28,true)];
+  // Silver collar on the glass rim — the lower lip of the seam.
+  const y0=top-.012,y1=CAP_SEAM-CAP_GAP,Ro=R+.006,Ri=R-W-.004;
+  const collar=[[Ri,y0,0,-1],[Ro,y0,0,-1],[Ro,y0,1,0],[Ro,y1,1,0],[Ro,y1,0,1],[Ri,y1,0,1],[Ri,y1,-1,0],[Ri,y0,-1,0]];
+  // Lid: closed metal shell (outer, dome, inner) so it reads as solid once lifted.
+  const b=CAP_SEAM+CAP_GAP,c=CAP_SEAM+CAP_CYL;
+  const lid=[[Ri,b,0,-1],[Ro,b,0,-1],[Ro,b,1,0],[Ro,b+.022,1,0],[R,b+.03,1,0],[R,c,1,0],...capArc(0,c,R,0,Math.PI/2,30),...capArc(0,c,R-W*1.6,Math.PI/2,0,30,true),[R-W*1.6,c,-1,0],[Ri,b+.01,-1,0],[Ri,b,-1,0]];
+  return {body,collar,lid};
+}
+
+const capHashString=t=>{let h=2166136261;for(const ch of String(t)){h^=ch.codePointAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+function capRandom(seed){let s=seed>>>0||1;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+const CAP_PHASE_COLOR={birth:[1,.9,.7],rising:[1,.83,.55],peak:[1,.95,.82],declining:[.86,.62,.4],faded:[.74,.7,.64],settled:[.74,.8,.86],user:[.84,.96,.93]};
+const CAP_PHASE_GLOW={birth:.8,rising:1,peak:1.25,declining:.65,faded:.42,settled:.7,user:1.35};
+const CAP_PHASE_VITALITY={birth:.55,rising:.8,peak:1,declining:.45,faded:.06,settled:.68,user:1};
+
+const capEnv=`
+vec3 env(vec3 d){
+ vec3 c=mix(vec3(.016,.018,.018),vec3(.05,.05,.048),smoothstep(-.1,.9,d.y));
+ c=mix(vec3(.17,.14,.1),c,smoothstep(-.32,.04,d.y));
+ vec3 L=normalize(vec3(-.8,.55,-.45));float k=max(dot(d,L),0.);
+ c+=vec3(1.,.92,.78)*(pow(k,120.)*6.+pow(k,10.)*.16);
+ float strip=exp(-pow((d.x*.85+d.z*.35)*6.,2.))*smoothstep(.3,.95,d.y);c+=vec3(.72,.76,.8)*strip*.5;
+ c+=vec3(.45,.5,.56)*pow(max(dot(d,normalize(vec3(.6,.25,.75))),0.),24.)*.5;
+ return c;}
+float capHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+`;
+const capMeshVertex=`#version 300 es
+precision highp float;
+in vec3 aPosition;in vec3 aNormal;
+uniform mat4 uModel,uView,uProjection;
+out vec3 vWorld;out vec3 vNormal;out vec3 vLocal;out vec3 vTangent;
+void main(){vec4 w=uModel*vec4(aPosition,1.);vWorld=w.xyz;vNormal=mat3(uModel)*aNormal;vLocal=aPosition;
+ vTangent=mat3(uModel)*normalize(vec3(-aPosition.z,0.,aPosition.x)+vec3(1e-5,0.,0.));gl_Position=uProjection*uView*w;}
+`;
+const capMetalFragment=`#version 300 es
+precision highp float;
+${capEnv}
+in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vTangent;
+uniform vec3 uEye;uniform float uGlow;uniform vec3 uGlowAt;
+out vec4 color;
+void main(){vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;vec3 v=normalize(uEye-vWorld);
+ float brushed=capHash(vec2(floor(vLocal.y*1400.),3.));
+ vec3 r=reflect(-v,n);vec3 e=mix(env(r),env(normalize(n+vec3(0.,.25,0.)))*.8,.42);
+ float f=.72+.28*pow(1.-max(dot(n,v),0.),5.);
+ vec3 L=normalize(vec3(-.8,.55,-.45)),h=normalize(L+v),t=normalize(vTangent);
+ float th=dot(t,h),aniso=pow(sqrt(max(0.,1.-th*th)),260.)*max(dot(n,L)+.25,0.);
+ vec3 silver=vec3(.8,.805,.81);
+ float sky=.5+.5*n.y;
+ vec3 c=silver*e*f*1.7*(.9+.2*brushed)+vec3(1.,.95,.86)*aniso*.9+silver*(max(dot(n,L),0.)*.14+.085*sky+.035);
+ float engraved=1.-.55*exp(-pow((vLocal.y-1.31)/.0016,2.))-.55*exp(-pow((vLocal.y-1.33)/.0016,2.));c*=engraved;
+ float inside=gl_FrontFacing?0.:1.;
+ float gw=uGlow*exp(-pow(length(vWorld-uGlowAt)/.9,2.));
+ c=mix(c,c*.22+vec3(1.,.8,.55)*gw*.5,inside)+vec3(1.,.82,.56)*gw*.12*(1.-inside);
+ c=c/(1.+c*.55);c=pow(max(c,vec3(0.)),vec3(.86));color=vec4(c,1.);}
+`;
+const capGlassFragment=`#version 300 es
+precision highp float;
+${capEnv}
+in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vTangent;
+uniform vec3 uEye;uniform float uGlow,uSeam,uTime;
+out vec4 color;
+void main(){vec3 n=normalize(vNormal);bool front=gl_FrontFacing;if(!front)n=-n;vec3 v=normalize(uEye-vWorld);
+ float ndv=max(dot(n,v),0.),fres=.04+.96*pow(1.-ndv,5.);
+ float frost=capHash(floor(vWorld.xy*900.)+floor(vWorld.z*900.));
+ vec3 L=normalize(vec3(-.8,.55,-.45)),h=normalize(L+v);
+ float spec=pow(max(dot(n,h),0.),280.)*3.2+pow(max(dot(n,h),0.),40.)*.06;
+ vec3 refl=env(reflect(-v,n));
+ float inner=uGlow*exp(-pow((vLocal.y-.42)/.42,2.));
+ float seam=uSeam*exp(-pow((vLocal.y-(${(CAP_SEAM-.06).toFixed(3)}))/.03,2.));
+ float edge=pow(1.-ndv,2.6);
+ vec3 c=refl*fres*1.5+vec3(1.)*spec+vec3(.55,.6,.6)*edge*.12+vec3(1.,.8,.52)*(inner*.08+seam*.9)+vec3(.6,.62,.6)*(frost-.5)*.012;
+ float a=clamp(.055+fres*.6+edge*.16+spec*.5+inner*.05,0.,.9)*(front?1.:.6);
+ c=pow(max(c,vec3(0.)),vec3(.9));color=vec4(c,a);}
+`;
+// Instanced impostor spheres (core) and soft halos (additive).
+const capSphereVertex=`#version 300 es
+precision highp float;
+in vec2 aCorner;in vec4 aSphere;in vec4 aLook;
+uniform mat4 uView,uProjection;uniform float uScale;
+out vec2 vCorner;out vec3 vColor;out float vGlow;
+void main(){vec4 c=uView*vec4(aSphere.xyz,1.);vec3 p=c.xyz+vec3(aCorner*aSphere.w*uScale,0.);
+ vCorner=aCorner;vColor=aLook.rgb;vGlow=aLook.a;gl_Position=uProjection*vec4(p,1.);}
+`;
+const capSphereFragment=`#version 300 es
+precision highp float;
+in vec2 vCorner;in vec3 vColor;in float vGlow;
+uniform float uHalo;
+out vec4 color;
+void main(){float d2=dot(vCorner,vCorner);
+ if(uHalo>.5){if(d2>1.)discard;float win=1.-smoothstep(.45,1.,d2);float a=(exp(-d2*9.)*.5+exp(-d2*3.)*.07)*vGlow*win;color=vec4(vColor*a,0.);return;}
+ if(d2>1.)discard;vec3 n=vec3(vCorner,sqrt(1.-d2));vec3 l=normalize(vec3(-.45,.6,.65));
+ float diff=max(dot(n,l),0.),spec=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),40.),rim=pow(1.-n.z,2.);
+ float core=pow(n.z,3.);
+ vec3 c=vColor*(.08+diff*.42)+vColor*vGlow*(.18+core*.62)+vec3(1.)*spec*.5+vec3(.95,.97,1.)*rim*.32*(.4+.6*vGlow);
+ c=c/(1.+c*.35);color=vec4(pow(c,vec3(.88)),1.);}
+`;
+const capLineVertex=`#version 300 es
+precision highp float;in vec4 aPosition;uniform mat4 uView,uProjection;out float vAlpha;
+void main(){vAlpha=aPosition.w;gl_Position=uProjection*uView*vec4(aPosition.xyz,1.);}
+`;
+const capLineFragment=`#version 300 es
+precision highp float;in float vAlpha;out vec4 color;void main(){color=vec4(vec3(.92,.84,.66)*vAlpha,0.);}
+`;
+const capDustVertex=`#version 300 es
+precision highp float;in vec4 aPosition;uniform mat4 uView,uProjection;uniform float uTime,uDpr,uAmount;uniform vec3 uCenter;
+out float vAlpha;
+void main(){float s=aPosition.w;vec3 p=uCenter+aPosition.xyz+vec3(sin(uTime*.07+s*40.)*.35,mod(uTime*(.03+s*.05)+s*7.,4.)-1.,cos(uTime*.05+s*21.)*.35);
+ vec4 mv=uView*vec4(p,1.);gl_Position=uProjection*mv;gl_PointSize=clamp((1.+s)*uDpr*9./(-mv.z),.6,2.6);
+ float life=fract(uTime*(.03+s*.05)/4.+s*7./4.);vAlpha=uAmount*(.15+s*.35)*sin(life*3.14159);}
+`;
+const capDustFragment=`#version 300 es
+precision highp float;in float vAlpha;out vec4 color;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=(1.-smoothstep(.1,.5,d))*vAlpha;color=vec4(vec3(.85,.76,.58)*a,0.);}
+`;
+
+class TimeCapsule {
+  constructor(gl,{field,anchor=[3.05,-1.55],reduced=false}={}){
+    this.gl=gl;this.field=field;this.anchor=anchor;this.reduced=reduced;
+    this.t=0;this.direction=-1;this.phase=capsuleTimeline(0);this.ground=field?field.sample(anchor[0],anchor[1])-.12:0;
+    this.hover=-1;this.pinned=-1;this.words=[];this.count=0;this.idle=0;
+    const compile=(vs,fs)=>{const p=gl.createProgram();for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('capsule shader: '+gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+      const u={};const total=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<total;i++){const name=gl.getActiveUniform(p,i).name;u[name]=gl.getUniformLocation(p,name);}return {p,u};};
+    this.metal=compile(capMeshVertex,capMetalFragment);this.glass=compile(capMeshVertex,capGlassFragment);
+    this.sphere=compile(capSphereVertex,capSphereFragment);this.line=compile(capLineVertex,capLineFragment);this.dust=compile(capDustVertex,capDustFragment);
+    const profiles=capProfiles();
+    this.bodyMesh=this.mesh(this.glass.p,capLathe(profiles.body));this.collarMesh=this.mesh(this.metal.p,capLathe(profiles.collar));this.lidMesh=this.mesh(this.metal.p,capLathe(profiles.lid));
+    // Billboard quad + per-instance buffer (x,y,z,radius,r,g,b,glow).
+    this.sphereVAO=gl.createVertexArray();gl.bindVertexArray(this.sphereVAO);
+    const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    let a=gl.getAttribLocation(this.sphere.p,'aCorner');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    this.instanceBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.instanceBuffer);
+    for(const [name,offset] of [['aSphere',0],['aLook',16]]){a=gl.getAttribLocation(this.sphere.p,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,32,offset);gl.vertexAttribDivisor(a,1);}
+    this.extraBuffer=gl.createBuffer();this.extraVAO=gl.createVertexArray();gl.bindVertexArray(this.extraVAO);gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+    a=gl.getAttribLocation(this.sphere.p,'aCorner');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,this.extraBuffer);
+    for(const [name,offset] of [['aSphere',0],['aLook',16]]){a=gl.getAttribLocation(this.sphere.p,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,32,offset);gl.vertexAttribDivisor(a,1);}
+    this.lineVAO=gl.createVertexArray();gl.bindVertexArray(this.lineVAO);this.lineBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.lineBuffer);
+    a=gl.getAttribLocation(this.line.p,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);
+    const rand=capRandom(77),dust=new Float32Array(900*4);for(let i=0;i<900;i++)dust.set([(rand()-.5)*9,rand()*3.4,(rand()-.5)*5,rand()],i*4);
+    this.dustVAO=gl.createVertexArray();gl.bindVertexArray(this.dustVAO);const db=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,db);gl.bufferData(gl.ARRAY_BUFFER,dust,gl.STATIC_DRAW);
+    a=gl.getAttribLocation(this.dust.p,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+    this.setWords([]);
+  }
+  mesh(program,{pos,nor,idx}){const gl=this.gl,vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    for(const [name,data] of [['aPosition',pos],['aNormal',nor]]){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const a=gl.getAttribLocation(program,name);if(a>=0){gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);}}
+    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);return {vao,count:idx.length};}
+
+  // Words → constellation. Without data the spheres stay anonymous (no invented values).
+  setWords(words){
+    this.words=words.slice(0,140);const hasData=this.words.length>0,n=hasData?this.words.length:34;this.count=n;this.hasData=hasData;
+    const rand=capRandom(2026),home=[],star=[],look=[];
+    // Inside: a loose constellation in the lower glass body (Poisson-ish rejection).
+    for(let i=0;i<n;i++){let best=null,bestD=-1;for(let tries=0;tries<24;tries++){const ang=rand()*Math.PI*2,rad=Math.sqrt(rand())*(CAP_R-.085),y=.13+rand()*(CAP_SEAM-.26);const p=[Math.cos(ang)*rad,y,Math.sin(ang)*rad];let d=9;for(const q of home)d=Math.min(d,Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]));if(d>bestD){bestD=d;best=p;}}home.push(best);}
+    const years=this.words.map(w=>w.born).filter(Number.isFinite),minY=Math.min(...years),maxY=Math.max(...years);
+    // Peak intensity rank (log-scaled data differ wildly between words) adds vertical breathing room.
+    const peaks=this.words.map(w=>Number.isFinite(w.intensity)&&w.intensity>0?Math.log(w.intensity):null),sorted=peaks.filter(v=>v!==null).sort((a,b)=>a-b);
+    const rank=v=>v===null||sorted.length<2||sorted[0]===sorted[sorted.length-1]?null:sorted.indexOf(v)/(sorted.length-1);
+    for(let i=0;i<n;i++){
+      const w=this.words[i],phase=w?.phase??null,wr=w?capRandom(capHashString(w.id+w.term)):rand,seed=wr();
+      const vitality=w?(w.vitality??CAP_PHASE_VITALITY[phase]??.5):.25+wr()*.7;
+      const order=w&&Number.isFinite(w.born)&&maxY>minY?(w.born-minY)/(maxY-minY):(i+.5)/n;
+      // Time runs left→right; living words float high, fading words sink back toward the sand.
+      const lift=rank(w?peaks[i]:null)??wr();
+      const x=(order-.5)*5.7+(wr()-.5)*.5,y=1.2+(capClamp(vitality)*.6+lift*.4)*2.7+(wr()-.5)*.25,z=(wr()-.5)*2.6;
+      star.push([x,y,z]);
+      look.push({color:w?(CAP_PHASE_COLOR[phase]??[.95,.9,.8]):[.95,.9,.8],glow:w?(CAP_PHASE_GLOW[phase]??.7):.55+wr()*.4,size:w?.055+.05*capClamp(vitality):.05+wr()*.04,seed,delay:wr()*.42});
+    }
+    for(let k=0;k<40;k++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=star[i],b=star[j],d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(d<.42){const push=(.42-d)*.5/(d+1e-4);for(const c of [0,2]){const m=(a[c]-b[c])*push;a[c]+=m;b[c]-=m;}}}
+    // Constellation lines: nearest neighbours in the released layout.
+    const edges=new Set();for(let i=0;i<n;i++){const near=star.map((p,j)=>[j,Math.hypot(p[0]-star[i][0],p[1]-star[i][1],p[2]-star[i][2])]).filter(([j])=>j!==i).sort((a,b)=>a[1]-b[1]).slice(0,2);for(const [j,d] of near)if(d<1.35)edges.add(i<j?i+'-'+j:j+'-'+i);}
+    this.edges=[...edges].map(e=>e.split('-').map(Number));this.home=home;this.star=star;this.look=look;
+    this.positions=Array.from({length:n},()=>[0,0,0]);this.radii=new Float32Array(n);this.instances=new Float32Array(n*8);this.lines=new Float32Array(this.edges.length*8);
+    this.order=[...Array(n).keys()].sort((a,b)=>star[a][0]-star[b][0]);
+  }
+  get engaged(){return this.t>0||this.direction>0;}
+  get exploring(){return this.direction>0&&this.t>=CAPSULE_LENGTH-.05;}
+  get opening(){return this.direction>0&&!this.exploring;}
+  get closing(){return this.direction<0&&this.t>0;}
+  open(){this.direction=1;}
+  close(){this.direction=-1;this.hover=-1;this.pinned=-1;}
+  toggle(){this.direction>0?this.close():this.open();}
+  get selected(){return this.pinned>=0?this.pinned:this.hover;}
+  base(){return [this.anchor[0],this.ground,this.anchor[1]];}
+  center(){const b=this.base();return [b[0]-2.05,b[1],b[2]+.3];}
+
+  update(dt,elapsed){
+    const speed=this.reduced?3.2:this.direction>0?1:1.15;
+    this.t=capClamp(this.t+dt*speed*this.direction,0,CAPSULE_LENGTH);this.phase=capsuleTimeline(this.t);this.elapsed=elapsed;
+    // The capsule rests in the sand and follows the terrain if the sand is reshaped beneath it.
+    if(this.field){const target=this.field.sample(this.anchor[0],this.anchor[1])-.12;this.ground+=(target-this.ground)*Math.min(1,dt*1.5);}
+    const {open,spread}=this.phase,b=this.base(),c=this.center(),drift=this.reduced?0:1,sel=this.selected;
+    for(let i=0;i<this.count;i++){
+      const L=this.look[i],h=this.home[i],s=this.star[i];
+      const local=capSmooth((spread-L.delay)/.58);
+      const hover=open*.035*Math.sin(elapsed*.9+L.seed*20)*drift;
+      const p0=[b[0]+h[0],b[1]+h[1]+hover+open*.05,b[2]+h[2]];
+      const p3=[c[0]+s[0]+Math.sin(elapsed*.21+L.seed*9)*.05*drift,c[1]+s[1]+Math.sin(elapsed*.33+L.seed*13)*.06*drift,c[2]+s[2]+Math.cos(elapsed*.17+L.seed*7)*.05*drift];
+      const p1=[p0[0],p0[1]+1.5+L.seed*.7,p0[2]],p2=[p3[0]*.5+p1[0]*.5,Math.max(p1[1],p3[1])+.45,p3[2]*.5+p1[2]*.5];
+      const u=local,iu=1-u,w0=iu*iu*iu,w1=3*iu*iu*u,w2=3*iu*u*u,w3=u*u*u;
+      const p=this.positions[i];for(let k=0;k<3;k++)p[k]=w0*p0[k]+w1*p1[k]+w2*p2[k]+w3*p3[k];
+      const focus=i===sel?1:0;
+      const radius=(.022+(L.size-.022)*local)*(1+focus*.55);this.radii[i]=radius;
+      const twinkle=1+.12*Math.sin(elapsed*(1.3+L.seed)+L.seed*30)*drift;
+      const glow=(L.glow*(.35+.65*Math.max(open*.7,local))*twinkle+focus*.6)*(sel>=0&&!focus?.55:1);
+      this.instances.set([p[0],p[1],p[2],radius,...L.color,glow],i*8);
+    }
+    const lineAlpha=.03+.2*capSmooth((spread-.55)/.45);
+    this.edges.forEach(([i,j],e)=>{const a=this.positions[i],q=this.positions[j],hi=(i===sel||j===sel)?2.4:sel>=0?.5:1;const al=lineAlpha*hi*(open>.01?1:.6);this.lines.set([...a,al,...q,al],e*8);});
+  }
+  // Camera path: slow arc toward the capsule, then a dolly back to frame the released constellation.
+  camera(eye,target,parallax=[0,0]){
+    const {view:v,spread:s}=this.phase;if(v<=0)return {eye,target};
+    const b=this.base(),c=this.center(),pull=capInOut(s*1.15);
+    const closeEye=[b[0]-.75,b[1]+1.7,b[2]+3.7],closeTarget=[b[0]+.1,b[1]+1.08,b[2]];
+    const wideEye=[c[0]+.35,c[1]+2.75,c[2]+7.3],wideTarget=[c[0]+.05,c[1]+1.85,c[2]-.4];
+    let e=capMix(eye,closeEye,v);e[1]+=Math.sin(Math.PI*v)*1.1;e[0]-=Math.sin(Math.PI*v)*.6;
+    let t=capMix(target,closeTarget,capSmooth(v*1.08));
+    e=capMix(e,wideEye,pull);t=capMix(t,wideTarget,pull);
+    const sway=this.reduced?0:v;const time=this.elapsed||0;
+    e[0]+=(Math.sin(time*.07)*.35+parallax[0]*.45)*sway;e[1]+=(Math.sin(time*.05)*.12+parallax[1]*.25)*sway;
+    return {eye:e,target:t};
+  }
+  lidMatrix(){
+    const {open}=this.phase,b=this.base();
+    const twist=capSmooth(open/.28),lift=capSmooth((open-.18)/.82),bob=this.reduced?0:Math.sin((this.elapsed||0)*.6)*.025*lift;
+    // Unscrew a quarter turn, then lift up and away, tipping outward.
+    let m=capTranslate(b[0]+lift*.9,b[1]+lift*.72+bob,b[2]-lift*.3);
+    m=capMul(m,capTranslate(0,CAP_SEAM,0));m=capMul(m,capRotZ(-lift*.62));m=capMul(m,capRotX(lift*.12));m=capMul(m,capTranslate(0,-CAP_SEAM,0));
+    return capMul(m,capRotY(twist*.9+lift*.4));
+  }
+  shadowUniforms(){const {open,spread}=this.phase,b=this.base(),c=this.center();
+    return {capsule:[b[0],b[2],1.75-open*.8,.62],glow:[c[0]+.4,c[2]-.3,2.6,.11*capSmooth(spread*1.3)]};}
+  glowCenter(){const b=this.base();return [b[0],b[1]+.45,b[2]];}
+
+  drawMesh(prog,mesh,model,V,P,eye,extra){const gl=this.gl;gl.useProgram(prog.p);gl.uniformMatrix4fv(prog.u.uModel,false,model);gl.uniformMatrix4fv(prog.u.uView,false,V);gl.uniformMatrix4fv(prog.u.uProjection,false,P);gl.uniform3fv(prog.u.uEye,eye);extra?.();gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);}
+  drawOpaque(V,P,eye){
+    const gl=this.gl,b=this.base(),{open}=this.phase,glow=.25+open*.9;
+    const metalExtra=()=>{gl.uniform1f(this.metal.u.uGlow,glow);gl.uniform3fv(this.metal.u.uGlowAt,this.glowCenter());};
+    gl.disable(gl.CULL_FACE);
+    this.drawMesh(this.metal,this.collarMesh,capTranslate(...b),V,P,eye,metalExtra);
+    this.drawMesh(this.metal,this.lidMesh,this.lidMatrix(),V,P,eye,metalExtra);
+    gl.useProgram(this.sphere.p);gl.uniformMatrix4fv(this.sphere.u.uView,false,V);gl.uniformMatrix4fv(this.sphere.u.uProjection,false,P);
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.instanceBuffer);gl.bufferData(gl.ARRAY_BUFFER,this.instances,gl.DYNAMIC_DRAW);
+    gl.uniform1f(this.sphere.u.uScale,1);gl.uniform1f(this.sphere.u.uHalo,0);gl.bindVertexArray(this.sphereVAO);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,this.count);gl.bindVertexArray(null);
+  }
+  drawTransparent(V,P,eye,{time=0,dpr=1}={}){
+    const gl=this.gl,b=this.base(),{open,view:v,spread}=this.phase;
+    gl.enable(gl.BLEND);gl.depthMask(false);
+    // Glass: premultiplied; far faces first, then near faces.
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);
+    const glassExtra=()=>{gl.uniform1f(this.glass.u.uGlow,.35+open*.9);gl.uniform1f(this.glass.u.uSeam,Math.sin(Math.PI*capClamp(open/.35))*.9+.05*(1-open));};
+    for(const face of [gl.FRONT,gl.BACK]){gl.cullFace(face);this.drawMesh(this.glass,this.bodyMesh,capTranslate(...b),V,P,eye,glassExtra);}
+    gl.disable(gl.CULL_FACE);
+    // Additive light: halos, constellation lines, drifting dust.
+    gl.blendFunc(gl.ONE,gl.ONE);
+    gl.useProgram(this.sphere.p);gl.uniform1f(this.sphere.u.uScale,7.);gl.uniform1f(this.sphere.u.uHalo,1);gl.bindVertexArray(this.sphereVAO);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,this.count);
+    if(open>.02&&this.edges.length){gl.useProgram(this.line.p);gl.uniformMatrix4fv(this.line.u.uView,false,V);gl.uniformMatrix4fv(this.line.u.uProjection,false,P);gl.bindVertexArray(this.lineVAO);gl.bindBuffer(gl.ARRAY_BUFFER,this.lineBuffer);gl.bufferData(gl.ARRAY_BUFFER,this.lines,gl.DYNAMIC_DRAW);gl.drawArrays(gl.LINES,0,this.edges.length*2);}
+    if(v>.01){gl.useProgram(this.dust.p);gl.uniformMatrix4fv(this.dust.u.uView,false,V);gl.uniformMatrix4fv(this.dust.u.uProjection,false,P);gl.uniform1f(this.dust.u.uTime,time);gl.uniform1f(this.dust.u.uDpr,dpr);gl.uniform1f(this.dust.u.uAmount,v*(.5+.5*spread));gl.uniform3fv(this.dust.u.uCenter,this.center());gl.bindVertexArray(this.dustVAO);gl.drawArrays(gl.POINTS,0,900);}
+    gl.bindVertexArray(null);gl.depthMask(true);gl.disable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  }
+  // ── Visitor capsules: small copies of the same meshes. m = {x,y,z,open,seal,glow}
+  miniModels(m){const base=capMul(capTranslate(m.x,m.y,m.z),capScale(MINI_SCALE)),lift=capSmooth(m.open??0);
+    return {base,lid:capMul(base,capMul(capTranslate(0,lift*1.05,0),capRotY(lift*.7+(m.twist??0))))};}
+  drawMinisOpaque(V,P,eye,minis){const gl=this.gl;gl.disable(gl.CULL_FACE);
+    for(const m of minis){const {base,lid}=this.miniModels(m),extra=()=>{gl.uniform1f(this.metal.u.uGlow,m.glow??.3);gl.uniform3fv(this.metal.u.uGlowAt,[m.x,m.y+.14,m.z]);};
+      this.drawMesh(this.metal,this.collarMesh,base,V,P,eye,extra);this.drawMesh(this.metal,this.lidMesh,lid,V,P,eye,extra);}}
+  drawMinisGlass(V,P,eye,minis){if(!minis.length)return;const gl=this.gl;gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);
+    for(const m of minis){const {base}=this.miniModels(m),extra=()=>{gl.uniform1f(this.glass.u.uGlow,m.glow??.3);gl.uniform1f(this.glass.u.uSeam,m.seal??0);};
+      for(const face of [gl.FRONT,gl.BACK]){gl.cullFace(face);this.drawMesh(this.glass,this.bodyMesh,base,V,P,eye,extra);}}
+    gl.disable(gl.CULL_FACE);gl.depthMask(true);gl.disable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
+  // Extra light spheres: list of [x,y,z,radius,r,g,b,glow]. core=false draws only a soft halo.
+  drawLights(V,P,lights,{core=true,halo=true,through=false}={}){
+    if(!lights.length)return;const gl=this.gl;gl.useProgram(this.sphere.p);gl.uniformMatrix4fv(this.sphere.u.uView,false,V);gl.uniformMatrix4fv(this.sphere.u.uProjection,false,P);
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.extraBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lights.flat()),gl.DYNAMIC_DRAW);gl.bindVertexArray(this.extraVAO);
+    if(core){gl.uniform1f(this.sphere.u.uScale,1);gl.uniform1f(this.sphere.u.uHalo,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,lights.length);}
+    if(halo){if(through)gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(this.sphere.u.uScale,7.);gl.uniform1f(this.sphere.u.uHalo,1);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,lights.length);
+      gl.depthMask(true);gl.disable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);}
+    gl.bindVertexArray(null);}
+  // Screen-space picking of released spheres. vp = projection×view.
+  pick(vp,ndcX,ndcY,aspect){
+    if(this.phase.spread<.85)return -1;let best=-1,bestD=Infinity;
+    for(let i=0;i<this.count;i++){const s=capProject(vp,this.positions[i]);if(!s)continue;const d=Math.hypot((s[0]-ndcX)*aspect,s[1]-ndcY),limit=Math.max(.045,this.radii[i]*3.2/s[2]);if(d<limit&&d<bestD){best=i;bestD=d;}}
+    return best;
+  }
+  // Is a screen point over the closed capsule? (click-to-open in the sand view)
+  hits(vp,ndcX,ndcY,aspect){const b=this.base();const lo=capProject(vp,[b[0],b[1]+.1,b[2]]),hi=capProject(vp,[b[0],b[1]+1.7,b[2]]),side=capProject(vp,[b[0]+CAP_R,b[1]+.9,b[2]]),mid=capProject(vp,[b[0],b[1]+.9,b[2]]);
+    if(!lo||!hi||!side||!mid)return false;const half=Math.abs(side[0]-mid[0])*1.5+.01;return Math.abs(ndcX-mid[0])<half&&ndcY>lo[1]-.02&&ndcY<hi[1]+.02;}
+  step(delta){const n=this.count;if(!n)return;const at=this.order.indexOf(this.selected);this.pinned=this.order[((at<0?(delta>0?-1:0):at)+delta+n)%n];}
+  info(i){const w=this.words[i];if(!w)return null;return {term:w.term,phase:w.phase?PHASE_LABEL[w.phase]:null,derived:w.phaseDerived,born:w.born,peakYear:w.peakYear,deathYear:w.deathYear??null,deathPredicted:!!w.deathPredicted,raw:w.source==='raw',plantedAt:w.plantedAt??null,meaning:w.meaning,handwriting:w.handwriting,series:w.series.map(p=>p.value)};}
+}
+
+
+const OPENING_LENGTH = 30;
+const WORD_RELEASE = [15.8, 14.1, 12.5, 10.9]; // W, O, R, D
+
+const smooth = (a, b, time) => {
+  const t = Math.max(0, Math.min(1, (time - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+const blend = (a, b, weight) => a.map((value, i) => value + (b[i] - value) * weight);
+
+function openingShot(time, aspect, eye, target, fov) {
+  const wide = smooth(4.4, 9, time);
+  const pullback = smooth(17.6, 29.9, time);
+  const framed = 9.0 * Math.max(1, 1.08 / aspect);
+  const closeEye = blend([.22, 2.86, 5.25], [.24, 3.3, framed], wide);
+  return {
+    eye: blend(closeEye, eye, pullback),
+    target: blend([0, 2.63, 0], target, pullback),
+    fov: .78 + (fov - .78) * pullback,
+  };
+}
+
+const strokes = [
+  [[.06,.91],[.24,.1],[.49,.62],[.73,.1],[.94,.91]],
+  null,
+  [[.15,.1],[.15,.9],[.58,.9],[.77,.83],[.82,.71],[.8,.59],[.69,.50],[.53,.46],[.15,.46]],
+  [[.16,.1],[.16,.9],[.48,.9],[.69,.85],[.83,.72],[.88,.53],[.86,.34],[.77,.19],[.63,.12],[.48,.1],[.16,.1]],
+];
+
+function segmentDistance(x, y, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+}
+
+function strokeDistance(letter, x, y) {
+  if (letter === 1) return Math.abs(Math.hypot((x - .5) / .37, (y - .5) / .41) - 1) * .39;
+  const path = strokes[letter];
+  let distance = Infinity;
+  for (let k = 1; k < path.length; k++) distance = Math.min(distance, segmentDistance(x, y, path[k-1], path[k]));
+  if (letter === 2) distance = Math.min(distance, segmentDistance(x, y, [.46,.46], [.87,.1]));
+  return distance;
+}
+
+// Each grain retains its identity from the letter through its landing on the shared heightfield.
+function openingGrains(perLetter) {
+  const data = new Float32Array((perLetter * 4 + 1) * 8);
+  let randomState = 172943;
+  const random = () => ((randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0) / 4294967296);
+  data.set([0, 2.9, 0, -1, 0, 0, .83, .5]);
+  for (let letter = 0; letter < 4; letter++) {
+    for (let i = 0; i < perLetter; i++) {
+      let x, y, distance;
+      do { x = random(); y = random(); distance = strokeDistance(letter, x, y); } while (distance > .078);
+      const silhouette = (letter - 1.5) * 1.72 + (x - .5) * 1.60;
+      const thickness = .22 * Math.sqrt(1 - (distance / .079) ** 2);
+      const angle = random() * Math.PI * 2;
+      const radial = Math.sqrt(random());
+      const groundX = radial * 5.7 * Math.cos(angle);
+      const groundZ = radial * 4.45 * Math.sin(angle);
+      const offset = (1 + letter * perLetter + i) * 8;
+      data.set([silhouette, 1.86 + y * 1.82, (2 * random() - 1) * thickness, WORD_RELEASE[letter],
+        groundX, groundZ, random(), random()], offset);
+    }
+  }
+  return data;
+}
+
+const openingVertex = `#version 300 es
+precision highp float;
+in vec4 aLetter;
+in vec4 aLanding;
+uniform mat4 uView,uProjection;
+uniform sampler2D uHeight;
+uniform float uGrid,uOpening,uDpr;
+out float vAlpha;
+out vec3 vSand;
+${openingGroundGLSL}
+float finalHeight(vec2 p){
+  return texture(uHeight,clamp((p/14.+.5)*(1.-1./uGrid)+.5/uGrid,vec2(.5/uGrid),vec2(1.-.5/uGrid))).r;
+}
+void main(){
+  float t=uOpening, seed=aLanding.z, detail=aLanding.w;
+  vec3 shape=aLetter.xyz;
+  vec3 pos=shape;
+  float opacity=1.;
+  float size=1.+seed*.9;
+  if(aLetter.w<0.){
+    pos=vec3(.075*sin(t*2.3),3.15-t*.17,.16*sin(t*.95));
+    opacity=smoothstep(.18,1.18,t)*(1.-smoothstep(5.3,6.15,t));
+    size=2.9;
+  }else{
+    float appear=5.+seed*1.85;
+    float collect=smoothstep(appear,9.9,t);
+    float theta=detail*6.2831+(1.-collect)*1.1;
+    vec3 incoming=vec3(cos(theta)*(3.9+seed*2.2),sin(theta)*2.15+2.45,sin(theta*1.7)*2.8);
+    pos=mix(incoming,shape,collect);
+    pos.z+=sin(theta+collect*3.14159)*sin(collect*3.14159)*1.25;
+    opacity=smoothstep(appear,appear+.7,t);
+    float slip=aLetter.w+(1.-(shape.y-1.86)/1.82)*.44+detail*.65;
+    float age=max(0.,t-slip);
+    vec2 impact=vec2(shape.x+sin(detail*24.)*.56,(seed-.5)*1.58);
+    float impactY=openingGround(impact,finalHeight(impact),t)+.027;
+    float acceleration=2.3+seed*1.65;
+    float drop=sqrt(max(.04,2.*(shape.y-impactY)/acceleration));
+    if(t>slip){
+      pos.xz=mix(shape.xz,impact,min(1.,age/drop));
+      pos.y=max(impactY,shape.y-.5*acceleration*age*age);
+      if(age>drop){
+        float spill=smoothstep(17.4,24.9,t-.85*detail);
+        pos.xz=mix(impact,aLanding.xy,spill);
+        float ground=openingGround(pos.xz,finalHeight(pos.xz),t);
+        float bounceAge=age-drop;
+        pos.y=ground+.021+.13*sin(min(bounceAge,.66)*4.75)*exp(-bounceAge*4.)
+          +sin(spill*3.14159)*(.04+seed*.22);
+      }
+    }
+    opacity*=1.-smoothstep(25.0+detail,28.5+detail,t);
+    size*=.91+.25*collect;
+  }
+  vec4 viewPosition=uView*vec4(pos,1.);
+  gl_Position=uProjection*viewPosition;
+  gl_PointSize=clamp(uDpr*size*9./max(1.,-viewPosition.z),.75,5.2);
+  float lit=.55+seed*.36+detail*.08;
+  vSand=mix(vec3(.48,.34,.20),vec3(.91,.76,.50),lit);
+  vAlpha=opacity*(.36+seed*.37);
+  if(aLetter.w<0.)vAlpha=opacity*.96;
+}
+`;
+const openingFragment = `#version 300 es
+precision highp float;
+in float vAlpha;
+in vec3 vSand;
+out vec4 color;
+void main(){
+  float r=length(gl_PointCoord-.5);
+  float alpha=(1.-smoothstep(.12,.5,r))*vAlpha;
+  if(alpha<.005)discard;
+  color=vec4(vSand,alpha);
+}
+`;
+
+class CinematicOpening {
+  constructor(gl, makeProgram, mobile) {
+    this.gl = gl;
+    this.makeProgram = makeProgram;
+    this.perLetter = mobile ? 2800 : 6200;
+    this.elapsed = 0;
+    this.active = false;
+  }
+
+  start() {
+    if (!this.resources) {
+      const gl = this.gl;
+      const program = this.makeProgram(openingVertex, openingFragment);
+      const grains = openingGrains(this.perLetter);
+      const buffer = gl.createBuffer();
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, grains, gl.STATIC_DRAW);
+      for (const [name, offset] of [['aLetter', 0], ['aLanding', 16]]) {
+        const location = gl.getAttribLocation(program, name);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, 4, gl.FLOAT, false, 32, offset);
+      }
+      gl.bindVertexArray(null);
+      gl.bindBuffer(gl.ARRAY_BUFFER, null);
+      const uniform = Object.fromEntries(['uView','uProjection','uHeight','uGrid','uOpening','uDpr']
+        .map(name => [name, gl.getUniformLocation(program, name)]));
+      this.resources = { program, buffer, vao, uniform, count: grains.length / 8 };
+    }
+    this.elapsed = 0;
+    this.active = true;
+  }
+
+  advance(seconds) {
+    this.elapsed = Math.min(OPENING_LENGTH, this.elapsed + Math.max(0, seconds));
+    return this.elapsed >= OPENING_LENGTH;
+  }
+
+  stop() {
+    this.active = false;
+    if (!this.resources) return;
+    const { gl } = this;
+    const { program, buffer, vao } = this.resources;
+    gl.deleteVertexArray(vao);
+    gl.deleteBuffer(buffer);
+    gl.deleteProgram(program);
+    this.resources = null;
+  }
+
+  draw(view, projection, grid, dpr) {
+    const { gl } = this;
+    const { program, vao, uniform: u, count } = this.resources;
+    gl.useProgram(program);
+    gl.uniformMatrix4fv(u.uView, false, view);
+    gl.uniformMatrix4fv(u.uProjection, false, projection);
+    gl.uniform1i(u.uHeight, 0);
+    gl.uniform1f(u.uGrid, grid);
+    gl.uniform1f(u.uOpening, this.elapsed);
+    gl.uniform1f(u.uDpr, dpr);
+    gl.bindVertexArray(vao);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.drawArrays(gl.POINTS, 0, this.elapsed < 5 ? 1 : count);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.bindVertexArray(null);
+    gl.useProgram(null);
+  }
+}
+
+const canvas=document.querySelector('#sand'),status=document.querySelector('#state');
+const fail=message=>{document.querySelector('#errorMessage').textContent=message;document.querySelector('#error').hidden=false;};
+const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+if(!gl){fail('WebGL 2를 사용할 수 없습니다. 브라우저의 하드웨어 가속을 켜거나 최신 Safari·Chrome에서 다시 열어주세요.');}
+else{try{start();}catch(error){console.error(error);fail('그래픽 초기화에 실패했습니다. '+error.message);}}
+function start(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mobile=matchMedia('(max-width:700px)').matches;
+ const writing=new SandWriting();
+ const field=new SandField(mobile?128:160),n=field.n;
+ let inputSource='pointer',handCamera=null;
+ let mode='sweep',width=1,height=1,dpr=1,quality=mobile?1.25:1.7;
+ let eye=[0,9,11.5],target=[0,0,0],fov=.74,aspect=1;
+ let pointer={x:0,z:0,px:0,pz:0,down:false,inside:false,speed:0,lastMove:0,clientX:0,clientY:0,keyboard:false};
+ let pointerId=null,hidden=document.hidden,accumulator=0,last=performance.now(),elapsed=0,burstIndex=0,lastBurst=-10,frames=0,frameTime=0,statsTime=0,resetting=false;
+ const bursts=new Float32Array(48),directions=new Float32Array(24);for(let i=0;i<12;i++)bursts[i*4+2]=-100;
+ function program(vs,fs){const p=gl.createProgram();for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
+ const surface=program(surfaceVertex,surfaceFragment),grain=program(grainVertex,grainFragment);
+ const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const su=locations(surface),gu=locations(grain);
+ const opening=new CinematicOpening(gl,program,mobile);
+ const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,n,0,gl.RG,gl.FLOAT,field.renderHeights());
+ function attribute(p,data,size){const vao=gl.createVertexArray();gl.bindVertexArray(vao);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,0,0);return vao;}
+ const vertices=new Float32Array(n*n*2);let k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){vertices[k++]=(i/(n-1)-.5)*SIZE;vertices[k++]=(j/(n-1)-.5)*SIZE;}
+ const indices=new Uint16Array((n-1)*(n-1)*6);k=0;for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i;for(const index of [a,a+n,a+1,a+1,a+n,a+n+1])indices[k++]=index;}
+ const surfaceVAO=attribute(surface,vertices,2);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+ const grainCount=mobile?65000:155000;const points=new Float32Array(grainCount*3);let seed=1024;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}for(let i=0;i<grainCount;i++){points[i*3]=(random()-.5)*SIZE;points[i*3+1]=random();points[i*3+2]=(random()-.5)*SIZE;}
+ const grainVAO=attribute(grain,points,3);gl.bindVertexArray(null);
+ // Stage 4: time capsule shares this WebGL2 context; data loads asynchronously and is optional.
+ const capsule=new TimeCapsule(gl,{field,reduced});let capsuleWords=0,lastVP=null,parallax=[0,0],parallaxTarget=[0,0],capsuleStage='off';
+ // Stage 4.1: visitor capsules join the analysed words as newborn words.
+ const plants=new PlantStore();let baseWords=[],wordsDirty=false;
+ function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
+ loadWords().then(words=>{baseWords=words;refreshWords();});
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
+ function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=aspect<.8?[0,12.8,15.5]:[0,9,11.5];}
+ addEventListener('resize',resize);resize();
+ function world(clientX,clientY){const rect=canvas.getBoundingClientRect();const r=ray((clientX-rect.left)/width*2-1,1-(clientY-rect.top)/height*2,eye,target,fov,aspect);let t=-eye[1]/r[1];for(let i=0;i<5;i++)t=(field.sample(eye[0]+r[0]*t,eye[2]+r[2]*t)-eye[1])/r[1];return {x:eye[0]+r[0]*t,z:eye[2]+r[2]*t};}
+ function updatePointer(e){if(opening.active)return;if(handCamera?.state==='running'||handCamera?.state==='starting')return;pointer.keyboard=false;const p=world(e.clientX,e.clientY),now=performance.now();const delta=(now-pointer.lastMove)/1000;pointer.speed=delta>0&&delta<.15?Math.min(20,Math.hypot(p.x-pointer.x,p.z-pointer.z)/delta):0;pointer.x=p.x;pointer.z=p.z;pointer.inside=Math.hypot(p.x/6.4,p.z/5.3)<.97;pointer.lastMove=now;pointer.clientX=e.clientX;pointer.clientY=e.clientY;}
+ function ndc(e){const rect=canvas.getBoundingClientRect();return [(e.clientX-rect.left)/width*2-1,1-(e.clientY-rect.top)/height*2];}
+ canvas.addEventListener('pointerdown',e=>{if(opening.active||e.button!==0)return;
+   if(plant.state==='placing'){const p=world(e.clientX,e.clientY);commitPlant(p.x,p.z);return;}
+   if(plant.state==='animating')return;
+   if(capsule.engaged){const [x,y]=ndc(e);if(capsule.exploring&&lastVP){const i=capsule.pick(lastVP,x,y,aspect);capsule.pinned=i;capsule.hover=i;}return;}
+   if(lastVP&&pointerId===null&&mode!=='draw'){const [x,y]=ndc(e);if(capsule.hits(lastVP,x,y,aspect)){openCapsule();return;}}
+   if(pointerId!==null)return;stopHandsForPointer();updatePointer(e);pointer.px=pointer.x;pointer.pz=pointer.z;pointer.down=true;pointerId=e.pointerId;canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});document.body.classList.add('working');document.querySelector('#arrival').style.display='none';});
+ canvas.addEventListener('pointermove',e=>{
+   if(opening.active)return;
+   if(capsule.engaged){const [x,y]=ndc(e);parallaxTarget=[x,y];if(capsule.exploring&&lastVP&&handCamera?.state!=='running')capsule.hover=capsule.pick(lastVP,x,y,aspect);canvas.style.cursor=capsule.hover>=0?'pointer':'';return;}
+   if(lastVP&&pointerId===null&&handCamera?.state!=='running'){const [x,y]=ndc(e);canvas.style.cursor=plant.state==='placing'?'crosshair':capsule.hits(lastVP,x,y,aspect)?'pointer':'';plantHover=plant.state==='idle'?pickPlant(e.clientX,e.clientY):-1;}
+   if(pointerId!==null&&e.pointerId!==pointerId)return;updatePointer(e);});
+ function release(){writing.end(performance.now());pointer.down=false;pointer.speed=0;pointerId=null;document.body.classList.remove('working');}
+ canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
+ function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
+ function reset(){if(capsule.engaged)return;writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ document.querySelector('#reset').onclick=reset;
+ const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
+ document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
+ document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
+ addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open)return;
+   if(opening.active){
+     if(e.key==='Escape'){e.preventDefault();finishOpening();}
+     else if(e.key.toLowerCase()==='r'&&!e.repeat){e.preventDefault();playOpening();}
+     return;
+   }
+   if(e.shiftKey&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.key.toLowerCase()==='r'&&!e.repeat&&!capsule.engaged&&plant.state==='idle'){
+     e.preventDefault();playOpening();return;
+   }
+   if(plant.state==='animating')return;
+   if(plant.state==='placing'){
+     if(e.key==='Escape')cancelPlacing();
+     else if((e.key==='Enter'||e.code==='Space')&&!e.repeat){e.preventDefault();commitPlant(pointer.x,pointer.z);}
+     else if(e.key.startsWith('Arrow')){e.preventDefault();pointer.inside=true;pointer.x=Math.max(-5,Math.min(5,pointer.x+(e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0)));pointer.z=Math.max(-4,Math.min(4,pointer.z+(e.key==='ArrowUp'?-.15:e.key==='ArrowDown'?.15:0)));}
+     return;
+   }if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
+   if(capsule.engaged){
+     if(e.key==='Escape'||(e.key.toLowerCase()==='c'&&!e.repeat)){e.preventDefault();closeCapsule();}
+     else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(capsule.exploring)capsule.step(e.key==='ArrowRight'?1:-1);}
+     else if(e.key.toLowerCase()==='h'&&!e.repeat)document.body.classList.toggle('quiet');
+     return;
+   }
+   if(e.key.toLowerCase()==='c'&&!e.repeat&&help.hidden){openCapsule();return;}if(e.key==='Escape'){if(handCamera?.state==='running'||handCamera?.state==='starting')stopHandsForPointer();document.body.classList.remove('quiet');if(!help.hidden)toggleHelp(false);release();}if(!help.hidden)return;
+   if(['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||e.code==='Space')stopHandsForPointer();
+   if(['1','2','3'].includes(e.key))setMode(['sweep','gather','draw'][Number(e.key)-1]);
+   if(e.key.toLowerCase()==='r'&&!e.repeat)reset();if(e.key.toLowerCase()==='h'&&!e.repeat)document.body.classList.toggle('quiet');
+   if(e.key.startsWith('Arrow')){e.preventDefault();pointer.keyboard=true;pointer.inside=true;const dx=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0,dz=e.key==='ArrowUp'?-.12:e.key==='ArrowDown'?.12:0;pointer.x=Math.max(-5,Math.min(5,pointer.x+dx));pointer.z=Math.max(-4,Math.min(4,pointer.z+dz));pointer.speed=2;pointer.lastMove=performance.now();}
+   if(e.code==='Space'){e.preventDefault();pointer.keyboard=true;pointer.inside=true;if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}pointer.down=true;document.querySelector('#arrival').style.display='none';}
+ });addEventListener('keyup',e=>{if(e.code==='Space')release();});
+ document.addEventListener('visibilitychange',()=>{hidden=document.hidden;if(hidden&&handCamera?.state!=='off')handCamera?.stop('카메라를 껐어요. 돌아오면 다시 켜주세요.');release();last=performance.now();accumulator=0;});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hidden=true;finishOpening();handCamera?.stop();release();fail('그래픽 연결이 중단됐습니다. 다시 열기를 눌러 복구해주세요.');});
+
+ const cameraButton=document.querySelector('#cameraButton'),consent=document.querySelector('#cameraConsent');
+ const video=document.querySelector('#handVideo'),preview=document.querySelector('#cameraPreview'),previewToggle=document.querySelector('#previewToggle');
+ function stopHandsForPointer(){
+   if(handCamera&&(handCamera.state==='starting'||handCamera.state==='running'))handCamera.stop();
+   inputSource='pointer';
+ }
+ const previewSeparator=document.querySelector('#previewSeparator');
+ function setCameraPreview(visible){
+   preview.classList.toggle('visible',visible);
+   preview.setAttribute('aria-hidden',String(!visible));
+   previewToggle.setAttribute('aria-expanded',String(visible));
+   previewToggle.textContent=visible?'카메라 화면 숨기기':'카메라 화면 보기';
+ }
+ function showCameraState(state,message){
+   cameraButton.textContent=state==='starting'?'준비 취소':state==='running'?'카메라 끄기':'손으로 참여';
+   cameraButton.setAttribute('aria-pressed',String(state==='running'));
+   const running=state==='running';
+   previewToggle.hidden=!running;
+   previewSeparator.hidden=!running;
+   if(!running)setCameraPreview(false);
+   status.textContent=message;
+   if(state==='off'||state==='error'){inputSource='pointer';release();setMode(mode);}
+ }
+ handCamera=new HandCamera({video,onState:showCameraState,onSample:sample=>{
+   if(plant.state==='placing'){plantHand(sample);return;}
+   if(plant.state==='animating'){if(inputSource==='hand')release();return;}
+   if(capsule.engaged){capsuleHand(sample);return;}
+   if(!sample||!sample.ready||!help.hidden||resetting){if(inputSource==='hand')release();if(handCamera.state==='running')status.textContent=!help.hidden?'안내를 닫으면 손으로 참여할 수 있어요':sample?'손 모양을 잠깐 유지해주세요':'손바닥을 카메라 앞에 보여주세요';return;}
+   const previousMode=mode,wasActive=pointer.down&&inputSource==='hand';
+   if(sample.mode!==mode)setMode(sample.mode);
+   inputSource='hand';pointer.keyboard=false;
+   const x=(sample.x-.5)*11,z=(sample.y-.5)*8.4,now=performance.now();
+   const dt=Math.max(.001,(now-pointer.lastMove)/1000);
+   const speed=wasActive&&previousMode===mode?Math.min(20,Math.hypot(x-pointer.x,z-pointer.z)/dt):0;
+   pointer.x=x;pointer.z=z;pointer.inside=Math.hypot(x/6.4,z/5.3)<.97;
+   pointer.speed=speed;pointer.lastMove=now;pointer.down=sample.active&&pointer.inside;
+   plantHover=sample.mode!=='draw'?pickPlantWorld(x,z):-1;
+   if(!pointer.down||previousMode!==mode)writing.end(now);
+   if(!wasActive||previousMode!==mode){pointer.px=x;pointer.pz=z;}
+   document.body.classList.toggle('working',pointer.down);
+   document.querySelector('#arrival').style.display='none';
+   document.querySelector('#guidance').textContent=({sweep:'펼친 손바닥으로 천천히 쓸어보세요',gather:'주먹을 쥔 자리에 모래가 모여듭니다',draw:'검지 끝으로 선을 그려보세요'})[mode];
+   status.textContent=pointer.inside?({sweep:'손바닥 · 쓸기',gather:'주먹 · 모으기',draw:'검지 · 새기기'})[mode]:'손을 화면 중앙 쪽으로 움직여주세요';
+ }});
+
+ const cameraSelect=document.querySelector('#cameraSelect'),cameraNote=document.querySelector('#cameraNote');
+ const cameraStart=document.querySelector('#cameraStart'),cameraUnlock=document.querySelector('#cameraUnlock');
+ let cameraListSerial=0,cameraProbeSerial=0;
+ async function refreshCameras(){
+   const serial=++cameraListSerial,selected=cameraSelect.value;
+   cameraStart.disabled=true;
+   if(!navigator.mediaDevices?.enumerateDevices){cameraNote.textContent='localhost 또는 HTTPS에서 열어주세요.';return;}
+   try{
+     const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId);
+     if(serial!==cameraListSerial||!consent.open)return;
+     const named=devices.filter(d=>d.label);
+     cameraSelect.replaceChildren(new Option('연결할 카메라 선택',''));
+     for(const d of named)cameraSelect.add(new Option(d.label,d.deviceId));
+     cameraSelect.value=named.some(d=>d.deviceId===selected)?selected:preferredHandCamera(named);
+     cameraStart.disabled=!cameraSelect.value;
+     cameraUnlock.hidden=named.length>0;
+     cameraNote.textContent=cameraSelect.value?'선택된 카메라만 연결합니다. 다른 장치로 자동 전환하지 않아요.':named.length?'목록에서 FaceTime HD 카메라 또는 맥북 내장 카메라를 골라주세요.':'처음에는 권한을 허용해야 이름을 볼 수 있어요. 아래 이름 확인을 누르면 브라우저 기본 카메라가 잠깐 켜졌다 꺼질 수 있습니다.';
+   }catch{cameraNote.textContent='카메라 목록을 읽지 못했어요. 브라우저 권한을 확인해주세요.';}
+ }
+ cameraSelect.onchange=()=>{cameraStart.disabled=!cameraSelect.value;};
+ document.querySelector('#cameraRefresh').onclick=refreshCameras;
+ cameraUnlock.onclick=async()=>{
+   if(!navigator.mediaDevices?.getUserMedia)return;
+   const token=++cameraProbeSerial;cameraUnlock.disabled=true;
+   cameraNote.textContent='권한을 허용하면 카메라 이름을 확인하고 즉시 끕니다.';
+   try{
+     const temporary=await handWithTimeout(navigator.mediaDevices.getUserMedia({video:true,audio:false}),30000,s=>s.getTracks().forEach(t=>t.stop()));
+     temporary.getTracks().forEach(t=>t.stop());
+     if(token===cameraProbeSerial&&consent.open)await refreshCameras();
+   }catch{if(token===cameraProbeSerial&&consent.open)cameraNote.textContent='권한을 허용하지 않았거나 카메라에 접근할 수 없어요. 마우스로 계속할 수 있습니다.';}
+   finally{cameraUnlock.disabled=false;}
+ };
+ consent.addEventListener('close',()=>{++cameraListSerial;++cameraProbeSerial;});
+ navigator.mediaDevices?.addEventListener('devicechange',()=>{if(consent.open)refreshCameras();});
+ cameraButton.onclick=()=>{
+   if(handCamera.state==='running'||handCamera.state==='starting'){handCamera.stop();return;}
+   release();consent.showModal();refreshCameras();
+ };
+ document.querySelector('#cameraCancel').onclick=()=>consent.close();
+ document.querySelector('#cameraStart').onclick=()=>{
+   const deviceId=cameraSelect.value;
+   if(!deviceId){cameraNote.textContent='맥북 카메라를 선택해주세요.';return;}
+   consent.close();
+   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){showCameraState('error','카메라는 localhost 또는 HTTPS에서 열어주세요. README의 실행 방법을 확인해주세요.');return;}
+   handCamera.start({deviceId,label:cameraSelect.selectedOptions[0]?.textContent||''});
+ };
+ previewToggle.onclick=()=>{if(handCamera.state==='running')setCameraPreview(!preview.classList.contains('visible'));};
+ addEventListener('pagehide',()=>handCamera.stop());
+ addEventListener('blur',()=>{if(handCamera.state==='running')handCamera.stop('창을 벗어나 카메라를 껐어요. 다시 켜서 참여해주세요.');});
+ // ── Stage 4: capsule view controls ──
+ const capsuleButton=document.querySelector('#capsuleButton'),capsuleLabel=document.querySelector('#capsuleLabel'),capsuleCursor=document.querySelector('#capsuleCursor');
+ let dwell={index:-1,since:0},fistSince=0,labelKey='';
+ function openCapsule(){if(plant.state!=='idle')return;if(!help.hidden)toggleHelp(false);release();pointer.inside=false;capsule.open();document.body.classList.add('capsule-view');document.querySelector('#arrival').style.display='none';}
+ function closeCapsule(){capsule.close();fistSince=0;dwell={index:-1,since:0};capsuleCursor.classList.remove('visible');}
+ capsuleButton.onclick=()=>capsule.direction>0?closeCapsule():openCapsule();
+ function capsuleHand(sample){
+   const now=performance.now();
+   if(!sample||!sample.ready){capsuleCursor.classList.remove('visible');dwell={index:-1,since:now};fistSince=0;if(capsule.pinned<0)capsule.hover=-1;return;}
+   const x=sample.x*2-1,y=1-sample.y*2;parallaxTarget=[x,y];
+   capsuleCursor.style.transform=`translate(${sample.x*width}px,${sample.y*height}px)`;capsuleCursor.classList.add('visible');
+   if(sample.mode==='gather'){fistSince||=now;const p=Math.min(1,(now-fistSince)/1400);capsuleCursor.style.setProperty('--p',p);capsuleCursor.dataset.mode='close';status.textContent='주먹을 유지하면 캡슐이 닫힙니다';if(p>=1)closeCapsule();return;}
+   fistSince=0;capsuleCursor.dataset.mode='point';
+   const i=capsule.exploring&&lastVP?capsule.pick(lastVP,x,y,aspect):-1;capsule.hover=i;
+   if(i!==dwell.index)dwell={index:i,since:now};else if(i>=0&&now-dwell.since>650)capsule.pinned=i;
+   capsuleCursor.style.setProperty('--p',i>=0?Math.min(1,(now-dwell.since)/650):0);
+ }
+ function capsuleStatus(){
+   const next=!capsule.engaged?'off':capsule.closing?'closing':capsule.exploring?'exploring':'opening';
+   if(next===capsuleStage)return;capsuleStage=next;
+   capsuleButton.textContent=capsule.direction>0?'캡슐 닫기':'캡슐 보기';capsuleButton.setAttribute('aria-pressed',String(capsule.direction>0));
+   const hand=handCamera?.state==='running';
+   document.body.classList.toggle('capsule-view',next!=='off');
+   if(next==='off'){if(wordsDirty)refreshWords();status.textContent=hand?'손으로 참여 중':'순간의 지형 · 4단계 연구';setMode(mode);}
+   else if(next==='opening')status.textContent='캡슐이 열립니다';
+   else if(next==='closing')status.textContent='기억이 캡슐로 돌아갑니다';
+   else status.textContent=!capsule.hasData?'단어 데이터가 아직 연결되지 않았습니다 · Esc 닫기':hand?'손끝을 구체 위에 머물러 보세요 · 주먹을 쥐면 닫힙니다':'구체 위에 머물러 보세요 · ← → 탐색 · Esc 닫기';
+ }
+ function updateCapsuleLabel(){
+   let key=null,info=null,pos=null;
+   if(capsule.exploring&&capsule.selected>=0){const i=capsule.selected;info=capsule.info(i);pos=capsule.positions[i];key='c'+i;}
+   else if(!capsule.engaged&&plant.state==='idle'&&mode!=='draw'&&plants.items[plantHover]&&canReadPlant(plants.items[plantHover])){const r=plants.items[plantHover];info={term:r.term,phase:'나의 말 · 모래 아래',plantedAt:r.createdAt,meaning:r.memory,handwriting:r.handwriting,series:[]};pos=[r.x,field.sample(r.x,r.z)+.08,r.z];key='p'+r.id;}
+   if(!info){if(labelKey!==null){capsuleLabel.classList.remove('visible');labelKey=null;}return;}
+   if(key!==labelKey){labelKey=key;
+     capsuleLabel.querySelector('h3').textContent=info.term;
+     const years=info.plantedAt?`${plantDate(info.plantedAt)} 묻음`:[info.born&&`${info.born} ${info.raw?'탄생':'첫 관측'}`,info.peakYear&&`${info.peakYear} 정점`,info.deathYear&&(info.deathPredicted?`${info.deathYear} 소멸 예측(모델 추정)`:`${info.deathYear} 소멸`)].filter(Boolean).join(' · ');
+     capsuleLabel.querySelector('.phase').textContent=[info.phase&&(info.phase+(info.derived?' (추이 기반)':'')),years].filter(Boolean).join('  ·  ');
+     capsuleLabel.querySelector('.meaning').textContent=info.meaning||'';
+     const replay=capsuleLabel.querySelector('.ink-replay');
+     const strokes=cleanHandwriting(info.handwriting);
+     replay.toggleAttribute('hidden',!strokes.length);
+     paintWriting(replay,strokes,{replay:true});
+     const svg=capsuleLabel.querySelector('svg:not(.ink-replay)'),v=info.series;
+     if(v.length>1){const max=Math.max(...v)||1;svg.querySelector('polyline').setAttribute('points',v.map((y,k)=>`${(k/(v.length-1)*120).toFixed(1)},${(26-y/max*24).toFixed(1)}`).join(' '));svg.style.display='';}else svg.style.display='none';
+   }
+   const s=capProjectScreen(pos);if(!s)return;
+   const flip=s[0]>width-300;capsuleLabel.classList.toggle('flip',flip);capsuleLabel.style.transform=`translate(${Math.round(flip?s[0]-22-capsuleLabel.offsetWidth:s[0]+22)}px,${Math.round(s[1]-14)}px)`;capsuleLabel.classList.add('visible');
+ }
+ function capProjectScreen(p){if(!lastVP)return null;const m=lastVP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=0)return null;return [((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*width,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*height];}
+ // ── Stage 4.1: visitor capsules (write a word → choose a spot → it is sealed and buried) ──
+ const composer=document.querySelector('#plantComposer'),plantForm=document.querySelector('#plantForm'),plantTerm=document.querySelector('#plantTerm'),plantMemory=document.querySelector('#plantMemory'),plantNote=document.querySelector('#plantNote'),plantButton=document.querySelector('#plantButton'),plantClear=document.querySelector('#plantClear');
+ const PLANT_NOTE='이 기기의 브라우저에만 보관됩니다 · 서버로 보내지 않습니다',BIG_CAPSULE=[3.05,-1.55];
+ let plant={state:'idle'},plantHover=-1,clearArmed=0,draftWriting=[];
+ const inkPrompt=document.querySelector('#inkPrompt'),inkPreview=document.querySelector('#inkPreview'),inkTransfer=document.querySelector('#inkTransfer');
+ let transfer=null;
+ document.querySelector('#inkSave').onclick=()=>openComposer(cleanHandwriting(writing.strokes));
+ document.querySelector('#inkDiscard').onclick=()=>{writing.clear();field.clearEngraving();inkPrompt.hidden=true;canvas.focus();};
+ function updateWriting(now){
+   if(!pointer.down||!pointer.inside||mode!=='draw'||capsule.engaged||plant.state!=='idle'||!help.hidden)writing.end(now);
+   inkPrompt.hidden=mode!=='draw'||!writing.ready(now)||capsule.engaged||plant.state!=='idle'||composer.open||!help.hidden;
+ }
+ function animateWritingTransfer(){
+   if(!transfer)return;
+   if(plant.state!=='animating'||plant.t>=2.5){inkTransfer.toggleAttribute('hidden',true);transfer=null;return;}
+   const progress=plantEase((plant.t-.25)/1.9);
+   const point=capProjectScreen([plant.x,plant.ground+.3,plant.z]);
+   if(!point)return;
+   const {cx,cy,group}=transfer;
+   // Take the actual strokes off the sand and guide them into the capsule mouth.
+   group.setAttribute('transform',`translate(${(point[0]-cx)*progress} ${(point[1]-cy)*progress-55*Math.sin(progress*Math.PI)}) translate(${cx} ${cy}) scale(${1-.96*progress}) translate(${-cx} ${-cy})`);
+   group.style.opacity=String((1-progress)*.93);
+ }
+ const plantEase=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+ function baseHeight(x,z){return field.sample(x,z,field.base);}
+ // Buried capsules rest just below the original terrain: sweeping the sand away reveals them.
+ const buriedY=(x,z)=>baseHeight(x,z)-.1-MINI_HEIGHT;
+ function idleStatus(){return handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';}
+ function openComposer(strokes=[]){
+   if(capsule.engaged||plant.state!=='idle'){status.textContent='캡슐을 닫은 뒤 묻을 수 있어요';return;}
+   if(plants.full){status.textContent='이 기기에 묻을 수 있는 캡슐이 가득 찼어요';return;}
+   if(!help.hidden)toggleHelp(false);release();draftWriting=strokes;inkPreview.toggleAttribute('hidden',!strokes.length);paintWriting(inkPreview,strokes);plantTerm.placeholder=strokes.length?'단어 이름 (선택)':'남기고 싶은 말';plantNote.textContent=PLANT_NOTE;plantNote.classList.remove('error');composer.showModal();plantTerm.focus();
+ }
+ plantButton.onclick=()=>plant.state==='placing'?cancelPlacing():openComposer();
+ document.querySelector('#plantCancel').onclick=()=>composer.close();
+ plantForm.addEventListener('submit',e=>{e.preventDefault();const v=validatePlant(plantTerm.value.trim()||(draftWriting.length?'손글씨':''),plantMemory.value);
+   if(!v.ok){plantNote.textContent=v.error;plantNote.classList.add('error');return;}
+   composer.close();plantTerm.value='';plantMemory.value='';
+   plant={state:'placing',draft:{...v,handwriting:draftWriting},fist:0};document.body.classList.add('planting');plantButton.setAttribute('aria-pressed','true');plantButton.textContent='묻기 취소';
+   if(!pointer.inside){pointer.x=-1.6;pointer.z=.9;pointer.inside=true;}
+   status.textContent=handCamera?.state==='running'?`「${v.term}」 · 손바닥으로 자리를 고르고 주먹을 잠시 쥐세요`:`「${v.term}」 · 모래 위 묻을 자리를 누르세요 · Esc 취소`;
+ });
+ function endPlantMode(message){plantButton.disabled=false;document.body.classList.remove('planting');plantButton.setAttribute('aria-pressed','false');plantButton.textContent='캡슐 묻기';capsuleCursor.classList.remove('visible');status.textContent=message;}
+ function cancelPlacing(){plant={state:'idle'};endPlantMode(idleStatus());}
+ function commitPlant(x,z){
+   if(plant.state!=='placing')return;
+   if(!Number.isFinite(x+z)||Math.hypot(x/6.4,z/5.3)>.82){status.textContent='모래 안쪽을 골라주세요';return;}
+   if(Math.hypot(x-BIG_CAPSULE[0],z-BIG_CAPSULE[1])<1.1){status.textContent='큰 캡슐과 조금 떨어진 자리를 골라주세요';return;}
+   if(plants.items.some(r=>Math.hypot(r.x-x,r.z-z)<.42)){status.textContent='이미 다른 캡슐이 묻힌 자리예요';return;}
+   const res=plants.add({...plant.draft,x,z});if(!res.ok){status.textContent=res.error;return;}
+   plant={state:'animating',record:res.record,saved:res.saved,x:res.record.x,z:res.record.z,t:0,ground:field.sample(x,z),bottom:buriedY(x,z),lastBurst:0};
+   if(res.record.handwriting?.length){
+     transfer=paintWriting(inkTransfer,res.record.handwriting,{width,height,project:([px,pz])=>capProjectScreen([px,field.sample(px,pz)+.025,pz])});
+     if(transfer)inkTransfer.toggleAttribute('hidden',false);
+     writing.clear();field.clearEngraving();
+   }
+   release();capsuleCursor.classList.remove('visible');plantButton.disabled=true;plantButton.textContent='묻는 중';status.textContent=`「${res.record.term}」을 캡슐에 담습니다`;
+ }
+ function plantHand(sample){
+   const now=performance.now();
+   if(!sample||!sample.ready){plant.fist=0;capsuleCursor.classList.remove('visible');return;}
+   pointer.x=(sample.x-.5)*11;pointer.z=(sample.y-.5)*8.4;pointer.inside=Math.hypot(pointer.x/6.4,pointer.z/5.3)<.97;pointer.down=false;pointer.lastMove=now;
+   capsuleCursor.style.transform=`translate(${sample.x*width}px,${sample.y*height}px)`;capsuleCursor.classList.add('visible');capsuleCursor.dataset.mode='point';
+   if(sample.mode==='gather'){plant.fist||=now;const p=Math.min(1,(now-plant.fist)/1000);capsuleCursor.style.setProperty('--p',p);if(p>=1){plant.fist=0;commitPlant(pointer.x,pointer.z);}}
+   else{plant.fist=0;capsuleCursor.style.setProperty('--p',0);}
+ }
+ // Choreography (s): descend open 0–1.6 · word light falls in .4–2.0 · lid seals 2.0–3.0 · sinks 3.2–5.6 · settles to 6.4
+ function updatePlanting(dt){
+   if(plant.state!=='animating')return null;
+   plant.t+=dt*(reduced?2.4:1);const t=plant.t,{x,z}=plant;
+   const arrive=1-Math.pow(1-Math.min(1,t/1.6),3),sink=plantEase((t-3.2)/2.4),rest=plant.ground-.03;
+   const y=sink>0?rest+(plant.bottom-rest)*sink:plant.ground+2.2*(1-arrive)-.03;
+   const fall=plantEase((t-.4)/1.6),wy=plant.ground+3.4+(y+.14-(plant.ground+3.4))*fall;
+   const seal=Math.sin(Math.PI*Math.max(0,Math.min(1,(t-2.5)/1)));
+   if(t>3.2&&t<5.6){field.brush(x,z,'gather',0,1/60*Math.min(1,dt*60));
+     if(!reduced&&elapsed-plant.lastBurst>.16){const i=burstIndex++%12;bursts.set([x,z,elapsed,.35+.25*(1-sink)],i*4);const a=Math.random()*6.28;directions.set([Math.cos(a),Math.sin(a)],i*2);plant.lastBurst=elapsed;}}
+   if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();
+     endPlantMode(saved?`「${r.term}」을 모래에 묻었습니다 · 캡슐 보기에서 별자리로 만날 수 있어요`:`「${r.term}」을 묻었지만 이 브라우저에 저장되지 않아 새로고침하면 사라집니다`);return null;}
+   const env=plantEase(t/1.6)*(1-plantEase((t-5.0)/1.4));
+   return {mini:{x,y,z,open:1-plantEase((t-2.0)/1.0),seal,glow:.35+.9*fall*(1-sink*.8),twist:-.5*plantEase((t-2.0)/1.0)},
+     light:t<5.8?[x,wy,z,.045,.84,.96,.93,1.3*(1-sink)]:null,focus:[x,plant.ground,z],env};
+ }
+ function plantScene(active){
+   const minis=[],markers=[];
+   plants.items.forEach((r,i)=>{if(active&&r.id===plant.record.id)return;const h=field.sample(r.x,r.z);
+     const reveal=Math.max(0,Math.min(1,(baseHeight(r.x,r.z)-h)*3.5)),hover=i===plantHover?1:0;
+     minis.push({x:r.x,y:buriedY(r.x,r.z),z:r.z,open:0,seal:0,glow:.2+reveal*.6});
+     markers.push([r.x,h+.03,r.z,.05,.84,.96,.93,.13+.05*Math.sin(elapsed*.8+i*1.7)*(reduced?0:1)+reveal*.35+hover*.4]);});
+   if(active)minis.push(active.mini);
+   return {minis,markers};
+ }
+ function canReadPlant(record){return !record.handwriting?.length||baseHeight(record.x,record.z)-field.sample(record.x,record.z,field.height,false)>.095;}
+ function pickPlantWorld(x,z){
+   let nearest=-1,distance=.56;
+   plants.items.forEach((record,i)=>{const d=Math.hypot(record.x-x,record.z-z);if(d<distance&&canReadPlant(record)){nearest=i;distance=d;}});
+   return nearest;
+ }
+ function pickPlant(clientX,clientY){if(!lastVP)return -1;const rect=canvas.getBoundingClientRect();let best=-1,bestD=20;
+   plants.items.forEach((r,i)=>{if(!canReadPlant(r))return;const s=capProjectScreen([r.x,field.sample(r.x,r.z)+.03,r.z]);if(!s)return;const d=Math.hypot(s[0]-(clientX-rect.left),s[1]-(clientY-rect.top));if(d<bestD){best=i;bestD=d;}});return best;}
+ function refreshClear(){const n=plants.items.length;plantClear.hidden=n===0;plantClear.textContent=`이 기기에 묻은 캡슐 모두 지우기 (${n})`;clearArmed=0;}
+ helpButton.addEventListener('click',refreshClear);refreshClear();
+ plantClear.onclick=()=>{if(plant.state!=='idle')return;const now=performance.now();if(now-clearArmed>4000){clearArmed=now;plantClear.textContent='한 번 더 누르면 모두 지워집니다';return;}
+   plants.clear();plantHover=-1;refreshClear();refreshWords();status.textContent='이 기기에 묻은 캡슐을 모두 지웠습니다';};
+ function applyBrush(dt){
+   if(!pointer.down||!pointer.inside||resetting||capsule.engaged||plant.state!=='idle')return;
+   const distance=Math.hypot(pointer.x-pointer.px,pointer.z-pointer.pz);
+   const drawing=mode==='draw';
+   const steps=Math.min(32,Math.max(1,Math.ceil(distance/(drawing?.059:.16))));
+   for(let i=1;i<=steps;i++){
+     const t=i/steps,x=pointer.px+(pointer.x-pointer.px)*t,z=pointer.pz+(pointer.z-pointer.pz)*t;
+     if(drawing){
+       const previous=writing.stroke?.at(-1);
+       if(writing.add(x,z))field.engrave(previous?.[0]??x,previous?.[1]??z,x,z);
+     }else field.brush(x,z,mode,pointer.speed,dt/steps);
+   }
+   if(pointer.speed>2.4&&elapsed-lastBurst>.07&&!reduced){const i=burstIndex++%12;bursts.set([pointer.x,pointer.z,elapsed,Math.min(1.5,pointer.speed*.09)],i*4);const d=Math.max(.001,distance);directions.set([(pointer.x-pointer.px)/d,(pointer.z-pointer.pz)/d],i*2);lastBurst=elapsed;}
+   pointer.px=pointer.x;pointer.pz=pointer.z;
+ }
+ function uniforms(p,u,v,projection){gl.useProgram(p);gl.uniform1i(u.uHeight,0);gl.uniform1f(u.uGrid,n);gl.uniformMatrix4fv(u.uView,false,v);gl.uniformMatrix4fv(u.uProjection,false,projection);}
+ const introSkip=document.querySelector('#openingSkip');
+ const introUI=document.querySelectorAll('header,footer');
+ function finishOpening(){
+   opening.stop();
+   document.body.classList.remove('opening-active');
+   document.body.classList.add('opening-landed');
+   introUI.forEach(element=>{element.inert=false;});
+   introSkip.hidden=true;
+   if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
+ }
+ function playOpening(){
+   try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
+   if(!help.hidden)toggleHelp(false);
+   stopHandsForPointer();release();pointer.inside=false;
+   document.body.classList.remove('quiet','opening-landed');
+   document.body.classList.add('opening-active');
+   introUI.forEach(element=>{element.inert=true;});
+   introSkip.hidden=false;
+   last=performance.now();
+ }
+ introSkip.onclick=finishOpening;
+ function drawGrains(v,projection,openingTime){
+   uniforms(grain,gu,v,projection);
+   gl.uniform4fv(gu['uBursts[0]'],bursts);
+   gl.uniform2fv(gu['uDirections[0]'],directions);
+   gl.uniform1f(gu.uTime,elapsed);
+   gl.uniform1f(gu.uDpr,dpr);
+   gl.uniform1f(gu.uOpening,openingTime);
+   gl.bindVertexArray(grainVAO);gl.enable(gl.BLEND);
+   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+   gl.drawArrays(gl.POINTS,0,grainCount);
+   gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);
+ }
+ function drawOpening(){
+   const t=opening.elapsed;
+   const shot=openingShot(t,aspect,eye,target,fov);
+   const v=view(shot.eye,shot.target),projection=perspective(shot.fov,aspect,.1,100);
+   const fill=t<25?0:Math.min(1,(t-25)/4.7);
+   gl.clearColor(.043*fill,.047*fill,.046*fill,1);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.activeTexture(gl.TEXTURE0);
+   gl.bindTexture(gl.TEXTURE_2D,texture);
+   if(t>=12.1){
+     uniforms(surface,su,v,projection);
+     gl.uniform1f(su.uOpening,t);
+     gl.uniform3fv(su.uEye,shot.eye);
+     gl.uniform1f(su.uActive,0);
+     gl.uniform4f(su.uCapsule,0,0,1,0);
+     gl.uniform4f(su.uCapsuleGlow,0,0,1,0);
+     gl.bindVertexArray(surfaceVAO);
+     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+     if(t>=24.2)drawGrains(v,projection,t);
+   }
+   opening.draw(v,projection,n,dpr);
+ }
+ canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
+ addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
+ document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
+ const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},plants,get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
+ function frame(now){requestAnimationFrame(frame);if(hidden)return;
+   const wallDelta=Math.max(0,(now-last)/1000);last=now;
+   if(opening.active){
+     if(!opening.advance(wallDelta)){drawOpening();return;}
+     finishOpening();
+   }
+   const dt=Math.min(wallDelta,.05);elapsed+=dt;accumulator+=dt;
+   if(inputSource==='hand'&&now-pointer.lastMove>220)release();
+   updateWriting(now);
+   if(now-pointer.lastMove>80)pointer.speed*=.85;
+   // Clamp catch-up to prevent a long pause from destabilizing the solver.
+   let count=0;while(accumulator>=1/60&&count++<3){applyBrush(1/60);field.step();accumulator-=1/60;}
+   if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}
+   if(!reduced&&!pointer.down){eye[0]=Math.sin(elapsed*.055)*.10;}
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,n,n,gl.RG,gl.FLOAT,field.renderHeights());
+   capsule.update(dt,elapsed);capsuleStatus();const planting=updatePlanting(dt),garden=plantScene(planting);
+   for(let i=0;i<2;i++)parallax[i]+=(parallaxTarget[i]-parallax[i])*Math.min(1,dt*1.2);
+   const cam=capsule.camera(eye,target,parallax),shadow=capsule.shadowUniforms();
+   if(planting){const f=planting.focus,k=planting.env;cam.eye=cam.eye.map((v,i)=>v+([f[0]-.35,f[1]+1.75,f[2]+2.9][i]-v)*.82*k);cam.target=cam.target.map((v,i)=>v+([f[0],f[1]+.3,f[2]][i]-v)*k);}
+   gl.clearColor(.043,.047,.046,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
+   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+   capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
+   drawGrains(v,projection,-1);
+   capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
+   frames++;frameTime+=dt;if(now-statsTime>2500){const fps=frames/frameTime;diagnostics.fps=Math.round(fps);diagnostics.quality=quality;if(fps<35&&quality>1&&elapsed>5){quality=Math.max(1,quality-.25);resize();}frames=0;frameTime=0;statsTime=now;}
+ }
+ playOpening();
+ requestAnimationFrame(frame);
+}
+
+</script>
+</body></html>
