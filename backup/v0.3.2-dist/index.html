@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0a">
+  <meta name="description" content="손끝의 움직임이 지형이 되고, 잠시 머문 흔적은 다시 모래가 된다. 살아 있는 언어의 키네틱 모래 연구.">
+  <title>살아 있는 언어 — 모래의 기억</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="artwork" aria-label="살아 있는 언어, 키네틱 모래 공간">
+    <canvas id="sand" tabindex="0" aria-label="모래 조형 화면. 누른 채 움직여 조형하세요. 키보드는 방향키로 위치 이동, 스페이스로 조형, 1·2·3으로 도구 선택."></canvas>
+    <header><div class="identity"><p>LIVING LANGUAGE</p></div><div class="chapter"><small>KINETIC STUDY</small></div></header>
+    <div id="arrival" aria-hidden="true"><p>움직임이 머문 자리.</p><span>모래를 천천히 쓸어보세요</span></div>
+    <footer>
+      <div class="interaction"><p id="guidance" aria-live="polite">누른 채 움직여 모래를 쓸어보세요</p>
+        <div class="tools" role="group" aria-label="모래 조형 도구">
+          <button data-mode="sweep" aria-pressed="true" title="쓸기 (1)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10c5-6 15 6 20 0M4 15c5-6 15 6 20 0M4 20c5-6 15 6 20 0"/></svg><span>쓸기</span><kbd>1</kbd></button>
+          <button data-mode="gather" aria-pressed="false" title="모으기 (2)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22c6 0 6-16 11-16s5 16 11 16M7 22h14"/></svg><span>모으기</span><kbd>2</kbd></button>
+          <button data-mode="draw" aria-pressed="false" title="새기기 (3)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21C22 24 1 9 19 6M17 4l5 1-2 5"/></svg><span>새기기</span><kbd>3</kbd></button>
+        </div>
+      </div>
+      <div class="bottom-line"><span id="state" role="status">순간의 지형 · 3단계 연구</span><div><button id="cameraButton" aria-pressed="false">손으로 참여</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
+    </footer>
+    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 새기기 · 손을 내리면 멈춤<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>단어 발굴·기록 저장은 아직 연결되지 않았습니다.</p><label class="preview-control"><input id="previewToggle" type="checkbox" disabled> 카메라 화면 보기</label></aside>
+    <div id="cameraPreview" aria-hidden="true"><video id="handVideo" playsinline muted></video><span>이 기기에서 처리 중</span></div>
+    <dialog id="cameraConsent" aria-labelledby="cameraTitle"><h2 id="cameraTitle">손으로 모래를 움직여보세요</h2><p>손바닥은 쓸기, 주먹은 모으기,<br>검지는 새기기로 이어집니다.</p><p class="camera-detail">허용하면 카메라를 켭니다. 영상은 브라우저에서 처리하며 이 작품은 영상을 저장하거나 서버로 전송하지 않습니다. 손 인식 프로그램과 모델을 내려받기 위해 인터넷 연결이 필요합니다. 마이크는 사용하지 않습니다.</p><label class="camera-select-label" for="cameraSelect">연결할 카메라</label><select id="cameraSelect"><option value="">카메라 목록 확인 중</option></select><p id="cameraNote" class="camera-detail" role="status"></p><small class="camera-version">카메라 연결 v0.3.2</small><button id="cameraRefresh" class="camera-secondary">목록 새로고침</button><button id="cameraUnlock" class="camera-secondary" hidden>권한 허용 후 이름 확인</button><div><button id="cameraCancel">마우스로 계속</button><button id="cameraStart" disabled>카메라 켜기</button></div></dialog>
+    <div id="error" role="alert" hidden><h2>모래 공간을 열지 못했어요</h2><p id="errorMessage"></p><button onclick="location.reload()">다시 열기</button></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body></html>
