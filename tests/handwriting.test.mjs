@@ -1,3 +1,4 @@
+import {writingAtCapsule} from '../dist/src/handwriting.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SandWriting} from '../dist/src/handwriting.js';
@@ -25,4 +26,23 @@ test('new handwriting round trips without a title beside old capsules',()=>{
   assert.deepEqual(records[0],old);
   assert.deepEqual(plantedAsWords(records)[1].handwriting,strokes);
   assert.equal(records[1].term,'손글씨');
+});
+
+test('buried writing keeps stroke order, direction, and proportions around the capsule',()=>{
+  const strokes=[[[1,2],[3,2]],[[3,2],[3,3]],[[2,3]]];
+  const [first,second,dot]=writingAtCapsule(strokes,-2,4);
+  assert.equal(dot.length,1);
+  assert.deepEqual(first[1],second[0]);
+  assert(first[0][0]<first[1][0]);
+  assert(second[0][1]<second[1][1]);
+  assert(Math.abs((first[1][0]-first[0][0])/(second[1][1]-second[0][1])-2)<1e-10);
+  assert(Math.abs((first[0][0]+first[1][0])/2+2)<1e-10);
+  assert.deepEqual(writingAtCapsule([],0,0),[]);
+});
+
+test('buried handwriting overlay toggles the hidden attribute (SVG has no .hidden property)',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const main=await readFile(new URL('../dist/src/main.js',import.meta.url),'utf8');
+  for(const id of ['buriedWriting','inkTransfer','inkPreview'])assert.doesNotMatch(main,new RegExp(id+'\\.hidden\\s*='));
+  assert.match(main,/buriedWriting\.toggleAttribute\('hidden',false\)/);
 });

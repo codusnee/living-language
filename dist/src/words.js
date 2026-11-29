@@ -41,8 +41,8 @@ function wordsFromRaw(raw){
   return raw.RAW.map((row,index)=>{
     if(!Array.isArray(row)||!row[0])return null;
     const [term,birth,peak,death,code,key]=row,b=wordYear(birth),p=wordYear(peak),d=wordYear(death);
-    const predicted=code==='p'&&d!==null&&d>now;
-    const phase=code==='s'?'settled':code==='d'||(code==='p'&&!predicted)?'faded':code==='p'?'declining':null;
+    const predicted=code==='p'&&d!==null;
+    const phase=code==='s'?'settled':code==='d'||(code==='p'&&(!predicted||d<=now))?'faded':code==='p'?'declining':null;
     const vitality=phase==='faded'?0:predicted&&p!==null&&d>p?Math.max(0,Math.min(1,(d-now)/(d-p))):null;
     return {id:String(index),term:String(term),series:[],phase,phaseDerived:false,meaning:null,born:b,peakYear:p,deathYear:d,deathPredicted:predicted,searchKey:key??null,vitality,intensity:null,source:'raw'};
   }).filter(Boolean);

@@ -30,7 +30,7 @@ test('word adapter accepts several shapes and never invents values',()=>{
 test('analyze.py RAW rows map to phases without inventing a curve',()=>{
   const w=normalizeWords({meta:{now:2026},RAW:[['멘붕',2011,2012,2021,'d'],['즐',1999,2005,2027,'p'],['헐',2005,2026,null,'s'],['옛말',1990,1995,2020,'p']]});
   assert.deepEqual(w.map(x=>x.phase),['faded','declining','settled','faded']);
-  assert.equal(w[1].deathPredicted,true);assert.equal(w[0].deathPredicted,false);assert.equal(w[2].deathYear,null);
+  assert.equal(w[1].deathPredicted,true);assert.equal(w[0].deathPredicted,false);assert.equal(w[2].deathYear,null);assert.equal(w[3].deathPredicted,true);
   assert.equal(w[0].vitality,0);assert(w[1].vitality>0&&w[1].vitality<.1);assert.equal(w[2].vitality,null);
   assert(w.every(x=>x.series.length===0));
 });

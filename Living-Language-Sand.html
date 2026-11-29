@@ -78,16 +78,52 @@
 .bottom-line>div{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
 #previewToggle{white-space:nowrap}
 @media(max-width:700px){.bottom-line>div{justify-content:center}}
+
+.life-timeline { width: min(188px, 48vw); margin-top: 14px; color: #c6bca7; text-align: left; }
+#capsuleLabel.flip .life-timeline { margin-left: auto; }
+.life-axis { position: relative; height: 1px; margin-inline: 4px; background: #af96726b; }
+.life-axis span { position: absolute; top: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 50%; background: #d9c59a; }
+.life-axis span.predicted { background: #191611; border: 1px solid #d9c59a; }
+.life-events { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 10px; line-height: 1.5; }
+.life-events time { color: #efe3cb; font-variant-numeric: tabular-nums; }
+
+.unearthed-grains { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.unearthed-year { position: absolute; margin: 0; transform: translateX(-50%); pointer-events: none; color: #d8c6a2; font-size: 11px; letter-spacing: .18em; white-space: nowrap; text-shadow: 0 1px 6px #000; }
+#unearthedPrompt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; color: #e4d5b9; font-size: 13px; text-shadow: 0 1px 6px #000; }
+#unearthedPrompt button { pointer-events: auto; border-bottom: 1px solid #a99879; padding: 5px 1px; }
+.unearthed-grains[hidden], .unearthed-year[hidden], #unearthedPrompt[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #unearthedPrompt { animation: unearth-prompt 1.3s ease both; }
+  @keyframes unearth-prompt { from { opacity: 0; transform: translateY(4px); } }
+}
+
+#buriedWriting { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#buriedWriting[hidden] { display:none; }
+#buriedWriting path { fill:none; stroke:#e5c695; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1.5px 0 #342616); }
+#openingYear{position:absolute;left:0;right:0;bottom:46px;margin:0;text-align:center;pointer-events:none;color:#a99c80;font-size:12px;font-weight:300;letter-spacing:.62em;padding-left:.62em;font-variant-numeric:tabular-nums}
+#openingYear[hidden]{display:none}
+/* ASCII mirror: the camera preview drawn in neologisms (video stays hidden underneath). */
+#cameraPreview{width:320px;height:240px;background:#0a0b0a;border-color:#3a3a30}
+#cameraPreview #handVideo{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+#asciiMirror{position:absolute;inset:0;width:100%;height:100%}
+#cameraPreview>span{z-index:1;color:#9a917c}
+@media(max-width:700px){#cameraPreview{width:192px;height:144px}}
 </style>
 </head>
 <body>
   <main id="artwork" aria-label="살아 있는 언어, 키네틱 모래 공간">
     <canvas id="sand" tabindex="0" aria-label="모래 조형 화면. 누른 채 움직여 조형하세요. 키보드는 방향키로 위치 이동, 스페이스로 조형, 1·2·3으로 도구 선택."></canvas>
+    <canvas class="unearthed-grains" id="unearthedGrains" aria-hidden="true" hidden></canvas>
+    <p class="unearthed-year" id="unearthedYear" hidden></p>
+    <canvas class="unearthed-grains" id="settledGrains" aria-hidden="true" hidden></canvas>
+    <p class="unearthed-year" id="settledYear" hidden></p>
     <header><div class="identity"><p>LIVING LANGUAGE</p></div><div class="chapter"><small>KINETIC STUDY</small></div></header>
     <div id="arrival" aria-hidden="true" hidden><p>움직임이 머문 자리.</p><span>모래를 천천히 쓸어보세요</span></div>
+    <p id="openingYear" aria-hidden="true" hidden></p>
     <button id="openingSkip" type="button" hidden>건너뛰기 <span aria-hidden="true">Esc</span></button>
     <footer>
       <div class="interaction">
+        <div id="unearthedPrompt" hidden><span>너는 어떤 말을 남기고 싶어?</span><button id="unearthedWrite" type="button">손글씨 쓰기</button></div>
         <div id="inkPrompt" hidden><span>이 손글씨를 캡슐에 담을까요?</span><button id="inkSave" type="button">담기</button><button id="inkDiscard" type="button">새 글씨</button></div><p id="guidance" aria-live="polite">누른 채 움직여 모래를 쓸어보세요</p>
         <div class="tools" role="group" aria-label="모래 조형 도구">
           <button data-mode="sweep" aria-pressed="true" title="쓸기 (1)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10c5-6 15 6 20 0M4 15c5-6 15 6 20 0M4 20c5-6 15 6 20 0"/></svg><span>쓸기</span><kbd>1</kbd></button>
@@ -97,9 +133,10 @@
       </div>
       <div class="bottom-line"><span id="state" role="status">순간의 지형 · 4단계 연구</span><div><button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button><span class="separator">/</span><button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button><span class="separator">/</span><button id="cameraButton" aria-pressed="false">손으로 참여</button><span id="previewSeparator" class="separator" hidden>/</span><button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
     </footer>
-    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 묻힌 자리를 쓸어내면 다시 드러납니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
+    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
+    <svg id="buriedWriting" aria-hidden="true" hidden></svg>
     <svg id="inkTransfer" aria-hidden="true" hidden></svg>
-    <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
+    <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><div class="life-timeline" hidden><div class="life-axis" aria-hidden="true"></div><ol class="life-events"></ol></div><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
     <div id="capsuleCursor" aria-hidden="true"></div>
     <dialog id="plantComposer" aria-labelledby="plantTitle"><form method="dialog" id="plantForm" autocomplete="off">
       <p id="plantTitle" class="plant-kicker">모래에 묻을 말</p>
@@ -109,7 +146,7 @@
       <p id="plantNote" class="plant-note" role="status">이 기기의 브라우저에만 보관됩니다 · 서버로 보내지 않습니다</p>
       <div class="plant-actions"><button type="button" id="plantCancel">그만두기</button><button type="submit" id="plantNext">묻을 자리 고르기</button></div>
     </form></dialog>
-    <div id="cameraPreview" aria-hidden="true"><video id="handVideo" playsinline muted></video><span>이 기기에서 처리 중</span></div>
+    <div id="cameraPreview" aria-hidden="true"><video id="handVideo" playsinline muted></video><canvas id="asciiMirror"></canvas><span>이 기기에서 처리 중</span></div>
     <dialog id="cameraConsent" aria-labelledby="cameraTitle"><h2 id="cameraTitle">손으로 모래를 움직여보세요</h2><p>손바닥은 쓸기, 주먹은 모으기,<br>검지는 새기기로 이어집니다.</p><p class="camera-detail">허용하면 카메라를 켭니다. 영상은 브라우저에서 처리하며 이 작품은 영상을 저장하거나 서버로 전송하지 않습니다. 손 인식 프로그램과 모델을 내려받기 위해 인터넷 연결이 필요합니다. 마이크는 사용하지 않습니다.</p><label class="camera-select-label" for="cameraSelect">연결할 카메라</label><select id="cameraSelect"><option value="">카메라 목록 확인 중</option></select><p id="cameraNote" class="camera-detail" role="status"></p><small class="camera-version">카메라 연결 v0.3.2</small><button id="cameraRefresh" class="camera-secondary">목록 새로고침</button><button id="cameraUnlock" class="camera-secondary" hidden>권한 허용 후 이름 확인</button><div><button id="cameraCancel">마우스로 계속</button><button id="cameraStart" disabled>카메라 켜기</button></div></dialog>
     <div id="error" role="alert" hidden><h2>모래 공간을 열지 못했어요</h2><p id="errorMessage"></p><button onclick="location.reload()">다시 열기</button></div>
   </main>
@@ -590,14 +627,18 @@ function ray(ndcX,ndcY,eye,target,fov,aspect){const b=cameraBasis(eye,target),s=
 
 const openingGroundGLSL = `
 float openingGround(vec2 p,float natural,float time){
-  float spread=smoothstep(16.7,25.6,time);
+  float spread=smoothstep(21.,27.,time);
   float settle=smoothstep(23.6,29.4,time);
   float deposits=0.;
-  vec4 landTimes=vec4(17.,15.3,13.7,12.1);
-  for(int i=0;i<4;i++){
-    vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(1.4,2.3);
-    deposits+=exp(-dot(d,d))*.19*smoothstep(landTimes[i],landTimes[i]+1.6,time);
+  // Where 멘붕 and 짱 sink at the end of the opening (see BURIAL in opening.js).
+  vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
+  vec2 graveTimes=vec2(25.8,26.2);
+  for(int i=0;i<2;i++){
+    vec2 d=(p-graves[i])*vec2(1.9,2.9);
+    deposits+=exp(-dot(d,d))*.16*smoothstep(graveTimes[i],graveTimes[i]+2.2,time);
   }
+  // The heap where the hourglass pours out.
+  deposits+=exp(-dot(p*vec2(1.2,1.7),p*vec2(1.2,1.7)))*.26*smoothstep(24.2,25.4,time)*(1.-smoothstep(25.8,28.8,time));
   float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
   float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
   return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
@@ -652,15 +693,21 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
  c=pow(max(c,vec3(0.)),vec3(.86));
  if(uOpening>=0.){
    float radius=length(p/vec2(6.6,5.5));
-   float sandFront=mix(.12,1.38,smoothstep(16.9,25.5,uOpening));
-   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(16.7,22.4,uOpening);
+   float sandFront=mix(.08,1.38,smoothstep(24.3,28.6,uOpening));
+   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(24.1,25.3,uOpening);
    float pools=0.;
-   vec4 poolTimes=vec4(17.,15.3,13.7,12.1);
-   for(int i=0;i<4;i++){
-     vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(.95,1.6);
-     pools=max(pools,exp(-dot(d,d))*.32*smoothstep(poolTimes[i],poolTimes[i]+1.9,uOpening));
+   vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
+   vec2 graveTimes=vec2(25.8,26.2);
+   for(int i=0;i<2;i++){
+     vec2 d=(p-graves[i])*vec2(1.25,1.9);
+     pools=max(pools,exp(-dot(d,d))*.3*smoothstep(graveTimes[i],graveTimes[i]+2.,uOpening));
    }
    c=mix(vec3(.043,.047,.046)*smoothstep(25.,29.7,uOpening),c,max(exposed,pools));
+   // A faint warm pool where 멘붕 and 짱 sank, so the eye keeps the place.
+   for(int i=0;i<2;i++){
+     vec2 d=(p-graves[i])*vec2(1.5,2.3);
+     c+=vec3(.17,.12,.065)*exp(-dot(d,d))*smoothstep(graveTimes[i],graveTimes[i]+2.4,uOpening)*(1.-smoothstep(29.,30.,uOpening));
+   }
  }
  color=vec4(c,1.);
 }
@@ -886,8 +933,8 @@ function wordsFromRaw(raw){
   return raw.RAW.map((row,index)=>{
     if(!Array.isArray(row)||!row[0])return null;
     const [term,birth,peak,death,code,key]=row,b=wordYear(birth),p=wordYear(peak),d=wordYear(death);
-    const predicted=code==='p'&&d!==null&&d>now;
-    const phase=code==='s'?'settled':code==='d'||(code==='p'&&!predicted)?'faded':code==='p'?'declining':null;
+    const predicted=code==='p'&&d!==null;
+    const phase=code==='s'?'settled':code==='d'||(code==='p'&&(!predicted||d<=now))?'faded':code==='p'?'declining':null;
     const vitality=phase==='faded'?0:predicted&&p!==null&&d>p?Math.max(0,Math.min(1,(d-now)/(d-p))):null;
     return {id:String(index),term:String(term),series:[],phase,phaseDerived:false,meaning:null,born:b,peakYear:p,deathYear:d,deathPredicted:predicted,searchKey:key??null,vitality,intensity:null,source:'raw'};
   }).filter(Boolean);
@@ -965,6 +1012,19 @@ class SandWriting {
   ready(now) { return this.size > 0 && !this.stroke && now-this.finishedAt >= INK_IDLE_MS; }
 }
 
+// Relocate stored strokes to the burial spot without stretching or reordering them.
+function writingAtCapsule(strokes, x, z) {
+  const clean=cleanHandwriting(strokes);
+  const points=clean.flat();
+  if(!points.length)return clean;
+  const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2;
+  const cz=(Math.min(...zs)+Math.max(...zs))/2;
+  const radius=Math.max(...points.map(([px,pz])=>Math.hypot(px-cx,pz-cz)));
+  const scale=.82/Math.max(.18,radius);
+  return clean.map(stroke=>stroke.map(([px,pz])=>[x+(px-cx)*scale,z+(pz-cz)*scale]));
+}
+
 function paintWriting(svg, strokes, {width=180,height=96,project=null,replay=false}={}) {
   svg.replaceChildren();
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -992,7 +1052,7 @@ function paintWriting(svg, strokes, {width=180,height=96,project=null,replay=fal
       delay+=duration;
     }
   }
-  return {group,cx,cy};
+  return {group,cx,cy,duration:delay};
 }
 
 // Visitor-planted capsules. Stored only in this browser (localStorage); the store object
@@ -1368,8 +1428,23 @@ class TimeCapsule {
 }
 
 
+// 〈말의 일생〉 — a 30-second ASCII opening driven by the word lifecycle data.
+// 침묵 0–4 (a dot) · 모래시계 4–9 (an ASCII hourglass is drawn from the dot)
+// · 유행 9–20.5 (1990→2026, words bloom in their real birth/peak years)
+// · 소멸 (real death years): a word loses strokes (syllable → initial → # = + : ·) and its dots
+//   are drawn into the hourglass, run through the neck, and pile in the lower bulb
+// · 퇴적 24–30: the hourglass crumbles, the sand pours onto the floor and spreads into the terrain.
+// 멘붕 and 짱 come to rest where the visitor later digs them up.
 const OPENING_LENGTH = 30;
-const WORD_RELEASE = [15.8, 14.1, 12.5, 10.9]; // W, O, R, D
+const STORY = { start: 1990, end: 2026, from: 9, to: 20.5 };
+const BURIAL = { '멘붕': [-1.85, .25], '짱': [1.65, 1.5] };
+const RAMP = ['.', '·', ':', '+', '=', '#'];
+const INITIALS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const ATLAS_SIDE = 16, ATLAS_CELL = 64;
+const KIND = { word: 0, origin: 1, seed: 2, buried: 3, predicted: 4, visitor: 5 };
+const VISITOR_LIMIT = 6;
+const STRIDE = 24;
+const CENTER_Y = 2.65;
 
 const smooth = (a, b, time) => {
   const t = Math.max(0, Math.min(1, (time - a) / (b - a)));
@@ -1377,167 +1452,498 @@ const smooth = (a, b, time) => {
 };
 const blend = (a, b, weight) => a.map((value, i) => value + (b[i] - value) * weight);
 
+const yearTime = year => STORY.from + (year - STORY.start) / (STORY.end - STORY.start) * (STORY.to - STORY.from);
+function storyYear(time) {
+  const k = Math.max(0, Math.min(1, (time - STORY.from) / (STORY.to - STORY.from)));
+  return Math.round(STORY.start + k * (STORY.end - STORY.start));
+}
+
 function openingShot(time, aspect, eye, target, fov) {
-  const wide = smooth(4.4, 9, time);
+  const fit = Math.max(1, 1.08 / aspect);
+  const widen = smooth(8.6, 16.8, time);
   const pullback = smooth(17.6, 29.9, time);
-  const framed = 9.0 * Math.max(1, 1.08 / aspect);
-  const closeEye = blend([.22, 2.86, 5.25], [.24, 3.3, framed], wide);
+  const close = [0, 2.68, (6.5 - .4 * smooth(0, 8.6, time)) * Math.max(1, .9 / aspect)];
+  const wide = [.2, 3.1, 7.5 * fit];
+  const storyEye = blend(close, wide, widen);
+  const storyTarget = blend([0, CENTER_Y, 0], [0, 2.9, 0], widen);
   return {
-    eye: blend(closeEye, eye, pullback),
-    target: blend([0, 2.63, 0], target, pullback),
+    eye: blend(storyEye, eye, pullback),
+    target: blend(storyTarget, target, pullback),
     fov: .78 + (fov - .78) * pullback,
   };
 }
 
-const strokes = [
-  [[.06,.91],[.24,.1],[.49,.62],[.73,.1],[.94,.91]],
-  null,
-  [[.15,.1],[.15,.9],[.58,.9],[.77,.83],[.82,.71],[.8,.59],[.69,.50],[.53,.46],[.15,.46]],
-  [[.16,.1],[.16,.9],[.48,.9],[.69,.85],[.83,.72],[.88,.53],[.86,.34],[.77,.19],[.63,.12],[.48,.1],[.16,.1]],
-];
+const initialOf = ch => {
+  const code = ch.codePointAt(0) - 0xAC00;
+  return code >= 0 && code < 11172 ? INITIALS[Math.floor(code / 588)] : ch;
+};
 
-function segmentDistance(x, y, a, b) {
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy)));
-  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+// Coverage grid of `text`, `rows` cells tall: the ASCII-art raster. Browser only.
+function canvasMask(text, rows) {
+  const sub = 4, h = rows * sub;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const font = `800 ${Math.round(h * .9)}px "Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif`;
+  ctx.font = font;
+  const cols = Math.ceil((ctx.measureText(text).width + sub * 2) / sub);
+  canvas.width = cols * sub;
+  canvas.height = h;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
+  ctx.fillText(text, canvas.width / 2, h * .54);
+  const pixels = ctx.getImageData(0, 0, canvas.width, h).data;
+  const cov = new Float32Array(cols * rows);
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    let sum = 0;
+    for (let y = 0; y < sub; y++) for (let x = 0; x < sub; x++) sum += pixels[((r * sub + y) * canvas.width + q * sub + x) * 4 + 3];
+    cov[r * cols + q] = sum / (sub * sub * 255);
+  }
+  return { cols, rows, cov };
 }
 
-function strokeDistance(letter, x, y) {
-  if (letter === 1) return Math.abs(Math.hypot((x - .5) / .37, (y - .5) / .41) - 1) * .39;
-  const path = strokes[letter];
-  let distance = Infinity;
-  for (let k = 1; k < path.length; k++) distance = Math.min(distance, segmentDistance(x, y, path[k-1], path[k]));
-  if (letter === 2) distance = Math.min(distance, segmentDistance(x, y, [.46,.46], [.87,.1]));
-  return distance;
+// Coverage grid of a visitor's handwriting (sand strokes in world x/z), `rows` cells tall. Browser only.
+function canvasStrokeMask(strokes, rows) {
+  const sub = 4, h = rows * sub, points = strokes.flat();
+  const xs = points.map(p => p[0]), zs = points.map(p => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+  const scale = (h - sub * 3) / Math.max(.2, maxZ - minZ);
+  const cols = Math.max(4, Math.ceil(((maxX - minX) * scale + sub * 3) / sub));
+  const canvas = document.createElement('canvas');
+  canvas.width = cols * sub; canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.strokeStyle = '#fff'; ctx.fillStyle = '#fff';
+  ctx.lineWidth = sub * 1.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ox = (canvas.width - (maxX - minX) * scale) / 2, oy = (h - (maxZ - minZ) * scale) / 2;
+  for (const stroke of strokes) {
+    ctx.beginPath();
+    stroke.forEach(([x, z], i) => ctx[i ? 'lineTo' : 'moveTo'](ox + (x - minX) * scale, oy + (z - minZ) * scale));
+    if (stroke.length === 1) ctx.lineTo(ox + (stroke[0][0] - minX) * scale + .1, oy + (stroke[0][1] - minZ) * scale);
+    ctx.stroke();
+  }
+  const pixels = ctx.getImageData(0, 0, canvas.width, h).data;
+  const cov = new Float32Array(cols * rows);
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    let sum = 0;
+    for (let y = 0; y < sub; y++) for (let x = 0; x < sub; x++) sum += pixels[((r * sub + y) * canvas.width + q * sub + x) * 4 + 3];
+    cov[r * cols + q] = Math.min(1, sum / (sub * sub * 255) * 1.6);
+  }
+  return { cols, rows, cov };
 }
 
-// Each grain retains its identity from the letter through its landing on the shared heightfield.
-function openingGrains(perLetter) {
-  const data = new Float32Array((perLetter * 4 + 1) * 8);
-  let randomState = 172943;
-  const random = () => ((randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0) / 4294967296);
-  data.set([0, 2.9, 0, -1, 0, 0, .83, .5]);
-  for (let letter = 0; letter < 4; letter++) {
-    for (let i = 0; i < perLetter; i++) {
-      let x, y, distance;
-      do { x = random(); y = random(); distance = strokeDistance(letter, x, y); } while (distance > .078);
-      const silhouette = (letter - 1.5) * 1.72 + (x - .5) * 1.60;
-      const thickness = .22 * Math.sqrt(1 - (distance / .079) ** 2);
-      const angle = random() * Math.PI * 2;
-      const radial = Math.sqrt(random());
-      const groundX = radial * 5.7 * Math.cos(angle);
-      const groundZ = radial * 4.45 * Math.sin(angle);
-      const offset = (1 + letter * perLetter + i) * 8;
-      data.set([silhouette, 1.86 + y * 1.82, (2 * random() - 1) * thickness, WORD_RELEASE[letter],
-        groundX, groundZ, random(), random()], offset);
+// Glyph atlas (white on transparent), 16×16 cells of 64px. Browser only.
+function canvasAtlas(glyphs) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = ATLAS_SIDE * ATLAS_CELL;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  glyphs.forEach((glyph, i) => {
+    const big = glyph === '·' || glyph === '.';
+    ctx.font = `${big ? 700 : 500} ${big ? 58 : 46}px "Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif`;
+    const x = (i % ATLAS_SIDE + .5) * ATLAS_CELL, y = (Math.floor(i / ATLAS_SIDE) + .5) * ATLAS_CELL;
+    ctx.fillText(glyph === '.' ? '·' : glyph, x, y + (glyph === '.' ? 6 : 2));
+  });
+  return canvas;
+}
+
+// Hourglass geometry (world units). The neck sits where the first dot breathes.
+const HOURGLASS = { neck: CENTER_Y, glass: 1.42, bulb: 1.0, waist: .06, frameY: 1.55, frameX: 1.3, cell: .072, pour: 24.0 };
+const ABSORB = 1.5;
+const hourglassWall = s => {
+  const { bulb, waist } = HOURGLASS;
+  return waist + (bulb - waist) * Math.pow(Math.sin(Math.min(1, Math.max(0, s)) * Math.PI / 2), .8);
+};
+// s at which the bulb holds `fraction` of its area, counted from the neck outward.
+const bulbArea = (() => {
+  const table = [0];
+  for (let i = 1; i <= 200; i++) table.push(table[i - 1] + hourglassWall((i - .5) / 200));
+  const total = table[200];
+  return fraction => {
+    const goal = Math.max(0, Math.min(1, fraction)) * total;
+    let i = 1;
+    while (i < 200 && table[i] < goal) i++;
+    return (i - 1 + (goal - table[i - 1]) / Math.max(1e-6, table[i] - table[i - 1])) / 200;
+  };
+})();
+
+// The ASCII hourglass: glass walls drawn with \ / | ) ( and a frame of # = |.
+function hourglassCells() {
+  const { neck, glass, frameY, frameX, cell } = HOURGLASS;
+  const cells = new Map();
+  const put = (x, y, ch, order, cov = 1) => {
+    const key = Math.round(x / cell) + ',' + Math.round((y - neck) / cell);
+    if (!cells.has(key) || cells.get(key).order > order) cells.set(key, { x: Math.round(x / cell) * cell, y: neck + Math.round((y - neck) / cell) * cell, ch, order, cov });
+  };
+  for (const bulb of [1, -1]) for (const side of [-1, 1]) {
+    for (let s = .004; s <= 1; s += .004) {
+      const x = side * hourglassWall(s), y = neck + bulb * s * glass;
+      const dx = side * (hourglassWall(s + .004) - hourglassWall(s - .004)), dy = bulb * glass * .008;
+      const steep = Math.atan2(Math.abs(dx), Math.abs(dy));
+      const ch = s < .07 ? (side < 0 ? ')' : '(') : steep < .38 ? '|' : steep > 1.2 ? '_' : (dx > 0) === (dy > 0) ? '/' : '\\';
+      put(x, y, ch, s);
     }
   }
-  return data;
+  for (const bar of [1, -1]) for (let x = -frameX; x <= frameX + 1e-6; x += cell) {
+    put(x, neck + bar * frameY, '=', 1.1 + Math.abs(x) / frameX * .4);
+    put(x, neck + bar * (frameY + cell), '#', 1.2 + Math.abs(x) / frameX * .4);
+  }
+  for (const side of [-1, 1]) for (let y = -frameY + cell; y < frameY - 1e-6; y += cell) put(side * frameX, neck + y, '|', 1.5 + (frameY - Math.abs(y)) / frameY * .3, .82);
+  return [...cells.values()];
+}
+
+// Per-cell particles, 24 floats:
+// [home x,y,z,coverage | birth,peak,erode,kind | land x,z,seed,detail | glyph,fallback,cell,0
+//  | top-bulb x,y, bottom-bulb x,y | drain,pour,z,0]
+function openingStory(words, mask, { mobile = false, visitors = [], strokeMask = null } = {}) {
+  let state = 172943;
+  const random = () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const glyphs = [...RAMP], index = new Map(glyphs.map((g, i) => [g, i]));
+  const glyph = g => {
+    if (index.has(g)) return index.get(g);
+    if (glyphs.length >= ATLAS_SIDE * ATLAS_SIDE) return 5;
+    index.set(g, glyphs.length); glyphs.push(g);
+    return glyphs.length - 1;
+  };
+  const { neck, glass, frameY, frameX, pour: POUR } = HOURGLASS;
+  const rows = [];
+  const landAnywhere = () => {
+    const angle = random() * Math.PI * 2, radial = Math.sqrt(random());
+    return [radial * 5.7 * Math.cos(angle), radial * 4.45 * Math.sin(angle)];
+  };
+  const blank = [0, 0, 0, 0, 99, 99, 0, 0];
+  // The dot that breathes in the dark, at the hourglass neck (drawn alone for the first seconds).
+  rows.push([0, neck, 0, 1, 0, 0, 99, KIND.seed, 0, 0, .5, .5, 1, 1, .07, 0, ...blank]);
+
+  // 탄생: the hourglass is drawn outward from the dot — glass first, then its frame.
+  for (const c of hourglassCells()) {
+    const [lx, lz] = landAnywhere();
+    const height = (c.y - (neck - frameY)) / (2 * frameY);
+    const g = glyph(c.ch);
+    rows.push([c.x, c.y, (random() - .5) * .06, c.cov,
+      4.3 + c.order * 2.3 + random() * .25, 7.9, POUR - .9 + height * 1.3 + random() * .4, KIND.origin,
+      lx, lz, random(), random(), g, g, HOURGLASS.cell, 0, ...blank]);
+  }
+
+  // 유행 → 소멸: words bloom on both sides in their birth year and erode in their death year.
+  const placed = [], wordRows = [];
+  const entries = [];
+  const list = (words ?? []).filter(w => w?.term && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
+  for (const word of list) {
+    const birth = Math.max(STORY.from, yearTime(word.born)) + random() * .35;
+    const peak = Math.max(birth + .8, yearTime(word.peakYear ?? word.born + 1));
+    let erode;
+    if (word.term === '짱') erode = 21.7;
+    else if (word.phase === 'settled') erode = 20.7 + random() * .8;
+    else if (word.deathPredicted && word.deathYear > STORY.end) erode = 20.6 + Math.min(1, (word.deathYear - 2027) / 19) * .7 + random() * .2;
+    else if (Number.isFinite(word.deathYear)) erode = Math.max(peak + .9, yearTime(word.deathYear));
+    else erode = 20.7 + random() * .8;
+    const spot = BURIAL[word.term];
+    entries.push({ term: word.term, birth, peak, erode, spot,
+      kind: spot ? KIND.buried : word.deathPredicted && word.deathYear > STORY.end ? KIND.predicted : KIND.word });
+  }
+  // 순환: what earlier visitors buried returns as the newest words of 2025–26, in their own hand,
+  // runs through the hourglass with everything else and comes back to rest where it was buried.
+  const recent = (visitors ?? []).filter(v => v && Number.isFinite(v.x) && Number.isFinite(v.z) && (v.term || v.handwriting?.length)).slice(-VISITOR_LIMIT);
+  recent.forEach((visitor, i) => {
+    const birth = yearTime(2024) - .3 + i * (.8 / Math.max(1, recent.length)) + random() * .1;
+    const written = visitor.handwriting?.length && strokeMask;
+    entries.push({ term: !written || visitor.term !== '손글씨' ? visitor.term || '#' : '#', strokes: written ? visitor.handwriting : null,
+      birth, peak: birth + .9, erode: 21.8 + i * .05 + random() * .1, spot: [visitor.x, visitor.z], kind: KIND.visitor });
+  });
+  for (const entry of entries) {
+    const { birth, peak, erode, spot, kind } = entry;
+    const chars = [...entry.term];
+    const visitor = kind === KIND.visitor;
+    const rowsTall = (mobile ? 9 : 10) + Math.floor(random() * 4), cell = visitor ? .08 : .064;
+    const shape = entry.strokes ? strokeMask(entry.strokes, rowsTall + 3) : mask(entry.term, rowsTall);
+    const w = shape.cols * cell, h = shape.rows * cell;
+    let best = null;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const side = random() < .5 ? -1 : 1;
+      const inner = frameX + .3 + w / 2, outer = (visitor ? 3.6 : 4.7) - w / 2;
+      const x = side * (inner + random() * Math.max(0, outer - inner)), y = (visitor ? 1.5 : 1.05) + h / 2 + random() * Math.max(0, (visitor ? 2.8 : 3.7) - h);
+      let score = 0;
+      for (const p of placed) {
+        const ox = Math.max(0, Math.min(x + w / 2, p.x + p.w / 2) - Math.max(x - w / 2, p.x - p.w / 2));
+        const oy = Math.max(0, Math.min(y + h / 2, p.y + p.h / 2) - Math.max(y - h / 2, p.y - p.h / 2));
+        if (p.birth < erode && birth < p.erode) score += ox * oy;
+      }
+      if (!best || score < best.score) best = { x, y, score };
+    }
+    placed.push({ x: best.x, y: best.y, w, h, birth, erode });
+    // Visitors' words stand a little in front of the others.
+    const z = visitor ? .55 + random() * .2 : (random() - .5) * 1.1;
+    for (let r = 0; r < shape.rows; r++) for (let q = 0; q < shape.cols; q++) {
+      const cov = shape.cov[r * shape.cols + q];
+      if (cov < .1) continue;
+      let c = Math.min(chars.length - 1, Math.floor((q + .5) / shape.cols * chars.length));
+      while (chars[c] === ' ' && c > 0) c--;
+      const ch = chars[c] === ' ' ? chars[c + 1] ?? '#' : chars[c];
+      let land;
+      if (spot) {
+        const a = random() * Math.PI * 2, d = Math.sqrt(random()) * (kind === KIND.visitor ? .3 : .42);
+        land = [spot[0] + Math.cos(a) * d * 1.25, spot[1] + Math.sin(a) * d * .7];
+      } else land = landAnywhere();
+      const row = [best.x + (q - shape.cols / 2 + .5) * cell, best.y + (shape.rows / 2 - r - .5) * cell, z + (random() - .5) * .05, cov,
+        birth + random() * .25, peak, erode + cov * .55 + random() * .5, kind, land[0], land[1], random(), random(),
+        glyph(ch), glyph(initialOf(ch)), cell, 0, 0, 0, 0, 0, 99, POUR, (random() - .5) * .3, 0];
+      rows.push(row);
+      wordRows.push(row);
+    }
+  }
+
+  // The hourglass keeps time: grains collect in the upper bulb in the order words die,
+  // run through the neck at a steady rate, pile in the lower bulb, and pour out at the end.
+  const flow = wordRows.map(row => ({ row, arrive: row[6] + 1.25 + ABSORB })).sort((a, b) => a.arrive - b.arrive);
+  const rate = Math.max(1, flow.length / 8.5), lastDrain = POUR - .9;
+  let previous = -Infinity;
+  for (const f of flow) {
+    const t = Math.max(f.arrive + .4, previous + 1 / rate);
+    if (t <= lastDrain) { f.drain = t; previous = t; } else f.drain = 99;
+  }
+  const drains = flow.filter(f => f.drain < 99).map(f => f.drain);
+  let drained = 0, most = 1;
+  flow.forEach((f, i) => { while (drained < drains.length && drains[drained] <= f.arrive) drained++; f.present = i - drained; most = Math.max(most, f.present); });
+  let order = 0;
+  for (const f of flow) {
+    const sTop = .04 + bulbArea(f.present / most * .9) * .92;
+    const topY = neck + sTop * (glass - .08);
+    f.row[16] = (random() * 2 - 1) * Math.max(0, hourglassWall(sTop) - .09);
+    f.row[17] = topY;
+    f.row[20] = f.drain;
+    if (f.drain < 99) {
+      const sBot = 1 - bulbArea(order++ / Math.max(1, drains.length) * .9) * .96;
+      f.row[18] = (random() * 2 - 1) * Math.max(0, hourglassWall(sBot) - .09);
+      f.row[19] = neck - sBot * (glass - .06);
+      f.row[21] = Math.max(POUR + .25 + (f.row[19] - (neck - glass)) / glass * .5, f.arrive + .3);
+    } else {
+      f.row[21] = Math.max(POUR + .7 + (topY - neck) / glass * .7, f.arrive + .3);
+    }
+  }
+  const data = new Float32Array(rows.length * STRIDE);
+  rows.forEach((row, i) => data.set(row, i * STRIDE));
+  return { data, glyphs, count: rows.length, visitors: recent.length };
 }
 
 const openingVertex = `#version 300 es
 precision highp float;
-in vec4 aLetter;
-in vec4 aLanding;
+in vec4 aHome;
+in vec4 aTime;
+in vec4 aLand;
+in vec4 aGlyph;
+in vec4 aFlow;
+in vec4 aDrain;
 uniform mat4 uView,uProjection;
 uniform sampler2D uHeight;
-uniform float uGrid,uOpening,uDpr;
+uniform float uGrid,uOpening,uDpr,uPixelHeight,uSpotlight;
 out float vAlpha;
-out vec3 vSand;
+out vec3 vColor;
+flat out float vGlyph;
 ${openingGroundGLSL}
+const float NECK=${HOURGLASS.neck.toFixed(3)};
 float finalHeight(vec2 p){
   return texture(uHeight,clamp((p/14.+.5)*(1.-1./uGrid)+.5/uGrid,vec2(.5/uGrid),vec2(1.-.5/uGrid))).r;
 }
-void main(){
-  float t=uOpening, seed=aLanding.z, detail=aLanding.w;
-  vec3 shape=aLetter.xyz;
-  vec3 pos=shape;
-  float opacity=1.;
-  float size=1.+seed*.9;
-  if(aLetter.w<0.){
-    pos=vec3(.075*sin(t*2.3),3.15-t*.17,.16*sin(t*.95));
-    opacity=smoothstep(.18,1.18,t)*(1.-smoothstep(5.3,6.15,t));
-    size=2.9;
-  }else{
-    float appear=5.+seed*1.85;
-    float collect=smoothstep(appear,9.9,t);
-    float theta=detail*6.2831+(1.-collect)*1.1;
-    vec3 incoming=vec3(cos(theta)*(3.9+seed*2.2),sin(theta)*2.15+2.45,sin(theta*1.7)*2.8);
-    pos=mix(incoming,shape,collect);
-    pos.z+=sin(theta+collect*3.14159)*sin(collect*3.14159)*1.25;
-    opacity=smoothstep(appear,appear+.7,t);
-    float slip=aLetter.w+(1.-(shape.y-1.86)/1.82)*.44+detail*.65;
-    float age=max(0.,t-slip);
-    vec2 impact=vec2(shape.x+sin(detail*24.)*.56,(seed-.5)*1.58);
-    float impactY=openingGround(impact,finalHeight(impact),t)+.027;
-    float acceleration=2.3+seed*1.65;
-    float drop=sqrt(max(.04,2.*(shape.y-impactY)/acceleration));
-    if(t>slip){
-      pos.xz=mix(shape.xz,impact,min(1.,age/drop));
-      pos.y=max(impactY,shape.y-.5*acceleration*age*age);
-      if(age>drop){
-        float spill=smoothstep(17.4,24.9,t-.85*detail);
-        pos.xz=mix(impact,aLanding.xy,spill);
-        float ground=openingGround(pos.xz,finalHeight(pos.xz),t);
-        float bounceAge=age-drop;
-        pos.y=ground+.021+.13*sin(min(bounceAge,.66)*4.75)*exp(-bounceAge*4.)
-          +sin(spill*3.14159)*(.04+seed*.22);
-      }
-    }
-    opacity*=1.-smoothstep(25.0+detail,28.5+detail,t);
-    size*=.91+.25*collect;
+// Where a dying word's grain is at time tau: drawn into the upper bulb, waiting, through the neck, piled below.
+vec3 hourglassPath(float tau,vec3 home,float slip){
+  float arrive=slip+${ABSORB.toFixed(2)};
+  vec3 top=vec3(aFlow.xy,aDrain.z);
+  if(tau<arrive){
+    float k=smoothstep(slip,arrive,tau);
+    vec3 p=mix(home,top,k);
+    p.y+=sin(k*3.14159)*(.35+aLand.z*.5);
+    p.z+=sin(k*3.14159)*(aLand.w-.5)*.9;
+    return p;
   }
-  vec4 viewPosition=uView*vec4(pos,1.);
-  gl_Position=uProjection*viewPosition;
-  gl_PointSize=clamp(uDpr*size*9./max(1.,-viewPosition.z),.75,5.2);
-  float lit=.55+seed*.36+detail*.08;
-  vSand=mix(vec3(.48,.34,.20),vec3(.91,.76,.50),lit);
-  vAlpha=opacity*(.36+seed*.37);
-  if(aLetter.w<0.)vAlpha=opacity*.96;
+  float d=tau-aDrain.x;
+  if(d<0.)return top;
+  vec3 waist=vec3(0.,NECK,0.);
+  if(d<.32)return mix(top,waist,smoothstep(0.,.32,d));
+  float f=d-.32;
+  vec3 bottom=vec3(aFlow.zw,aDrain.z*.5);
+  float landAt=sqrt(2.*(NECK-bottom.y)/7.);
+  if(f<landAt)return vec3((aLand.z-.5)*.03,NECK-3.5*f*f,0.);
+  return mix(vec3(0.,bottom.y,0.),bottom,smoothstep(0.,.35,f-landAt));
+}
+void main(){
+  float t=uOpening;
+  vec3 home=aHome.xyz;
+  float cov=aHome.w,birth=aTime.x,peak=aTime.y,erode=aTime.z,kind=aTime.w;
+  float seed=aLand.z,detail=aLand.w,cell=aGlyph.z;
+  bool isSeed=abs(kind-2.)<.5,isGlass=abs(kind-1.)<.5,isPredicted=abs(kind-4.)<.5,isVisitor=abs(kind-5.)<.5;
+  bool isBuried=abs(kind-3.)<.5||isVisitor;
+  vec3 teal=vec3(.62,.86,.84);
+  vec3 gold=vec3(.93,.78,.53);
+  vec3 pos=home;
+  float alpha=0.,glyph=1.;
+  bool grain=false;
+  if(isSeed){
+    float breath=.5+.5*sin(t*2.1-1.57);
+    alpha=smoothstep(.25,1.3,t)*(1.-smoothstep(4.5,5.4,t))*(.42+.58*breath);
+    pos.y+=.02*sin(t*.9);
+    vColor=mix(gold,vec3(1.,.93,.8),breath*.6);
+    vGlyph=1.;
+    vec4 v=uView*vec4(pos,1.);
+    gl_Position=uProjection*v;
+    gl_PointSize=clamp(cell*1.7*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,96.);
+    vAlpha=alpha;
+    return;
+  }
+  // The hourglass is drawn out of the dot; words surface from the dark where they live.
+  vec3 origin=isGlass?vec3(0.,NECK,0.):home+vec3((seed-.5)*.3,(detail-.5)*.3,-1.6);
+  float travel=smoothstep(birth-1.1,birth+.05,t);
+  pos=mix(origin,home,travel);
+  if(!isGlass)pos.y+=sin(travel*3.14159)*(seed-.5)*.3;
+  float rise=smoothstep(birth-.15,birth+.75,t);
+  float glow=exp(-pow((t-peak)/1.25,2.));
+  float vitality=rise*(.77+.23*glow);
+  if(isPredicted)vitality*=1.-.42*step(${STORY.to.toFixed(1)},t)*(.5+.5*sin(t*15.+detail*40.));
+  float wear=clamp((t-erode)/1.25,0.,1.);
+  float level=cov*vitality*(1.-wear);
+  glyph=level>.8?aGlyph.x:level>.66?aGlyph.y:level>.54?5.:level>.43?4.:level>.33?3.:level>.22?2.:level>.1?1.:0.;
+  alpha=smoothstep(birth-1.1,birth-.7,t)*min(1.,.42+.9*smoothstep(0.,.85,level));
+  vColor=mix(gold,vec3(1.,.95,.83),glow*rise*.8+.15*level);
+  if(isVisitor)vColor=mix(teal,vec3(.9,1.,.98),glow*rise*.7+.1*level);
+  // When visitors' words arrive, the others step back so the newest words shine.
+  else if(!isGlass)alpha*=1.-.55*uSpotlight*smoothstep(19.,19.9,t);
+  float slip=erode+1.25;
+  if(t>slip){
+    grain=true;
+    // Words travel through the hourglass; the hourglass itself simply crumbles.
+    float released=isGlass?slip:aDrain.y;
+    vec3 start=isGlass?home:hourglassPath(min(t,released),home,slip);
+    pos=start;
+    float lit=.55+seed*.36+detail*.08;
+    vColor=mix(vec3(.56,.41,.25),vec3(.95,.8,.55),lit);
+    alpha=isGlass?.5+seed*.3:.55+seed*.35;
+    if(t>released){
+      // 퇴적: poured onto the floor beneath the hourglass, then spread out into the terrain.
+      float age=t-released;
+      vec2 impact=start.xz+vec2(seed-.5,detail-.5)*(isGlass?.5:.9);
+      float impactY=openingGround(impact,finalHeight(impact),t)+.027;
+      float acceleration=4.2+seed*2.;
+      float drop=sqrt(max(.02,2.*(start.y-impactY)/acceleration));
+      pos.xz=mix(start.xz,impact,min(1.,age/drop));
+      pos.y=max(impactY,start.y-.5*acceleration*age*age);
+      if(age>drop){
+        float spill=smoothstep(released+drop,released+drop+(isVisitor?2.2:isBuried?3.:2.8+detail*1.8),t);
+        pos.xz=mix(impact,aLand.xy,spill);
+        float ground=openingGround(pos.xz,finalHeight(pos.xz),t);
+        float bounce=age-drop;
+        pos.y=ground+.021+.1*sin(min(bounce,.66)*4.75)*exp(-bounce*4.)+sin(spill*3.14159)*(.04+seed*.16);
+      }
+      float fade=isBuried?1.-smoothstep(29.3,30.,t):1.-smoothstep(27.+detail,29.6,t);
+      float twinkle=isBuried?.75+.25*sin(t*3.1+detail*31.):1.;
+      alpha*=fade*twinkle;
+      if(isBuried){alpha=fade*twinkle*.95;vColor=isVisitor?mix(teal,vec3(.9,1.,.98),seed):mix(vec3(1.,.86,.6),vec3(1.,.97,.86),seed);}
+    }
+  }
+  vec4 v=uView*vec4(pos,1.);
+  gl_Position=uProjection*v;
+  if(grain){
+    vGlyph=-1.;
+    bool shining=isBuried&&t>aDrain.y;
+    gl_PointSize=clamp(uDpr*(1.+seed*.9)*(shining?17.:10.)/max(1.,-v.z),.75,shining?8.:5.2);
+  }else{
+    vGlyph=glyph;
+    gl_PointSize=clamp(cell*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,96.);
+  }
+  vAlpha=alpha;
 }
 `;
 const openingFragment = `#version 300 es
 precision highp float;
 in float vAlpha;
-in vec3 vSand;
+in vec3 vColor;
+flat in float vGlyph;
+uniform sampler2D uAtlas;
 out vec4 color;
 void main(){
-  float r=length(gl_PointCoord-.5);
-  float alpha=(1.-smoothstep(.12,.5,r))*vAlpha;
-  if(alpha<.005)discard;
-  color=vec4(vSand,alpha);
+  float alpha;
+  if(vGlyph<0.){
+    float r=length(gl_PointCoord-.5);
+    alpha=(1.-smoothstep(.12,.5,r))*vAlpha;
+  }else{
+    vec2 slot=vec2(mod(vGlyph,${ATLAS_SIDE}.),floor(vGlyph/${ATLAS_SIDE}.));
+    alpha=texture(uAtlas,(slot+gl_PointCoord)/${ATLAS_SIDE}.).a*vAlpha;
+  }
+  if(alpha<.004)discard;
+  color=vec4(vColor,alpha);
 }
 `;
 
 class CinematicOpening {
-  constructor(gl, makeProgram, mobile) {
+  constructor(gl, makeProgram, mobile, { mask = canvasMask, atlas = canvasAtlas, strokeMask = canvasStrokeMask } = {}) {
     this.gl = gl;
     this.makeProgram = makeProgram;
-    this.perLetter = mobile ? 2800 : 6200;
+    this.mobile = mobile;
+    this.mask = mask;
+    this.atlas = atlas;
+    this.strokeMask = strokeMask;
+    this.words = [];
+    this.visitors = [];
     this.elapsed = 0;
     this.active = false;
+  }
+
+  // Lifecycle data usually arrives a moment after the opening starts; words bloom from 9 s.
+  setWords(words) {
+    this.words = Array.isArray(words) ? words : [];
+    if (this.resources) this.upload();
+  }
+
+  // Words buried by earlier visitors (this browser only) return in the next opening.
+  setVisitors(visitors) {
+    this.visitors = Array.isArray(visitors) ? visitors.slice() : [];
+    if (this.resources) this.upload();
+  }
+
+  upload() {
+    const { gl } = this;
+    const { buffer, texture } = this.resources;
+    const story = openingStory(this.words, this.mask, { mobile: this.mobile, visitors: this.visitors, strokeMask: this.strokeMask });
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, story.data, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.atlas(story.glyphs));
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE0);
+    this.resources.count = story.count;
+    this.story = story;
   }
 
   start() {
     if (!this.resources) {
       const gl = this.gl;
       const program = this.makeProgram(openingVertex, openingFragment);
-      const grains = openingGrains(this.perLetter);
       const buffer = gl.createBuffer();
       const vao = gl.createVertexArray();
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindTexture(gl.TEXTURE_2D, null);
       gl.bindVertexArray(vao);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, grains, gl.STATIC_DRAW);
-      for (const [name, offset] of [['aLetter', 0], ['aLanding', 16]]) {
+      for (const [name, offset] of [['aHome', 0], ['aTime', 16], ['aLand', 32], ['aGlyph', 48], ['aFlow', 64], ['aDrain', 80]]) {
         const location = gl.getAttribLocation(program, name);
         gl.enableVertexAttribArray(location);
-        gl.vertexAttribPointer(location, 4, gl.FLOAT, false, 32, offset);
+        gl.vertexAttribPointer(location, 4, gl.FLOAT, false, STRIDE * 4, offset);
       }
       gl.bindVertexArray(null);
       gl.bindBuffer(gl.ARRAY_BUFFER, null);
-      const uniform = Object.fromEntries(['uView','uProjection','uHeight','uGrid','uOpening','uDpr']
+      const uniform = Object.fromEntries(['uView','uProjection','uHeight','uGrid','uOpening','uDpr','uPixelHeight','uAtlas','uSpotlight']
         .map(name => [name, gl.getUniformLocation(program, name)]));
-      this.resources = { program, buffer, vao, uniform, count: grains.length / 8 };
+      this.resources = { program, buffer, vao, texture, uniform, count: 0 };
+      this.upload();
     }
     this.elapsed = 0;
     this.active = true;
@@ -1552,32 +1958,325 @@ class CinematicOpening {
     this.active = false;
     if (!this.resources) return;
     const { gl } = this;
-    const { program, buffer, vao } = this.resources;
+    const { program, buffer, vao, texture } = this.resources;
     gl.deleteVertexArray(vao);
     gl.deleteBuffer(buffer);
+    gl.deleteTexture(texture);
     gl.deleteProgram(program);
     this.resources = null;
   }
 
-  draw(view, projection, grid, dpr) {
+  draw(view, projection, grid, dpr, pixelHeight) {
     const { gl } = this;
-    const { program, vao, uniform: u, count } = this.resources;
+    const { program, vao, texture, uniform: u, count } = this.resources;
     gl.useProgram(program);
     gl.uniformMatrix4fv(u.uView, false, view);
     gl.uniformMatrix4fv(u.uProjection, false, projection);
     gl.uniform1i(u.uHeight, 0);
+    gl.uniform1i(u.uAtlas, 1);
     gl.uniform1f(u.uGrid, grid);
     gl.uniform1f(u.uOpening, this.elapsed);
     gl.uniform1f(u.uDpr, dpr);
+    gl.uniform1f(u.uPixelHeight, pixelHeight);
+    gl.uniform1f(u.uSpotlight, this.story?.visitors ? 1 : 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindVertexArray(vao);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // Additive: where many living words overlap the screen floods with light (정점).
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
     gl.depthMask(false);
-    gl.drawArrays(gl.POINTS, 0, this.elapsed < 5 ? 1 : count);
+    gl.drawArrays(gl.POINTS, 0, this.elapsed < 4.2 ? 1 : count);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
     gl.bindVertexArray(null);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE0);
     gl.useProgram(null);
+  }
+}
+
+const UNEARTHED_DURATION=8;
+const SAND_TRAIL_LANDING=7.65;
+const unearthEase=(a,b,value)=>{
+  const t=Math.max(0,Math.min(1,(value-a)/(b-a)));
+  return t*t*(3-2*t);
+};
+
+class UnearthedWord {
+  constructor(canvas,year,{x,z,reduced}){
+    this.canvas=canvas;
+    this.ctx=canvas.getContext('2d');
+    this.year=year;
+    this.x=x;
+    this.z=z;
+    this.reduced=reduced;
+    this.reset();
+  }
+
+  setWord(word){
+    if(!this.ctx||!word||this.word)return;
+    const mask=document.createElement('canvas');
+    mask.width=240;
+    mask.height=124;
+    const ctx=mask.getContext('2d',{willReadFrequently:true});
+    ctx.font='700 88px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(word.term,120,63);
+    const pixels=ctx.getImageData(0,0,240,124).data;
+    let seed=912;
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    this.grains=[];
+    for(let y=1;y<124;y+=2){
+      for(let x=1;x<240;x+=2){
+        if(pixels[(y*240+x)*4+3]<128)continue;
+        this.grains.push({
+          x:(x-120+rand()-.5)/64,z:(y-62+rand()-.5)/81,
+          size:rand(),dx:(rand()-.35)*2.5,dz:(rand()-.5)*1.8,exposure:0
+        });
+      }
+    }
+    if(this.grains.length)this.word=word;
+  }
+
+  reset(){
+    this.state='buried';
+    this.elapsed=0;
+    this.covered=0;
+    this.year.hidden=true;
+    this.canvas.hidden=true;
+    for(const grain of this.grains??[])grain.exposure=0;
+  }
+
+  sweep(x,z,distance){
+    if(!this.word||this.state!=='buried'||distance<=0)return false;
+    const dx=x-this.x,dz=z-this.z;
+    if(Math.abs(dx)>2.45||Math.abs(dz)>1.55)return false;
+    for(const grain of this.grains){
+      if(grain.exposure>=1)continue;
+      const reach=1-unearthEase(.14,.91,Math.hypot(grain.x-dx,grain.z-dz));
+      grain.exposure+=distance*reach*3.3;
+      if(grain.exposure>=1)this.covered++;
+    }
+    if(this.covered<this.grains.length*.63)return false;
+    this.state='playing';
+    return true;
+  }
+
+  render(dt,enabled,width,height,dpr,project,sample,destination=null){
+    const settled=this.word?.phase==='settled';
+    if(!this.word||!enabled||(this.state==='finished'&&!settled)){
+      this.canvas.hidden=true;
+      this.year.hidden=true;
+      return;
+    }
+    if(this.state==='playing'){
+      this.elapsed+=dt;
+      if(this.elapsed>=UNEARTHED_DURATION){
+        this.state='finished';
+        this.elapsed=UNEARTHED_DURATION;
+        if(!settled){
+          this.canvas.hidden=true;
+          this.year.hidden=true;
+          return;
+        }
+      }
+    }
+    const y=sample(this.x,this.z)+.025;
+    const origin=project([this.x,y,this.z]);
+    const right=project([this.x+1,y,this.z]);
+    const front=project([this.x,y,this.z+1]);
+    const up=project([this.x,y+1,this.z]);
+    if(!origin||!right||!front||!up)return;
+    const pixelWidth=Math.round(width*dpr),pixelHeight=Math.round(height*dpr);
+    if(this.canvas.width!==pixelWidth||this.canvas.height!==pixelHeight){
+      this.canvas.width=pixelWidth;
+      this.canvas.height=pixelHeight;
+    }
+    this.canvas.hidden=false;
+    const {ctx}=this;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,width,height);
+    const [ox,oy]=origin;
+    const t=this.elapsed,playing=this.state==='playing';
+    const revealed=this.state!=='buried';
+    const lift=revealed?unearthEase(.08,2.35,t):0;
+    const land=settled?unearthEase(3.8,7.4,t):0;
+    const scatter=this.reduced?0:settled?.22*(unearthEase(2.9,4.7,t)-unearthEase(4.7,7.4,t)):unearthEase(3.45,7.65,t);
+    const fade=settled?1:1-unearthEase(4.65,7.85,t);
+    const rise=this.reduced?0:lift*(1-land);
+    if(!revealed&&this.covered<this.grains.length*.23){
+      ctx.globalAlpha=.28*(1-this.covered/(this.grains.length*.23));
+      ctx.strokeStyle='#d8bf91';
+      ctx.setLineDash([1,6]);
+      ctx.beginPath();
+      ctx.ellipse(ox,oy,36,13,0,0,Math.PI*2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const rx=right[0]-ox,ry=right[1]-oy;
+    const zx=(front[0]-ox)*(1-rise)-(up[0]-ox)*rise;
+    const zy=(front[1]-oy)*(1-rise)-(up[1]-oy)*rise;
+    const scale=Math.max(.72,Math.min(1.42,Math.abs(rx)/65));
+    ctx.fillStyle=revealed?'#e7c899':'#bda078';
+    for(const grain of this.grains){
+      const exposed=revealed?Math.max(Math.min(1,grain.exposure),lift):Math.min(1,grain.exposure);
+      if(exposed<.055)continue;
+      const x=grain.x+grain.dx*scatter,z=grain.z+grain.dz*scatter;
+      const px=ox+x*rx+z*zx,py=oy+x*ry+z*zy-rise*20;
+      const size=scale*(.75+grain.size);
+      if(land>0){
+        ctx.fillStyle='#3e2d1c';
+        ctx.globalAlpha=land*(.22+grain.size*.4);
+        ctx.fillRect(px+.8,py+1.5,size,size);
+        ctx.fillStyle='#e7c899';
+      }
+      ctx.globalAlpha=exposed*fade*(.26+grain.size*.58)*(.63+.37*lift);
+      ctx.fillRect(px,py,size,size);
+    }
+    if(playing&&destination?.word&&!this.reduced){
+      this.drawSandTrail(destination,t,project,sample);
+    }
+    ctx.globalAlpha=1;
+    this.year.hidden=!playing;
+    if(playing){
+      const [year,label]=t<2.35?[this.word.born,'탄생']:t<4.65?[this.word.peakYear,'정점']:settled?[null,'정착']:[this.word.deathYear,'소멸'];
+      const caption=year?year+' · '+label:label;
+      if(this.year.textContent!==caption)this.year.textContent=caption;
+      this.year.style.left=ox+'px';
+      this.year.style.top=(oy+Math.max(41,70*scale-rise*14))+'px';
+    }
+  }
+
+  drawSandTrail(destination,time,project,sample){
+    const {ctx}=this;
+    ctx.fillStyle='#e2bc85';
+    for(let i=0;i<24;i++){
+      const delay=(i%8)*.14;
+      const progress=(time-4.68-delay)/(SAND_TRAIL_LANDING-4.68-delay);
+      if(progress<=0||progress>=1)continue;
+      const spread=Math.sin(Math.PI*progress);
+      const x=this.x+(destination.x-this.x)*progress+Math.sin(i*9.1)*(.55-.38*progress);
+      const z=this.z+(destination.z-this.z)*progress+Math.cos(i*4.7)*(.34-.22*progress);
+      const lift=.72*(1-progress)+spread*(.42+(i%5)*.13);
+      const screen=project([x,sample(x,z)+lift,z]);
+      if(!screen)continue;
+      ctx.globalAlpha=unearthEase(0,.14,progress)*(1-unearthEase(.9,1,progress))*(.49+(i%4)*.12);
+      const size=1.1+(i%3)*.46;
+      ctx.fillRect(screen[0],screen[1],size,size);
+    }
+  }
+
+}
+
+// ASCII mirror: the camera image rewritten in neologisms. Dark → empty, mid → · : + = #,
+// bright → the next syllables of the word stream, so the visitor's silhouette reads as words.
+// Frames stay in this browser: drawn to a canvas and discarded, never stored or sent.
+const MIRROR_RAMP = [' ', '·', ':', '+', '=', '#'];
+const MIRROR_STEPS = [.14, .3, .42, .54, .65, .75];
+
+// One continuous run of syllables (spaces dropped) taken from the word list.
+function mirrorStream(terms) {
+  const text = (terms ?? []).map(t => String(t ?? '').replace(/\s+/g, '')).filter(Boolean).join('');
+  return text ? [...text] : ['말'];
+}
+
+// Brightness (0..1, already mirrored, row-major) → glyph rows. Contrast is stretched between the
+// 5th and 95th percentile so the figure stands out in any room. Word syllables continue along the
+// bright cells in reading order, starting at `offset` in the stream.
+function asciiFrame(luma, cols, rows, stream, offset = 0) {
+  const sorted = Float32Array.from(luma).sort();
+  const low = sorted[Math.floor(sorted.length * .05)] ?? 0;
+  const high = Math.max(low + .08, sorted[Math.floor(sorted.length * .95)] ?? 1);
+  const out = [];
+  let next = Math.max(0, Math.floor(offset));
+  for (let r = 0; r < rows; r++) {
+    const line = [];
+    for (let q = 0; q < cols; q++) {
+      const level = Math.max(0, Math.min(1, (luma[r * cols + q] - low) / (high - low)));
+      let ch = ' ';
+      if (level >= MIRROR_STEPS[5]) ch = stream[next++ % stream.length];
+      else for (let k = 4; k >= 0; k--) if (level >= MIRROR_STEPS[k]) { ch = MIRROR_RAMP[k + 1]; break; }
+      line.push({ ch, level });
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+class AsciiMirror {
+  constructor({ canvas, video, cell = 8, fps = 18 }) {
+    this.canvas = canvas;
+    this.video = video;
+    this.cell = cell;
+    this.period = 1000 / fps;
+    this.stream = mirrorStream([]);
+    this.sample = document.createElement('canvas');
+    this.sampleContext = this.sample.getContext('2d', { willReadFrequently: true });
+    this.frame = null;
+    this.last = 0;
+    this.started = 0;
+  }
+
+  setWords(terms) { this.stream = mirrorStream(terms); }
+
+  start() {
+    if (this.frame !== null) return;
+    this.started = performance.now();
+    const loop = now => {
+      this.frame = requestAnimationFrame(loop);
+      if (now - this.last >= this.period) { this.last = now; this.draw(now); }
+    };
+    this.frame = requestAnimationFrame(loop);
+  }
+
+  stop() {
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
+    this.canvas.getContext('2d').clearRect(0, 0, this.canvas.width, this.canvas.height);
+  }
+
+  draw(now) {
+    const { canvas, video, cell } = this;
+    if (!video || video.readyState < 2 || !video.videoWidth) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    const cols = Math.max(8, Math.floor(width / cell)), rows = Math.max(6, Math.floor(height / cell));
+    // Cover-fit the video into the grid and mirror it, like looking into a glass.
+    const s = this.sampleContext, vw = video.videoWidth, vh = video.videoHeight;
+    this.sample.width = cols; this.sample.height = rows;
+    const scale = Math.max(cols / vw, rows / vh), dw = vw * scale, dh = vh * scale;
+    s.save(); s.translate(cols, 0); s.scale(-1, 1);
+    s.drawImage(video, (cols - dw) / 2, (rows - dh) / 2, dw, dh);
+    s.restore();
+    const pixels = s.getImageData(0, 0, cols, rows).data, luma = new Float32Array(cols * rows);
+    for (let i = 0; i < luma.length; i++) luma[i] = (pixels[i * 4] * .299 + pixels[i * 4 + 1] * .587 + pixels[i * 4 + 2] * .114) / 255;
+    // The text drifts slowly through the figure, so the words keep moving even when you stand still.
+    const lines = asciiFrame(luma, cols, rows, this.stream, (now - this.started) / 420);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const ox = (width - cols * cell) / 2 + cell / 2, oy = (height - rows * cell) / 2 + cell / 2;
+    // Two passes so the font changes only twice per frame: the ramp, then the words on top.
+    for (const word of [false, true]) {
+      ctx.font = `${word ? 600 : 400} ${Math.round(cell * (word ? 1.05 : .95))}px "Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",Pretendard,sans-serif`;
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+        const { ch, level } = lines[r][q];
+        if (ch === ' ' || (level >= MIRROR_STEPS[5]) !== word) continue;
+        ctx.fillStyle = word ? `rgba(246,226,186,${(.62 + .38 * level).toFixed(2)})` : `rgba(214,182,128,${(.2 + .55 * level).toFixed(2)})`;
+        ctx.fillText(ch, ox + q * cell, oy + r * cell);
+      }
+    }
   }
 }
 
@@ -1590,6 +2289,24 @@ function start(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const mobile=matchMedia('(max-width:700px)').matches;
  const writing=new SandWriting();
+ const discoveryPrompt=document.querySelector('#unearthedPrompt');
+ const buriedWords=[
+   {term:'멘붕',scene:new UnearthedWord(
+     document.querySelector('#unearthedGrains'),document.querySelector('#unearthedYear'),
+     {x:-1.85,z:.25,reduced}
+   )},
+   {term:'짱',scene:new UnearthedWord(
+     document.querySelector('#settledGrains'),document.querySelector('#settledYear'),
+     {x:1.65,z:1.5,reduced}
+   )}
+ ];
+ const [{scene:firstFind},{scene:nextFind}]=buriedWords;
+ const nextFindReady=()=>!firstFind.word||firstFind.elapsed>=SAND_TRAIL_LANDING;
+ const hasBuriedWord=()=>buriedWords.some(({scene})=>scene.state==='buried');
+ function resetDiscoveries(){
+   for(const {scene} of buriedWords)scene.reset();
+   discoveryPrompt.hidden=true;
+ }
  const field=new SandField(mobile?128:160),n=field.n;
  let inputSource='pointer',handCamera=null;
  let mode='sweep',width=1,height=1,dpr=1,quality=mobile?1.25:1.7;
@@ -1614,7 +2331,7 @@ function start(){
  // Stage 4.1: visitor capsules join the analysed words as newborn words.
  const plants=new PlantStore();let baseWords=[],wordsDirty=false;
  function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
- loadWords().then(words=>{baseWords=words;refreshWords();});
+ loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);for(const {term,scene} of buriedWords)scene.setWord(words.find(word=>word.term===term));refreshWords();});
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
  function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=aspect<.8?[0,12.8,15.5]:[0,9,11.5];}
  addEventListener('resize',resize);resize();
@@ -1634,10 +2351,15 @@ function start(){
    if(pointerId!==null&&e.pointerId!==pointerId)return;updatePointer(e);});
  function release(){writing.end(performance.now());pointer.down=false;pointer.speed=0;pointerId=null;document.body.classList.remove('working');}
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
- function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
+ function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'모래 위의 희미한 자리를 여러 번 쓸어보세요':'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;resetDiscoveries();clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
  document.querySelector('#reset').onclick=reset;
+ document.querySelector('#unearthedWrite').onclick=()=>{
+   release();
+   setMode('draw');
+   canvas.focus({preventScroll:true});
+ };
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
  document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
@@ -1680,7 +2402,9 @@ function start(){
    inputSource='pointer';
  }
  const previewSeparator=document.querySelector('#previewSeparator');
+ const mirror=new AsciiMirror({canvas:document.querySelector('#asciiMirror'),video});
  function setCameraPreview(visible){
+   if(visible)mirror.start();else mirror.stop();
    preview.classList.toggle('visible',visible);
    preview.setAttribute('aria-hidden',String(!visible));
    previewToggle.setAttribute('aria-expanded',String(visible));
@@ -1714,7 +2438,7 @@ function start(){
    if(!wasActive||previousMode!==mode){pointer.px=x;pointer.pz=z;}
    document.body.classList.toggle('working',pointer.down);
    document.querySelector('#arrival').style.display='none';
-   document.querySelector('#guidance').textContent=({sweep:'펼친 손바닥으로 천천히 쓸어보세요',gather:'주먹을 쥔 자리에 모래가 모여듭니다',draw:'검지 끝으로 선을 그려보세요'})[mode];
+   document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'손바닥으로 희미한 자리를 여러 번 쓸어보세요':'펼친 손바닥으로 천천히 쓸어보세요',gather:'주먹을 쥔 자리에 모래가 모여듭니다',draw:'검지 끝으로 선을 그려보세요'})[mode];
    status.textContent=pointer.inside?({sweep:'손바닥 · 쓸기',gather:'주먹 · 모으기',draw:'검지 · 새기기'})[mode]:'손을 화면 중앙 쪽으로 움직여주세요';
  }});
 
@@ -1795,6 +2519,32 @@ function start(){
    else if(next==='closing')status.textContent='기억이 캡슐로 돌아갑니다';
    else status.textContent=!capsule.hasData?'단어 데이터가 아직 연결되지 않았습니다 · Esc 닫기':hand?'손끝을 구체 위에 머물러 보세요 · 주먹을 쥐면 닫힙니다':'구체 위에 머물러 보세요 · ← → 탐색 · Esc 닫기';
  }
+ function updateLifeTimeline(info){
+   const timeline=capsuleLabel.querySelector('.life-timeline');
+   const axis=timeline.querySelector('.life-axis');
+   const list=timeline.querySelector('.life-events');
+   const events=[
+     {year:info.born,label:info.raw?'탄생':'첫 관측'},
+     {year:info.peakYear,label:'정점'},
+     {year:info.deathYear,label:info.deathPredicted?'소멸 예측':'소멸',predicted:info.deathPredicted}
+   ].filter(event=>Number.isFinite(event.year)).sort((a,b)=>a.year-b.year);
+   timeline.hidden=events.length===0;
+   axis.replaceChildren();
+   list.replaceChildren();
+   if(!events.length)return;
+   const first=events[0].year,last=events[events.length-1].year;
+   for(const event of events){
+     const mark=document.createElement('span');
+     mark.className=event.predicted?'predicted':'';
+     mark.style.left=(last===first?50:100*(event.year-first)/(last-first))+'%';
+     axis.append(mark);
+     const item=document.createElement('li'),year=document.createElement('time');
+     year.dateTime=String(event.year);
+     year.textContent=String(event.year);
+     item.append(year,' '+event.label);
+     list.append(item);
+   }
+ }
  function updateCapsuleLabel(){
    let key=null,info=null,pos=null;
    if(capsule.exploring&&capsule.selected>=0){const i=capsule.selected;info=capsule.info(i);pos=capsule.positions[i];key='c'+i;}
@@ -1802,8 +2552,10 @@ function start(){
    if(!info){if(labelKey!==null){capsuleLabel.classList.remove('visible');labelKey=null;}return;}
    if(key!==labelKey){labelKey=key;
      capsuleLabel.querySelector('h3').textContent=info.term;
-     const years=info.plantedAt?`${plantDate(info.plantedAt)} 묻음`:[info.born&&`${info.born} ${info.raw?'탄생':'첫 관측'}`,info.peakYear&&`${info.peakYear} 정점`,info.deathYear&&(info.deathPredicted?`${info.deathYear} 소멸 예측(모델 추정)`:`${info.deathYear} 소멸`)].filter(Boolean).join(' · ');
-     capsuleLabel.querySelector('.phase').textContent=[info.phase&&(info.phase+(info.derived?' (추이 기반)':'')),years].filter(Boolean).join('  ·  ');
+     const phase=info.phase&&(info.phase+(info.derived?' (추이 기반)':info.deathPredicted&&info.phase==='소멸'?' 추정':''));
+     const date=info.plantedAt?plantDate(info.plantedAt)+' 묻음':null;
+     capsuleLabel.querySelector('.phase').textContent=[phase,date].filter(Boolean).join(' · ');
+     updateLifeTimeline(info);
      capsuleLabel.querySelector('.meaning').textContent=info.meaning||'';
      const replay=capsuleLabel.querySelector('.ink-replay');
      const strokes=cleanHandwriting(info.handwriting);
@@ -1813,7 +2565,11 @@ function start(){
      if(v.length>1){const max=Math.max(...v)||1;svg.querySelector('polyline').setAttribute('points',v.map((y,k)=>`${(k/(v.length-1)*120).toFixed(1)},${(26-y/max*24).toFixed(1)}`).join(' '));svg.style.display='';}else svg.style.display='none';
    }
    const s=capProjectScreen(pos);if(!s)return;
-   const flip=s[0]>width-300;capsuleLabel.classList.toggle('flip',flip);capsuleLabel.style.transform=`translate(${Math.round(flip?s[0]-22-capsuleLabel.offsetWidth:s[0]+22)}px,${Math.round(s[1]-14)}px)`;capsuleLabel.classList.add('visible');
+   const labelWidth=capsuleLabel.offsetWidth,labelHeight=capsuleLabel.offsetHeight;
+   const flip=s[0]+labelWidth+44>width;
+   const x=Math.max(22,Math.min(width-labelWidth+12,flip?s[0]-22-labelWidth:s[0]+22));
+   const y=Math.max(24,Math.min(height-labelHeight+8,s[1]-14));
+   capsuleLabel.classList.toggle('flip',flip);capsuleLabel.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;capsuleLabel.classList.add('visible');
  }
  function capProjectScreen(p){if(!lastVP)return null;const m=lastVP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=0)return null;return [((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5)*width,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5)*height];}
  // ── Stage 4.1: visitor capsules (write a word → choose a spot → it is sealed and buried) ──
@@ -1822,6 +2578,56 @@ function start(){
  let plant={state:'idle'},plantHover=-1,clearArmed=0,draftWriting=[];
  const inkPrompt=document.querySelector('#inkPrompt'),inkPreview=document.querySelector('#inkPreview'),inkTransfer=document.querySelector('#inkTransfer');
  let transfer=null;
+ const buriedWriting=document.querySelector('#buriedWriting');
+ let writingReplay=null;
+ const sweepProgress=new Map();
+
+ function clearWritingReplay(){
+   writingReplay=null;
+   sweepProgress.clear();
+   // <svg> has no .hidden property; toggle the attribute so the CSS [hidden] rule actually lifts.
+   buriedWriting.toggleAttribute('hidden',true);
+   buriedWriting.replaceChildren();
+ }
+
+ function uncoverWriting(x,z,distance){
+   if(writingReplay||distance<=0)return;
+   let nearest=null,range=.76;
+   for(const record of plants.items){
+     if(!record.handwriting?.length)continue;
+     const offset=Math.hypot(record.x-x,record.z-z);
+     if(offset<range){nearest=record;range=offset;}
+   }
+   if(!nearest)return;
+   const progress=(sweepProgress.get(nearest.id)??0)+distance*(1-range/.76);
+   sweepProgress.set(nearest.id,progress);
+   if(progress>=.72){
+     sweepProgress.delete(nearest.id);
+     writingReplay={record:nearest,paint:null};
+   }
+ }
+
+ function renderWritingReplay(now,available){
+   if(!available){
+     if(writingReplay)clearWritingReplay();
+     return;
+   }
+   if(!writingReplay)return;
+   if(!writingReplay.paint){
+     const {record}=writingReplay;
+     buriedWriting.toggleAttribute('hidden',false);
+     const strokes=writingAtCapsule(record.handwriting,record.x,record.z);
+     writingReplay.paint=paintWriting(buriedWriting,strokes,{
+       width,height,replay:true,
+       project:([x,z])=>capProjectScreen([x,field.sample(x,z)+.035,z])
+     });
+     if(!writingReplay.paint){clearWritingReplay();return;}
+     writingReplay.fadeAt=now+writingReplay.paint.duration+4000;
+   }
+   const opacity=1-Math.max(0,now-writingReplay.fadeAt)/650;
+   if(opacity<=0){clearWritingReplay();return;}
+   writingReplay.paint.group.style.opacity=String(opacity);
+ }
  document.querySelector('#inkSave').onclick=()=>openComposer(cleanHandwriting(writing.strokes));
  document.querySelector('#inkDiscard').onclick=()=>{writing.clear();field.clearEngraving();inkPrompt.hidden=true;canvas.focus();};
  function updateWriting(now){
@@ -1872,7 +2678,7 @@ function start(){
      if(transfer)inkTransfer.toggleAttribute('hidden',false);
      writing.clear();field.clearEngraving();
    }
-   release();capsuleCursor.classList.remove('visible');plantButton.disabled=true;plantButton.textContent='묻는 중';status.textContent=`「${res.record.term}」을 캡슐에 담습니다`;
+   clearWritingReplay();release();capsuleCursor.classList.remove('visible');plantButton.disabled=true;plantButton.textContent='묻는 중';status.textContent=`「${res.record.term}」을 캡슐에 담습니다`;
  }
  function plantHand(sample){
    const now=performance.now();
@@ -1893,17 +2699,23 @@ function start(){
    if(t>3.2&&t<5.6){field.brush(x,z,'gather',0,1/60*Math.min(1,dt*60));
      if(!reduced&&elapsed-plant.lastBurst>.16){const i=burstIndex++%12;bursts.set([x,z,elapsed,.35+.25*(1-sink)],i*4);const a=Math.random()*6.28;directions.set([Math.cos(a),Math.sin(a)],i*2);plant.lastBurst=elapsed;}}
    if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();
-     endPlantMode(saved?`「${r.term}」을 모래에 묻었습니다 · 캡슐 보기에서 별자리로 만날 수 있어요`:`「${r.term}」을 묻었지만 이 브라우저에 저장되지 않아 새로고침하면 사라집니다`);return null;}
+     endPlantMode(saved?`「${r.term}」을 모래에 묻었습니다 · ${r.handwriting?.length?'묻은 자리를 다시 쓸어보세요':'캡슐 보기에서 별자리로 만날 수 있어요'}`:`「${r.term}」을 묻었지만 이 브라우저에 저장되지 않아 새로고침하면 사라집니다`);return null;}
    const env=plantEase(t/1.6)*(1-plantEase((t-5.0)/1.4));
    return {mini:{x,y,z,open:1-plantEase((t-2.0)/1.0),seal,glow:.35+.9*fall*(1-sink*.8),twist:-.5*plantEase((t-2.0)/1.0)},
      light:t<5.8?[x,wy,z,.045,.84,.96,.93,1.3*(1-sink)]:null,focus:[x,plant.ground,z],env};
+ }
+ function restoreBurialMounds(){
+   for(const record of plants.items){
+     if(!record.handwriting?.length)continue;
+     for(let i=0;i<7;i++)field.brush(record.x,record.z,'gather');
+   }
  }
  function plantScene(active){
    const minis=[],markers=[];
    plants.items.forEach((r,i)=>{if(active&&r.id===plant.record.id)return;const h=field.sample(r.x,r.z);
      const reveal=Math.max(0,Math.min(1,(baseHeight(r.x,r.z)-h)*3.5)),hover=i===plantHover?1:0;
      minis.push({x:r.x,y:buriedY(r.x,r.z),z:r.z,open:0,seal:0,glow:.2+reveal*.6});
-     markers.push([r.x,h+.03,r.z,.05,.84,.96,.93,.13+.05*Math.sin(elapsed*.8+i*1.7)*(reduced?0:1)+reveal*.35+hover*.4]);});
+     if(!r.handwriting?.length||canReadPlant(r))markers.push([r.x,h+.03,r.z,.05,.84,.96,.93,.13+.05*Math.sin(elapsed*.8+i*1.7)*(reduced?0:1)+reveal*.35+hover*.4]);});
    if(active)minis.push(active.mini);
    return {minis,markers};
  }
@@ -1918,7 +2730,7 @@ function start(){
  function refreshClear(){const n=plants.items.length;plantClear.hidden=n===0;plantClear.textContent=`이 기기에 묻은 캡슐 모두 지우기 (${n})`;clearArmed=0;}
  helpButton.addEventListener('click',refreshClear);refreshClear();
  plantClear.onclick=()=>{if(plant.state!=='idle')return;const now=performance.now();if(now-clearArmed>4000){clearArmed=now;plantClear.textContent='한 번 더 누르면 모두 지워집니다';return;}
-   plants.clear();plantHover=-1;refreshClear();refreshWords();status.textContent='이 기기에 묻은 캡슐을 모두 지웠습니다';};
+   plants.clear();clearWritingReplay();plantHover=-1;refreshClear();refreshWords();status.textContent='이 기기에 묻은 캡슐을 모두 지웠습니다';};
  function applyBrush(dt){
    if(!pointer.down||!pointer.inside||resetting||capsule.engaged||plant.state!=='idle')return;
    const distance=Math.hypot(pointer.x-pointer.px,pointer.z-pointer.pz);
@@ -1929,7 +2741,18 @@ function start(){
      if(drawing){
        const previous=writing.stroke?.at(-1);
        if(writing.add(x,z))field.engrave(previous?.[0]??x,previous?.[1]??z,x,z);
-     }else field.brush(x,z,mode,pointer.speed,dt/steps);
+     }else{
+       field.brush(x,z,mode,pointer.speed,dt/steps);
+       if(mode==='sweep'){
+         uncoverWriting(x,z,Math.min(distance/steps,.18));
+         for(const {scene} of buriedWords){
+           if(scene===nextFind&&!nextFindReady())continue;
+           if(scene.sweep(x,z,Math.min(distance/steps,.18))){
+             document.querySelector('#guidance').textContent='모래 아래에 남아 있던 말';
+           }
+         }
+       }
+     }
    }
    if(pointer.speed>2.4&&elapsed-lastBurst>.07&&!reduced){const i=burstIndex++%12;bursts.set([pointer.x,pointer.z,elapsed,Math.min(1.5,pointer.speed*.09)],i*4);const d=Math.max(.001,distance);directions.set([(pointer.x-pointer.px)/d,(pointer.z-pointer.pz)/d],i*2);lastBurst=elapsed;}
    pointer.px=pointer.x;pointer.pz=pointer.z;
@@ -1937,8 +2760,16 @@ function start(){
  function uniforms(p,u,v,projection){gl.useProgram(p);gl.uniform1i(u.uHeight,0);gl.uniform1f(u.uGrid,n);gl.uniformMatrix4fv(u.uView,false,v);gl.uniformMatrix4fv(u.uProjection,false,projection);}
  const introSkip=document.querySelector('#openingSkip');
  const introUI=document.querySelectorAll('header,footer');
+ const openingYear=document.querySelector('#openingYear');
+ // The year runs with the data (1990→2026).
+ function storyText(t){
+   const yearAlpha=Math.min(1,Math.max(0,(t-8.6)/.8))*(1-Math.min(1,Math.max(0,(t-21.2)/1.2)));
+   openingYear.hidden=yearAlpha<=0;
+   if(yearAlpha>0){const y=String(storyYear(t));if(openingYear.textContent!==y)openingYear.textContent=y;openingYear.style.opacity=yearAlpha.toFixed(3);}
+ }
  function finishOpening(){
    opening.stop();
+   openingYear.hidden=true;
    document.body.classList.remove('opening-active');
    document.body.classList.add('opening-landed');
    introUI.forEach(element=>{element.inert=false;});
@@ -1946,8 +2777,10 @@ function start(){
    if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
  }
  function playOpening(){
+   opening.setVisitors(plants.items);
    try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
    if(!help.hidden)toggleHelp(false);
+   resetDiscoveries();clearWritingReplay();setMode(mode);
    stopHandsForPointer();release();pointer.inside=false;
    document.body.classList.remove('quiet','opening-landed');
    document.body.classList.add('opening-active');
@@ -1988,12 +2821,13 @@ function start(){
      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
      if(t>=24.2)drawGrains(v,projection,t);
    }
-   opening.draw(v,projection,n,dpr);
+   opening.draw(v,projection,n,dpr,canvas.height);
+   storyText(t);
  }
  canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
  addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
  document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
- const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},plants,get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
+ const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},plants,get discovery(){return buriedWords[0].scene.state},get discoveries(){return Object.fromEntries(buriedWords.map(({term,scene})=>[term,scene.state]))},get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
  function frame(now){requestAnimationFrame(frame);if(hidden)return;
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
@@ -2018,8 +2852,26 @@ function start(){
    capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
    drawGrains(v,projection,-1);
    capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
+   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!resetting;
+   renderWritingReplay(now,discoverable&&mode!=='draw');
+   const trailInFlight=!nextFindReady();
+   for(const {scene} of buriedWords){
+     const previous=scene.state;
+     scene.render(wallDelta,discoverable&&(scene!==nextFind||nextFindReady()),width,height,dpr,capProjectScreen,
+       (x,z)=>field.sample(x,z),scene===firstFind?nextFind:null);
+     if(scene===firstFind&&trailInFlight&&nextFindReady()&&nextFind.word){
+       for(let i=0;i<10;i++)field.brush(nextFind.x,nextFind.z,'gather');
+       document.querySelector('#guidance').textContent='모래알이 내려앉은 곳을 쓸어보세요';
+     }
+     if(previous==='playing'&&scene.state==='finished')setMode(mode);
+   }
+   discoveryPrompt.hidden=!discoverable||mode==='draw'
+     ||buriedWords.some(({scene})=>scene.state==='playing')
+     ||nextFind.state!=='finished'&&(nextFind.word||firstFind.state!=='finished');
    frames++;frameTime+=dt;if(now-statsTime>2500){const fps=frames/frameTime;diagnostics.fps=Math.round(fps);diagnostics.quality=quality;if(fps<35&&quality>1&&elapsed>5){quality=Math.max(1,quality-.25);resize();}frames=0;frameTime=0;statsTime=now;}
  }
+ addEventListener('resize',clearWritingReplay);
+ restoreBurialMounds();
  playOpening();
  requestAnimationFrame(frame);
 }
