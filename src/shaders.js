@@ -1,13 +1,17 @@
 export const openingGroundGLSL = `
 float openingGround(vec2 p,float natural,float time){
-  float spread=smoothstep(16.7,25.6,time);
+  float spread=smoothstep(21.,27.,time);
   float settle=smoothstep(23.6,29.4,time);
   float deposits=0.;
-  vec4 landTimes=vec4(17.,15.3,13.7,12.1);
-  for(int i=0;i<4;i++){
-    vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(1.4,2.3);
-    deposits+=exp(-dot(d,d))*.19*smoothstep(landTimes[i],landTimes[i]+1.6,time);
+  // Where 멘붕 and 짱 sink at the end of the opening (see BURIAL in opening.js).
+  vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
+  vec2 graveTimes=vec2(25.8,26.2);
+  for(int i=0;i<2;i++){
+    vec2 d=(p-graves[i])*vec2(1.9,2.9);
+    deposits+=exp(-dot(d,d))*.16*smoothstep(graveTimes[i],graveTimes[i]+2.2,time);
   }
+  // The heap where the hourglass pours out.
+  deposits+=exp(-dot(p*vec2(1.2,1.7),p*vec2(1.2,1.7)))*.26*smoothstep(24.2,25.4,time)*(1.-smoothstep(25.8,28.8,time));
   float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
   float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
   return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
@@ -62,15 +66,21 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
  c=pow(max(c,vec3(0.)),vec3(.86));
  if(uOpening>=0.){
    float radius=length(p/vec2(6.6,5.5));
-   float sandFront=mix(.12,1.38,smoothstep(16.9,25.5,uOpening));
-   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(16.7,22.4,uOpening);
+   float sandFront=mix(.08,1.38,smoothstep(24.3,28.6,uOpening));
+   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(24.1,25.3,uOpening);
    float pools=0.;
-   vec4 poolTimes=vec4(17.,15.3,13.7,12.1);
-   for(int i=0;i<4;i++){
-     vec2 d=(p-vec2((float(i)-1.5)*1.72,0.))*vec2(.95,1.6);
-     pools=max(pools,exp(-dot(d,d))*.32*smoothstep(poolTimes[i],poolTimes[i]+1.9,uOpening));
+   vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
+   vec2 graveTimes=vec2(25.8,26.2);
+   for(int i=0;i<2;i++){
+     vec2 d=(p-graves[i])*vec2(1.25,1.9);
+     pools=max(pools,exp(-dot(d,d))*.3*smoothstep(graveTimes[i],graveTimes[i]+2.,uOpening));
    }
    c=mix(vec3(.043,.047,.046)*smoothstep(25.,29.7,uOpening),c,max(exposed,pools));
+   // A faint warm pool where 멘붕 and 짱 sank, so the eye keeps the place.
+   for(int i=0;i<2;i++){
+     vec2 d=(p-graves[i])*vec2(1.5,2.3);
+     c+=vec3(.17,.12,.065)*exp(-dot(d,d))*smoothstep(graveTimes[i],graveTimes[i]+2.4,uOpening)*(1.-smoothstep(29.,30.,uOpening));
+   }
  }
  color=vec4(c,1.);
 }

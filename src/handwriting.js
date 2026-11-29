@@ -37,6 +37,19 @@ export class SandWriting {
   ready(now) { return this.size > 0 && !this.stroke && now-this.finishedAt >= INK_IDLE_MS; }
 }
 
+// Relocate stored strokes to the burial spot without stretching or reordering them.
+export function writingAtCapsule(strokes, x, z) {
+  const clean=cleanHandwriting(strokes);
+  const points=clean.flat();
+  if(!points.length)return clean;
+  const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2;
+  const cz=(Math.min(...zs)+Math.max(...zs))/2;
+  const radius=Math.max(...points.map(([px,pz])=>Math.hypot(px-cx,pz-cz)));
+  const scale=.82/Math.max(.18,radius);
+  return clean.map(stroke=>stroke.map(([px,pz])=>[x+(px-cx)*scale,z+(pz-cz)*scale]));
+}
+
 export function paintWriting(svg, strokes, {width=180,height=96,project=null,replay=false}={}) {
   svg.replaceChildren();
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -64,5 +77,5 @@ export function paintWriting(svg, strokes, {width=180,height=96,project=null,rep
       delay+=duration;
     }
   }
-  return {group,cx,cy};
+  return {group,cx,cy,duration:delay};
 }
