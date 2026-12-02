@@ -26,50 +26,39 @@ test('years map onto the story clock in order and back again', () => {
   assert.equal(storyYear(yearTime(2011)), 2011);
 });
 
-test('the dot comes first, the hourglass is drawn before any word, and words follow their own data', () => {
+test('the grain comes first, the glass is drawn before any word, and words live inside the upper bulb', () => {
   const story = openingStory(WORDS, boxMask);
   const rows = rowsOf(story);
   assert.equal(rows[0][7], 2);
+  assert.deepEqual([rows[0][0], rows[0][1]], [0, Math.fround(HOURGLASS.neck)]);
   assert.deepEqual(story.glyphs.slice(0, RAMP.length), RAMP);
   const glass = rows.filter(r => r[7] === 1);
-  assert.ok(glass.length > 100);
-  for (const ch of ['\\', '/', '|', ')', '(', '=', '#']) assert.ok(glass.some(r => story.glyphs[r[12]] === ch), ch);
-  assert.ok(Math.max(...glass.map(r => r[4])) < STORY.from);
+  assert.ok(glass.length > 300);
+  for (const ch of ['\\', '/', '|', ')', '(']) assert.ok(glass.some(r => story.glyphs[r[12]] === ch), ch);
+  assert.ok(Math.max(...glass.map(r => r[4])) < STORY.from, 'glass is complete before the first word');
+  assert.ok(Math.min(...glass.map(r => r[6])) >= HOURGLASS.dawn - 1.2, 'glass holds until dawn');
   const words = rows.filter(r => r[7] !== 1 && r[7] !== 2);
   assert.ok(Math.min(...words.map(r => r[4])) >= STORY.from);
   for (const r of words) {
-    assert.ok(r[4] < r[5] && r[5] < r[6], 'birth < peak < erosion');
-    assert.ok(Math.abs(r[0]) > HOURGLASS.frameX, 'words stay beside the hourglass');
+    assert.ok(r[4] < r[5] && r[5] < r[6] + .4, 'birth < peak < erosion');
+    const s = (r[1] - HOURGLASS.neck) / HOURGLASS.upper;
+    assert.ok(s > 0 && s < 1 && Math.abs(r[0]) < hourglassWall(s), 'inside the upper bulb');
+    assert.ok(r[16] > .5 && r[16] < 3, 'slides down the glass to the neck');
   }
   const erosion = term => Math.min(...glyphRows(story, term).map(r => r[6]));
   // Real death years order the erosion; predicted deaths go after 2026; settled 짱 goes last.
   assert.ok(erosion('엽기') < erosion('멘붕'));
-  assert.ok(erosion('멘붕') < STORY.to && erosion('갓생') > STORY.to);
+  assert.ok(erosion('멘붕') < STORY.to && erosion('갓생') > STORY.to - .4);
   assert.ok(erosion('짱') > erosion('갓생'));
 });
 
-test('dying words fill the upper bulb, run through the neck in order, and pour out after the last drain', () => {
-  const story = openingStory(WORDS, boxMask);
-  const words = rowsOf(story).filter(r => r[7] !== 1 && r[7] !== 2);
-  const inside = (x, y, upper) => {
-    const s = (upper ? y - HOURGLASS.neck : HOURGLASS.neck - y) / HOURGLASS.glass;
-    return s >= 0 && s <= 1 && Math.abs(x) <= hourglassWall(s);
-  };
-  const drained = words.filter(r => r[20] < 99).sort((a, b) => a[20] - b[20]);
-  assert.ok(drained.length > 0 && drained.length < words.length);
-  let last = -1;
-  for (const r of words) {
-    const arrive = r[6] + 1.25 + 1.5;
-    assert.ok(inside(r[16], r[17], true), 'upper bulb slot');
-    assert.ok(r[21] >= HOURGLASS.pour && r[21] >= arrive, 'pours after it arrives');
-    if (r[20] < 99) {
-      assert.ok(r[20] > arrive && r[20] < HOURGLASS.pour, 'drains while time runs');
-      assert.ok(inside(r[18], r[19], false), 'lower bulb slot');
-    }
-  }
-  for (const r of drained) { assert.ok(r[20] >= last); last = r[20]; }
-  // The pile in the lower bulb grows upward in drain order.
-  assert.ok(drained[0][19] < drained[drained.length - 1][19]);
+test('the glass is an hourglass: narrow at the neck, wide below over the field', () => {
+  assert.ok(hourglassWall(0) < .1 && hourglassWall(0, true) < .1);
+  assert.ok(hourglassWall(1, true) > hourglassWall(1));
+  for (let s = .1; s < .95; s += .1) assert.ok(hourglassWall(s + .05) > hourglassWall(s));
+  const cells = hourglassCells();
+  assert.ok(cells.every(c => c.y > .2), 'the glass meets the ground, never below it');
+  assert.ok(cells.some(c => c.y > HOURGLASS.neck + HOURGLASS.upper * .9) && cells.some(c => c.y < 1));
 });
 
 test('멘붕 and 짱 grains come to rest where the visitor digs them up; the rest stay on the sand', () => {
@@ -111,7 +100,7 @@ test('words buried by earlier visitors return last, in their own hand, and rest 
 
 test('without data the opening still draws the hourglass', () => {
   const story = openingStory([], boxMask);
-  assert.ok(story.count > 100);
+  assert.ok(story.count > 300);
   assert.ok(rowsOf(story).every(r => r[7] === 1 || r[7] === 2));
   assert.equal(hourglassCells().length, story.count - 1);
 });

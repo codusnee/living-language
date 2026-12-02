@@ -1,5 +1,12 @@
 const UNEARTHED_DURATION=8;
 export const SAND_TRAIL_LANDING=7.65;
+// Colours of the dug-up word: gold for the night stage, ink when the work is shown in daylight.
+export const UNEARTHED_INK={hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'};
+export function setUnearthedInk(day){
+  Object.assign(UNEARTHED_INK,day
+    ?{hint:'#4a3a26',hintAlpha:.5,lit:'#35271a',dim:'#5e4a30',shade:'#f6ecd8',trail:'#3c2b19'}
+    :{hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'});
+}
 const unearthEase=(a,b,value)=>{
   const t=Math.max(0,Math.min(1,(value-a)/(b-a)));
   return t*t*(3-2*t);
@@ -109,8 +116,8 @@ export class UnearthedWord {
     const fade=settled?1:1-unearthEase(4.65,7.85,t);
     const rise=this.reduced?0:lift*(1-land);
     if(!revealed&&this.covered<this.grains.length*.23){
-      ctx.globalAlpha=.28*(1-this.covered/(this.grains.length*.23));
-      ctx.strokeStyle='#d8bf91';
+      ctx.globalAlpha=UNEARTHED_INK.hintAlpha*(1-this.covered/(this.grains.length*.23));
+      ctx.strokeStyle=UNEARTHED_INK.hint;
       ctx.setLineDash([1,6]);
       ctx.beginPath();
       ctx.ellipse(ox,oy,36,13,0,0,Math.PI*2);
@@ -121,7 +128,7 @@ export class UnearthedWord {
     const zx=(front[0]-ox)*(1-rise)-(up[0]-ox)*rise;
     const zy=(front[1]-oy)*(1-rise)-(up[1]-oy)*rise;
     const scale=Math.max(.72,Math.min(1.42,Math.abs(rx)/65));
-    ctx.fillStyle=revealed?'#e7c899':'#bda078';
+    ctx.fillStyle=revealed?UNEARTHED_INK.lit:UNEARTHED_INK.dim;
     for(const grain of this.grains){
       const exposed=revealed?Math.max(Math.min(1,grain.exposure),lift):Math.min(1,grain.exposure);
       if(exposed<.055)continue;
@@ -129,10 +136,10 @@ export class UnearthedWord {
       const px=ox+x*rx+z*zx,py=oy+x*ry+z*zy-rise*20;
       const size=scale*(.75+grain.size);
       if(land>0){
-        ctx.fillStyle='#3e2d1c';
+        ctx.fillStyle=UNEARTHED_INK.shade;
         ctx.globalAlpha=land*(.22+grain.size*.4);
         ctx.fillRect(px+.8,py+1.5,size,size);
-        ctx.fillStyle='#e7c899';
+        ctx.fillStyle=UNEARTHED_INK.lit;
       }
       ctx.globalAlpha=exposed*fade*(.26+grain.size*.58)*(.63+.37*lift);
       ctx.fillRect(px,py,size,size);
@@ -153,7 +160,7 @@ export class UnearthedWord {
 
   drawSandTrail(destination,time,project,sample){
     const {ctx}=this;
-    ctx.fillStyle='#e2bc85';
+    ctx.fillStyle=UNEARTHED_INK.trail;
     for(let i=0;i<24;i++){
       const delay=(i%8)*.14;
       const progress=(time-4.68-delay)/(SAND_TRAIL_LANDING-4.68-delay);

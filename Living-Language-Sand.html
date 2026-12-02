@@ -108,6 +108,100 @@
 #asciiMirror{position:absolute;inset:0;width:100%;height:100%}
 #cameraPreview>span{z-index:1;color:#9a917c}
 @media(max-width:700px){#cameraPreview{width:192px;height:144px}}
+/* Exhibition idle mode: wind layer, a rising word's life line, a breathing invitation. */
+#windLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ghost-year{color:#cdbb98;font-size:12px;letter-spacing:.22em;transition:none}
+body.idle #guidance{visibility:visible;animation:idle-breathe 4.8s ease-in-out infinite}
+@keyframes idle-breathe{0%,100%{opacity:.35}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){body.idle #guidance{animation:none;opacity:.8}}
+#posterButton[hidden],#posterSeparator[hidden]{display:none}
+/* Look study: a quieter interface without template chrome (only with ?look=day / ?look=dusk). */
+body.quiet-ui header{display:none}
+body.quiet-ui .tools{background:none;border:0;backdrop-filter:none;padding:0;gap:30px}
+body.quiet-ui .tools svg,body.quiet-ui .tools kbd{display:none}
+body.quiet-ui .tools button{padding:6px 2px;min-height:36px;font-size:16px;letter-spacing:.04em;border-radius:0;background:none!important;border-bottom:1px solid transparent}
+body.quiet-ui .tools button[aria-pressed=true]{border-bottom-color:currentColor}
+body.quiet-ui #guidance{font-size:17px;letter-spacing:.02em}
+body.quiet-ui .bottom-line{justify-content:flex-start}
+body.quiet-ui .bottom-line>div{opacity:.0;transition:opacity .4s}
+body.quiet-ui footer:hover .bottom-line>div{opacity:1}
+body.quiet-ui #state{font-size:13px;letter-spacing:.02em}
+body.look-day{background:#DCD2BF}
+body.look-day .tools button{color:#7a705f}
+body.look-day .tools button:hover,body.look-day .tools button[aria-pressed=true]{color:#2a251e}
+body.look-day #guidance{color:#3d362c;text-shadow:none}
+body.look-day #state,body.look-day .bottom-line button,body.look-day .separator{color:#5d5547;text-shadow:none}
+body.look-day .unearthed-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
+body.look-dusk .tools button{color:#9d927c}
+body.look-dusk .tools button:hover,body.look-dusk .tools button[aria-pressed=true]{color:#f0e6d0}
+body.look-dusk #guidance{color:#e2d7bf}
+/* Daylight: handwriting comes back in ink, lifted by a pale edge instead of a dark shadow. */
+body.look-day #buriedWriting path{stroke:#33261a;filter:drop-shadow(0 1.5px 0 #fbf3e2)}
+body.look-day #inkTransfer path{stroke:#4a3826}
+body.look-day #openingYear{color:#a99c80}
+/* Poster preview */
+#posterPreview{background:transparent;border:0;padding:0;max-width:none;max-height:none;width:fit-content;height:fit-content;margin:auto;overflow:visible;color:#e6dcc6}
+#posterPreview::backdrop{background:rgba(8,8,7,.78);backdrop-filter:blur(6px)}
+.poster-preview{display:flex;gap:40px;align-items:center}
+#posterCanvas{height:min(82vh,780px);width:auto;aspect-ratio:4/5;box-shadow:0 30px 80px rgba(0,0,0,.45);display:block}
+#posterForm{width:280px;display:flex;flex-direction:column;gap:16px}
+#posterForm h2{margin:0;font-weight:500;font-size:22px;letter-spacing:.04em}
+#posterForm .poster-note{margin:0;font-size:13px;line-height:1.7;color:#a9a291}
+#posterForm label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#a9a291}
+#posterForm input{font:inherit;font-size:16px;color:#ece4d2;background:transparent;border:0;border-bottom:1px solid #5d574a;padding:6px 0;outline:none}
+#posterForm input:focus{border-bottom-color:#d9b77e}
+.poster-tone{display:flex;gap:18px}
+.poster-tone button,.poster-actions button{font:inherit;font-size:15px;background:none;border:0;color:#a9a291;padding:6px 0;cursor:pointer;border-bottom:1px solid transparent}
+.poster-tone button[aria-pressed=true]{color:#ece4d2;border-bottom-color:currentColor}
+.poster-actions{display:flex;gap:24px;margin-top:8px}
+.poster-actions #posterSave{color:#ece4d2;border-bottom-color:#d9b77e}
+.poster-keys{margin:0;font-size:12px;color:#6c675b}
+body.look-day #posterPreview{color:#2a241c}
+body.look-day #posterPreview::backdrop{background:rgba(232,224,208,.72)}
+body.look-day #posterCanvas{box-shadow:0 30px 70px rgba(70,52,28,.28)}
+body.look-day #posterForm .poster-note,body.look-day #posterForm label,body.look-day .poster-tone button,body.look-day .poster-actions button{color:#6b6252}
+body.look-day #posterForm input{color:#2a241c;border-bottom-color:#b5a88f}
+body.look-day #posterForm input:focus{border-bottom-color:#6b4f2c}
+body.look-day .poster-tone button[aria-pressed=true],body.look-day .poster-actions #posterSave{color:#2a241c}
+body.look-day .poster-actions #posterSave{border-bottom-color:#6b4f2c}
+body.look-day .poster-keys{color:#9a8f7b}
+@media(max-width:760px){.poster-preview{flex-direction:column;gap:18px}#posterCanvas{height:min(56vh,520px)}#posterForm{width:min(86vw,340px)}}
+/* Daylight panels: cream paper, ink text (the night versions above stay for ?look=night/dusk). */
+body.look-day #help{background:#f5efe4f2;border-color:#cdbfa4;box-shadow:0 14px 60px rgba(90,66,32,.18)}
+body.look-day #help h2{color:#2a241c}
+body.look-day #help p{color:#574f41}
+body.look-day #help .hint{color:#7d7462}
+body.look-day #closeHelp{color:#6b6252}
+body.look-day #cameraConsent{background:#f5efe4;color:#2f2920;border-color:#cdbfa4;box-shadow:0 20px 80px rgba(90,66,32,.25)}
+body.look-day #cameraConsent::backdrop{background:rgba(232,224,208,.6)}
+body.look-day #cameraConsent .camera-detail{color:#6b6252}
+body.look-day #cameraConsent button{color:#3b3328}
+body.look-day #capsuleLabel{text-shadow:0 1px 10px #f6efe2,0 0 2px #f6efe2;background:radial-gradient(ellipse 70% 60% at 35% 50%,#f4ede0e6 0%,#f4ede099 55%,#f4ede000 100%)}
+body.look-day #capsuleLabel h3{color:#2a241c}
+body.look-day #capsuleLabel .phase{color:#6b6252}
+body.look-day #capsuleLabel .meaning{color:#4d4538}
+body.look-day #capsuleLabel polyline{stroke:#6b4f2c}
+body.look-day #plantComposer{color:#2a241c}
+body.look-day #plantComposer::backdrop{background:radial-gradient(ellipse at 50% 45%,rgba(240,233,219,.82),rgba(226,216,198,.94))}
+body.look-day .plant-kicker{color:#7d7462}
+body.look-day #plantForm input{color:#2a241c;border-bottom-color:#a99d86}
+body.look-day #plantForm input:focus{border-bottom-color:#6b4f2c}
+body.look-day #plantForm input::placeholder{color:#a69c88}
+body.look-day .plant-note{color:#7d7462}
+body.look-day .plant-note.error{color:#9a4a22}
+body.look-day .plant-actions button{color:#6b6252}
+body.look-day .plant-actions button:hover{color:#2a241c}
+body.look-day .plant-clear{color:#7d7462}
+body.look-day #inkPrompt{background:#f5efe4f0;border-color:#cdbfa4;color:#3b3328}
+body.look-day #inkPrompt button{color:#2a241c}
+body.look-day #inkPrompt button:last-child{color:#7d7462}
+body.look-day #unearthedPrompt{color:#3b3328;text-shadow:0 1px 6px #f3ead8}
+body.look-day #unearthedPrompt button{border-bottom-color:#8a7a5c}
+body.look-day .ink-replay path,body.look-day #inkPreview path{stroke:#33261a}
+body.look-day #help dt{color:#2a241c}
+body.look-day #help dd{color:#5b5345}
+body.look-day #plantNext{color:#2a241c;border-bottom-color:#6b4f2c}
+body.look-day #cameraConsent select{background:#fbf7ef;color:#2a241c;border:1px solid #b9ab90}
 </style>
 </head>
 <body>
@@ -131,10 +225,12 @@
           <button data-mode="draw" aria-pressed="false" title="손글씨 (3)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21C22 24 1 9 19 6M17 4l5 1-2 5"/></svg><span>손글씨</span><kbd>3</kbd></button>
         </div>
       </div>
-      <div class="bottom-line"><span id="state" role="status">순간의 지형 · 4단계 연구</span><div><button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button><span class="separator">/</span><button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button><span class="separator">/</span><button id="cameraButton" aria-pressed="false">손으로 참여</button><span id="previewSeparator" class="separator" hidden>/</span><button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
+      <div class="bottom-line"><span id="state" role="status">순간의 지형 · 4단계 연구</span><div><button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button><span id="posterSeparator" class="separator" hidden>/</span><button id="posterButton" type="button" title="방금 묻은 말을 아스키 포스터로 미리 보고 저장" hidden>포스터 보기</button><span class="separator">/</span><button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button><span class="separator">/</span><button id="cameraButton" aria-pressed="false">손으로 참여</button><span id="previewSeparator" class="separator" hidden>/</span><button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="soundButton" type="button" aria-pressed="true" title="소리 켜기/끄기 (M)">소리 끄기</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
     </footer>
-    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
+    <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시 · M 소리 켜기/끄기</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">포스터 보기: 방금 묻은 말을 아스키 포스터로 미리 보고, 이름·기억·톤을 고친 뒤 PNG로 저장합니다<br>아무도 만지지 않으면 바람이 모래를 고르고, 오래 비면 오프닝이 다시 시작됩니다</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
     <svg id="buriedWriting" aria-hidden="true" hidden></svg>
+    <canvas id="windLayer" aria-hidden="true"></canvas>
+    <p class="unearthed-year ghost-year" id="ghostYear" aria-hidden="true" hidden></p>
     <svg id="inkTransfer" aria-hidden="true" hidden></svg>
     <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><div class="life-timeline" hidden><div class="life-axis" aria-hidden="true"></div><ol class="life-events"></ol></div><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
     <div id="capsuleCursor" aria-hidden="true"></div>
@@ -147,6 +243,18 @@
       <div class="plant-actions"><button type="button" id="plantCancel">그만두기</button><button type="submit" id="plantNext">묻을 자리 고르기</button></div>
     </form></dialog>
     <div id="cameraPreview" aria-hidden="true"><video id="handVideo" playsinline muted></video><canvas id="asciiMirror"></canvas><span>이 기기에서 처리 중</span></div>
+    <dialog id="posterPreview" aria-labelledby="posterTitle"><div class="poster-preview">
+      <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="나의 말 포스터 미리보기"></canvas>
+      <form method="dialog" id="posterForm" autocomplete="off">
+        <h2 id="posterTitle">나의 말 포스터</h2>
+        <p class="poster-note">저장하기 전에 확인하고 고칠 수 있어요. 바꾼 이름과 기억은 포스터에만 들어가고, 묻은 캡슐은 그대로예요.</p>
+        <label>이름<input id="posterTerm" maxlength="12" placeholder="이름 없는 나의 말"></label>
+        <label>기억<input id="posterMemory" maxlength="80" placeholder="함께 남길 한 줄"></label>
+        <div class="poster-tone" role="group" aria-label="포스터 톤"><button type="button" data-tone="night" aria-pressed="true">밤</button><button type="button" data-tone="day" aria-pressed="false">낮</button></div>
+        <div class="poster-actions"><button type="button" id="posterClose">닫기</button><button type="submit" id="posterSave">저장</button></div>
+        <p class="poster-keys">Enter 저장 · Esc 닫기</p>
+      </form>
+    </div></dialog>
     <dialog id="cameraConsent" aria-labelledby="cameraTitle"><h2 id="cameraTitle">손으로 모래를 움직여보세요</h2><p>손바닥은 쓸기, 주먹은 모으기,<br>검지는 새기기로 이어집니다.</p><p class="camera-detail">허용하면 카메라를 켭니다. 영상은 브라우저에서 처리하며 이 작품은 영상을 저장하거나 서버로 전송하지 않습니다. 손 인식 프로그램과 모델을 내려받기 위해 인터넷 연결이 필요합니다. 마이크는 사용하지 않습니다.</p><label class="camera-select-label" for="cameraSelect">연결할 카메라</label><select id="cameraSelect"><option value="">카메라 목록 확인 중</option></select><p id="cameraNote" class="camera-detail" role="status"></p><small class="camera-version">카메라 연결 v0.3.2</small><button id="cameraRefresh" class="camera-secondary">목록 새로고침</button><button id="cameraUnlock" class="camera-secondary" hidden>권한 허용 후 이름 확인</button><div><button id="cameraCancel">마우스로 계속</button><button id="cameraStart" disabled>카메라 켜기</button></div></dialog>
     <div id="error" role="alert" hidden><h2>모래 공간을 열지 못했어요</h2><p id="errorMessage"></p><button onclick="location.reload()">다시 열기</button></div>
   </main>
@@ -549,20 +657,20 @@ window.__LIVING_WORDS__={
 // Deterministic, fixed-step heightfield. No DOM/WebGL dependency.
 const SIZE=14;
 class SandField {
-  constructor(n=160){this.n=n;this.base=new Float32Array(n*n);this.height=new Float32Array(n*n);this.velocity=new Float32Array(n*n);this.next=new Float32Array(n*n);this.sculpt=new Float32Array(n*n);this.time=0;this.cut=new Float32Array(n*n);this.ridge=new Float32Array(n*n);this.textureData=new Float32Array(n*n*2);this.reset();}
+  constructor(n=160){this.n=n;this.base=new Float32Array(n*n);this.height=new Float32Array(n*n);this.velocity=new Float32Array(n*n);this.next=new Float32Array(n*n);this.sculpt=new Float32Array(n*n);this.time=0;this.cut=new Float32Array(n*n);this.ghost=new Float32Array(n*n);this.ridge=new Float32Array(n*n);this.textureData=new Float32Array(n*n*2);this.reset();}
   reset(){const n=this.n;for(let z=0;z<n;z++)for(let x=0;x<n;x++){
     const u=(x/(n-1)-.5)*SIZE,v=(z/(n-1)-.5)*SIZE;
     const envelope=Math.exp(-.014*(u*u+v*v));
     const dunes=.33*Math.sin(u*.61+v*.34)+.21*Math.sin(v*.83-u*.29)+.09*Math.cos(u*1.32+v*.72);
     const ripples=.035*Math.sin(u*13+v*3+2*Math.sin(v*.71)+dunes*7);
     this.base[z*n+x]=.1+(dunes+ripples)*envelope;
-  }this.height.set(this.base);this.velocity.fill(0);this.next.fill(0);this.sculpt.fill(0);this.clearEngraving();}
+  }this.height.set(this.base);this.velocity.fill(0);this.next.fill(0);this.sculpt.fill(0);this.ghost.fill(0);this.clearEngraving();}
   sample(x,z,heights=this.height,engraving=heights===this.height){
     const n=this.n;
     const u=Math.max(0,Math.min(n-1.001,(x/SIZE+.5)*(n-1)));
     const v=Math.max(0,Math.min(n-1.001,(z/SIZE+.5)*(n-1)));
     const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*n+i;
-    const read=index=>heights[index]+(engraving?this.ridge[index]*(1-this.cut[index])-.24*this.cut[index]:0);
+    const read=index=>heights[index]+(engraving?this.ghost[index]+this.ridge[index]*(1-this.cut[index])-.24*this.cut[index]:0);
     return (read(k)*(1-a)+read(k+1)*a)*(1-b)+(read(k+n)*(1-a)+read(k+n+1)*a)*b;
   }
   clearEngraving(){this.cut.fill(0);this.ridge.fill(0);}
@@ -588,9 +696,18 @@ class SandField {
       this.ridge[k]=Math.max(this.ridge[k],edge*.14*clumps);
     }
   }
+  // Wind: sculpted sand and engraved strokes relax back toward the dunes over `seconds`.
+  // Returns how much engraving is left (0 = the wind has erased every stroke).
+  weather(seconds,strength=1){
+    if(!(seconds>0)||!(strength>0))return this.engravingLeft();
+    const sand=Math.exp(-seconds*strength/14),marks=Math.exp(-seconds*strength/9);
+    for(let i=0;i<this.sculpt.length;i++){this.sculpt[i]*=sand;this.cut[i]*=marks;this.ridge[i]*=marks;}
+    return this.engravingLeft();
+  }
+  engravingLeft(){let most=0;for(let i=0;i<this.cut.length;i++)if(this.cut[i]>most)most=this.cut[i];return most;}
   renderHeights(){
     for(let i=0;i<this.height.length;i++){
-      this.textureData[i*2]=this.height[i]+this.ridge[i]*(1-this.cut[i])-.24*this.cut[i];
+      this.textureData[i*2]=this.height[i]+this.ghost[i]+this.ridge[i]*(1-this.cut[i])-.24*this.cut[i];
       this.textureData[i*2+1]=this.cut[i];
     }
     return this.textureData;
@@ -627,7 +744,7 @@ function ray(ndcX,ndcY,eye,target,fov,aspect){const b=cameraBasis(eye,target),s=
 
 const openingGroundGLSL = `
 float openingGround(vec2 p,float natural,float time){
-  float spread=smoothstep(21.,27.,time);
+  float spread=smoothstep(23.5,28.,time);
   float settle=smoothstep(23.6,29.4,time);
   float deposits=0.;
   // Where 멘붕 and 짱 sink at the end of the opening (see BURIAL in opening.js).
@@ -637,8 +754,8 @@ float openingGround(vec2 p,float natural,float time){
     vec2 d=(p-graves[i])*vec2(1.9,2.9);
     deposits+=exp(-dot(d,d))*.16*smoothstep(graveTimes[i],graveTimes[i]+2.2,time);
   }
-  // The heap where the hourglass pours out.
-  deposits+=exp(-dot(p*vec2(1.2,1.7),p*vec2(1.2,1.7)))*.26*smoothstep(24.2,25.4,time)*(1.-smoothstep(25.8,28.8,time));
+  // The dune in the lower bulb, grown by the thread of falling words; at dawn it spreads into the ground.
+  deposits+=exp(-dot(p*vec2(.82,1.02),p*vec2(.82,1.02)))*.62*smoothstep(12.,24.,time)*(1.-smoothstep(24.6,28.6,time));
   float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
   float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
   return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
@@ -670,16 +787,26 @@ in vec3 vPosition;in vec3 vNormal;
 uniform vec3 uEye;uniform vec2 uBrush;uniform float uRadius,uActive;
 uniform vec4 uCapsule,uCapsuleGlow;
 uniform float uOpening;
+// Look: 0 = the original night stage; 1 = day (sand to the horizon, low sun); 2 = dusk (dark, full frame).
+uniform float uLook;uniform vec3 uHaze;
 out vec4 color;
-void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
+void main(){vec2 p=vPosition.xz;
+ // dawn: 0 = the night stage, 1 = the chosen look (reached at the end of the opening).
+ float dawn=uLook<.5?0.:uOpening<0.?1.:smoothstep(24.,29.6,uOpening);
+ bool day=uLook>.5&&uLook<1.5;
+ float wide=(1.-smoothstep(.8,1.,abs(p.x)/7.))*(1.-smoothstep(.62,1.,-p.y/7.))*(1.-smoothstep(.85,1.,p.y/7.));
+ float mask=mix(edge(p),wide,dawn);if(mask<.002)discard;
  vec3 n=normalize(vNormal);float grains=hash(floor(p*470.));float micro=hash(floor(p*980.));
  n=normalize(n+vec3((grains-.5)*.19,0.,(micro-.5)*.19));
- vec3 l=normalize(vec3(-.8,.55,-.45)),r=normalize(vec3(.5,.3,.8));
+ vec3 l=normalize(mix(vec3(-.8,.55,-.45),day?vec3(-.86,.3,-.41):vec3(-.8,.55,-.45),dawn)),r=normalize(vec3(.5,.3,.8));
  float diffuse=max(0.,dot(n,l));float rim=max(0.,dot(n,r));
  float shadow=1.;for(int i=1;i<=6;i++){float t=float(i)*.2;float blocker=heightAt(p+l.xz*t)-vPosition.y-l.y*t;shadow*=1.-clamp(blocker*1.3,0.,.17);}
  float ao=clamp(.95+vPosition.y*.13,.65,1.);
  vec3 sand=mix(vec3(.31,.275,.21),vec3(.61,.55,.43),grains*.62+micro*.12);
  vec3 c=sand*(.18+diffuse*1.45*shadow+rim*.13)*ao;
+ vec3 lookC=day?mix(vec3(.74,.64,.5),vec3(.95,.87,.72),grains*.6+micro*.14)*(.62+diffuse*.62*mix(1.,shadow,.7)+rim*.04)*ao
+   :sand*(.3+diffuse*1.5*shadow+rim*.16)*ao*vec3(1.06,1.,.92);
+ c=mix(c,lookC,uLook>.5?dawn:0.);
  vec3 hv=normalize(l+normalize(uEye-vPosition));float sparkle=pow(max(dot(n,hv),0.),60.)*step(.982,grains)*.26;
  c+=vec3(.76,.67,.45)*sparkle;
  if(uOpening<0.)c*=1.-sandAt(p).g*(.42+.13*micro);
@@ -689,8 +816,10 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
  c+=vec3(.62,.5,.32)*uCapsuleGlow.w*exp(-pow(length(p-uCapsuleGlow.xy)/uCapsuleGlow.z,2.));
  float dist=length(p-uBrush);float ring=(1.-smoothstep(.012,.03,abs(dist-uRadius)))*uActive;
  c+=ring*vec3(.15,.135,.10);
- c=mix(vec3(.035,.039,.038),c,mask);
  c=pow(max(c,vec3(0.)),vec3(.86));
+ // Night ground fades into night; the chosen look fades into its own haze (a horizon, not a stage).
+ vec3 rim2=mix(mix(vec3(.056,.062,.06),vec3(.42,.31,.24),smoothstep(0.,.55,dawn)),uHaze,smoothstep(.45,1.,dawn));
+ c=mix(uOpening<0.?mix(vec3(.056,.062,.06),uHaze,dawn):rim2,c,mask);
  if(uOpening>=0.){
    float radius=length(p/vec2(6.6,5.5));
    float sandFront=mix(.08,1.38,smoothstep(24.3,28.6,uOpening));
@@ -702,7 +831,10 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
      vec2 d=(p-graves[i])*vec2(1.25,1.9);
      pools=max(pools,exp(-dot(d,d))*.3*smoothstep(graveTimes[i],graveTimes[i]+2.,uOpening));
    }
-   c=mix(vec3(.043,.047,.046)*smoothstep(25.,29.7,uOpening),c,max(exposed,pools));
+   // Dawn: night blue → warm first light → the day's haze.
+   float d=smoothstep(24.,29.6,uOpening)*step(.5,uLook);
+   vec3 sky=mix(mix(vec3(.018,.024,.045),vec3(.42,.31,.24),smoothstep(0.,.55,d)),uHaze,smoothstep(.45,1.,d));
+   c=mix(sky,c,max(exposed,pools));
    // A faint warm pool where 멘붕 and 짱 sank, so the eye keeps the place.
    for(int i=0;i<2;i++){
      vec2 d=(p-graves[i])*vec2(1.5,2.3);
@@ -1428,23 +1560,30 @@ class TimeCapsule {
 }
 
 
-// 〈말의 일생〉 — a 30-second ASCII opening driven by the word lifecycle data.
-// 침묵 0–4 (a dot) · 모래시계 4–9 (an ASCII hourglass is drawn from the dot)
-// · 유행 9–20.5 (1990→2026, words bloom in their real birth/peak years)
-// · 소멸 (real death years): a word loses strokes (syllable → initial → # = + : ·) and its dots
-//   are drawn into the hourglass, run through the neck, and pile in the lower bulb
-// · 퇴적 24–30: the hourglass crumbles, the sand pours onto the floor and spreads into the terrain.
-// 멘붕 and 짱 come to rest where the visitor later digs them up.
+// 〈말의 일생〉 — a 30-second ASCII opening inside an hourglass.
+// 목 0–5: one grain breathes in the dark; we are so close we cannot yet see it is the neck.
+// 유리 5–9: the camera draws back and glass larger than the frame curves away in ASCII (\ / ) ().
+// 위 칸 9–22: neologisms surface in the upper bulb in their real birth years and shine at their peak.
+//   In their death years they lose strokes (syllable → initial → # = + : ·), slide down the glass
+//   to the neck and fall through it as one thread of light. The lower bulb fills: a dune.
+// 새벽 24–30: the glass scatters into grains, the sky pales, and the dune becomes the ground we walk on.
 const OPENING_LENGTH = 30;
 const STORY = { start: 1990, end: 2026, from: 9, to: 20.5 };
 const BURIAL = { '멘붕': [-1.85, .25], '짱': [1.65, 1.5] };
 const RAMP = ['.', '·', ':', '+', '=', '#'];
 const INITIALS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const ATLAS_SIDE = 16, ATLAS_CELL = 64;
-const KIND = { word: 0, origin: 1, seed: 2, buried: 3, predicted: 4, visitor: 5 };
+const KIND = { word: 0, glass: 1, seed: 2, buried: 3, predicted: 4, visitor: 5 };
 const VISITOR_LIMIT = 6;
 const STRIDE = 24;
-const CENTER_Y = 2.65;
+
+// The hourglass stands over the field: the lower bulb's floor is the sand the visitor will touch.
+const HOURGLASS = { neck: 5.2, upper: 5.8, lower: 5.0, bulb: 4.4, base: 6.6, waist: .07, cell: .12, dawn: 24 };
+const hourglassWall = (s, lower = false) => {
+  const { bulb, base, waist } = HOURGLASS;
+  const k = Math.min(1, Math.max(0, s));
+  return waist + ((lower ? base : bulb) - waist) * Math.pow(Math.sin(k * Math.PI / 2), .72);
+};
 
 const smooth = (a, b, time) => {
   const t = Math.max(0, Math.min(1, (time - a) / (b - a)));
@@ -1458,19 +1597,25 @@ function storyYear(time) {
   return Math.round(STORY.start + k * (STORY.end - STORY.start));
 }
 
+// Camera: on the grain at the neck → back to see the upper bulb → down the falling thread to the
+// dune → onto the live view of the ground. Ends exactly on the live camera.
 function openingShot(time, aspect, eye, target, fov) {
-  const fit = Math.max(1, 1.08 / aspect);
-  const widen = smooth(8.6, 16.8, time);
-  const pullback = smooth(17.6, 29.9, time);
-  const close = [0, 2.68, (6.5 - .4 * smooth(0, 8.6, time)) * Math.max(1, .9 / aspect)];
-  const wide = [.2, 3.1, 7.5 * fit];
-  const storyEye = blend(close, wide, widen);
-  const storyTarget = blend([0, CENTER_Y, 0], [0, 2.9, 0], widen);
-  return {
-    eye: blend(storyEye, eye, pullback),
-    target: blend(storyTarget, target, pullback),
-    fov: .78 + (fov - .78) * pullback,
-  };
+  const fit = Math.max(1, 1.05 / aspect);
+  const N = HOURGLASS.neck;
+  const keys = [
+    { t: 0, eye: [0, N + .05, 2.7], target: [0, N, 0] },
+    { t: 4.6, eye: [0, N + .1, 2.5], target: [0, N + .05, 0] },
+    { t: 9.6, eye: [0, N + 2.5, 8.6 * fit], target: [0, N + 2.35, 0] },
+    { t: 17.5, eye: [.45, N + 2.2, 8.2 * fit], target: [0, N + 2.0, 0] },
+    { t: 23.2, eye: [0, N - .4, 10.4 * fit], target: [0, 2.0, 0] },
+  ];
+  let shot = keys[0];
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], b = keys[i];
+    if (time >= a.t) shot = { eye: blend(a.eye, b.eye, smooth(a.t, b.t, time)), target: blend(a.target, b.target, smooth(a.t, b.t, time)) };
+  }
+  const land = smooth(23.2, 29.9, time);
+  return { eye: blend(shot.eye, eye, land), target: blend(shot.target, target, land), fov: .8 + (fov - .8) * land };
 }
 
 const initialOf = ch => {
@@ -1549,54 +1694,32 @@ function canvasAtlas(glyphs) {
   return canvas;
 }
 
-// Hourglass geometry (world units). The neck sits where the first dot breathes.
-const HOURGLASS = { neck: CENTER_Y, glass: 1.42, bulb: 1.0, waist: .06, frameY: 1.55, frameX: 1.3, cell: .072, pour: 24.0 };
-const ABSORB = 1.5;
-const hourglassWall = s => {
-  const { bulb, waist } = HOURGLASS;
-  return waist + (bulb - waist) * Math.pow(Math.sin(Math.min(1, Math.max(0, s)) * Math.PI / 2), .8);
-};
-// s at which the bulb holds `fraction` of its area, counted from the neck outward.
-const bulbArea = (() => {
-  const table = [0];
-  for (let i = 1; i <= 200; i++) table.push(table[i - 1] + hourglassWall((i - .5) / 200));
-  const total = table[200];
-  return fraction => {
-    const goal = Math.max(0, Math.min(1, fraction)) * total;
-    let i = 1;
-    while (i < 200 && table[i] < goal) i++;
-    return (i - 1 + (goal - table[i - 1]) / Math.max(1e-6, table[i] - table[i - 1])) / 200;
-  };
-})();
-
-// The ASCII hourglass: glass walls drawn with \ / | ) ( and a frame of # = |.
+// The glass, in ASCII: one line of \ / | ) ( for each wall and a fainter inner line for its thickness.
 function hourglassCells() {
-  const { neck, glass, frameY, frameX, cell } = HOURGLASS;
+  const { neck, upper, lower, cell } = HOURGLASS;
   const cells = new Map();
-  const put = (x, y, ch, order, cov = 1) => {
-    const key = Math.round(x / cell) + ',' + Math.round((y - neck) / cell);
-    if (!cells.has(key) || cells.get(key).order > order) cells.set(key, { x: Math.round(x / cell) * cell, y: neck + Math.round((y - neck) / cell) * cell, ch, order, cov });
+  const put = (x, y, ch, order, cov, inner) => {
+    const key = Math.round(x / cell) + ',' + Math.round((y - neck) / cell) + (inner ? 'i' : '');
+    if (!cells.has(key)) cells.set(key, { x: Math.round(x / cell) * cell, y: neck + Math.round((y - neck) / cell) * cell, ch, order, cov, inner });
   };
-  for (const bulb of [1, -1]) for (const side of [-1, 1]) {
-    for (let s = .004; s <= 1; s += .004) {
-      const x = side * hourglassWall(s), y = neck + bulb * s * glass;
-      const dx = side * (hourglassWall(s + .004) - hourglassWall(s - .004)), dy = bulb * glass * .008;
+  for (const [bulb, height] of [[1, upper], [-1, lower]]) for (const side of [-1, 1]) {
+    const lowerBulb = bulb < 0;
+    for (let s = .002; s <= 1; s += .002) {
+      const w = hourglassWall(s, lowerBulb), x = side * w, y = neck + bulb * s * height;
+      if (y < .25) continue;
+      const dx = side * (hourglassWall(s + .002, lowerBulb) - hourglassWall(s - .002, lowerBulb)), dy = bulb * height * .004;
       const steep = Math.atan2(Math.abs(dx), Math.abs(dy));
-      const ch = s < .07 ? (side < 0 ? ')' : '(') : steep < .38 ? '|' : steep > 1.2 ? '_' : (dx > 0) === (dy > 0) ? '/' : '\\';
-      put(x, y, ch, s);
+      const ch = s < .035 ? (side < 0 ? ')' : '(') : steep < .36 ? '|' : steep > 1.22 ? '_' : (dx > 0) === (dy > 0) ? '/' : '\\';
+      put(x, y, ch, s, 1, false);
+      if (s > .08 && s < .97) put(side * Math.max(HOURGLASS.waist, w - .2), y, '·', s + .04, .5, true);
     }
   }
-  for (const bar of [1, -1]) for (let x = -frameX; x <= frameX + 1e-6; x += cell) {
-    put(x, neck + bar * frameY, '=', 1.1 + Math.abs(x) / frameX * .4);
-    put(x, neck + bar * (frameY + cell), '#', 1.2 + Math.abs(x) / frameX * .4);
-  }
-  for (const side of [-1, 1]) for (let y = -frameY + cell; y < frameY - 1e-6; y += cell) put(side * frameX, neck + y, '|', 1.5 + (frameY - Math.abs(y)) / frameY * .3, .82);
   return [...cells.values()];
 }
 
 // Per-cell particles, 24 floats:
 // [home x,y,z,coverage | birth,peak,erode,kind | land x,z,seed,detail | glyph,fallback,cell,0
-//  | top-bulb x,y, bottom-bulb x,y | drain,pour,z,0]
+//  | slide,thread,0,0 | 0,0,z,0]
 function openingStory(words, mask, { mobile = false, visitors = [], strokeMask = null } = {}) {
   let state = 172943;
   const random = () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -1607,75 +1730,78 @@ function openingStory(words, mask, { mobile = false, visitors = [], strokeMask =
     index.set(g, glyphs.length); glyphs.push(g);
     return glyphs.length - 1;
   };
-  const { neck, glass, frameY, frameX, pour: POUR } = HOURGLASS;
+  const { neck, upper } = HOURGLASS;
   const rows = [];
   const landAnywhere = () => {
     const angle = random() * Math.PI * 2, radial = Math.sqrt(random());
     return [radial * 5.7 * Math.cos(angle), radial * 4.45 * Math.sin(angle)];
   };
-  const blank = [0, 0, 0, 0, 99, 99, 0, 0];
-  // The dot that breathes in the dark, at the hourglass neck (drawn alone for the first seconds).
-  rows.push([0, neck, 0, 1, 0, 0, 99, KIND.seed, 0, 0, .5, .5, 1, 1, .07, 0, ...blank]);
+  const tail = [0, 0, 0, 0, 0, 0, 0, 0];
+  // The grain that breathes at the neck (index 0, drawn alone for the first seconds).
+  rows.push([0, neck, 0, 1, 0, 0, 99, KIND.seed, 0, 0, .5, .5, 1, 1, .06, 0, ...tail]);
 
-  // 탄생: the hourglass is drawn outward from the dot — glass first, then its frame.
+  // The glass is drawn outward from that grain; at dawn it scatters, from the neck outward.
   for (const c of hourglassCells()) {
-    const [lx, lz] = landAnywhere();
-    const height = (c.y - (neck - frameY)) / (2 * frameY);
     const g = glyph(c.ch);
-    rows.push([c.x, c.y, (random() - .5) * .06, c.cov,
-      4.3 + c.order * 2.3 + random() * .25, 7.9, POUR - .9 + height * 1.3 + random() * .4, KIND.origin,
-      lx, lz, random(), random(), g, g, HOURGLASS.cell, 0, ...blank]);
+    rows.push([c.x, c.y, (random() - .5) * .05, c.cov,
+      4.8 + Math.min(1, c.order) * 3.8 + random() * .25, 8.6, HOURGLASS.dawn - 1.1 + Math.min(1, c.order) * 1.7 + random() * .5, KIND.glass,
+      0, 0, random(), random(), g, g, HOURGLASS.cell * (c.inner ? .8 : 1), 0, ...tail]);
   }
 
-  // 유행 → 소멸: words bloom on both sides in their birth year and erode in their death year.
-  const placed = [], wordRows = [];
+  // 위 칸: every word surfaces in its birth year somewhere inside the upper bulb.
   const entries = [];
   const list = (words ?? []).filter(w => w?.term && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
   for (const word of list) {
     const birth = Math.max(STORY.from, yearTime(word.born)) + random() * .35;
     const peak = Math.max(birth + .8, yearTime(word.peakYear ?? word.born + 1));
     let erode;
-    if (word.term === '짱') erode = 21.7;
-    else if (word.phase === 'settled') erode = 20.7 + random() * .8;
-    else if (word.deathPredicted && word.deathYear > STORY.end) erode = 20.6 + Math.min(1, (word.deathYear - 2027) / 19) * .7 + random() * .2;
+    if (word.term === '짱') erode = 21.6;
+    else if (word.phase === 'settled') erode = 20.6 + random() * .8;
+    else if (word.deathPredicted && word.deathYear > STORY.end) erode = 20.5 + Math.min(1, (word.deathYear - 2027) / 19) * .7 + random() * .2;
     else if (Number.isFinite(word.deathYear)) erode = Math.max(peak + .9, yearTime(word.deathYear));
-    else erode = 20.7 + random() * .8;
+    else erode = 20.6 + random() * .8;
     const spot = BURIAL[word.term];
     entries.push({ term: word.term, birth, peak, erode, spot,
       kind: spot ? KIND.buried : word.deathPredicted && word.deathYear > STORY.end ? KIND.predicted : KIND.word });
   }
-  // 순환: what earlier visitors buried returns as the newest words of 2025–26, in their own hand,
-  // runs through the hourglass with everything else and comes back to rest where it was buried.
+  // 순환: what earlier visitors buried returns as the newest words, in their own hand.
   const recent = (visitors ?? []).filter(v => v && Number.isFinite(v.x) && Number.isFinite(v.z) && (v.term || v.handwriting?.length)).slice(-VISITOR_LIMIT);
   recent.forEach((visitor, i) => {
     const birth = yearTime(2024) - .3 + i * (.8 / Math.max(1, recent.length)) + random() * .1;
     const written = visitor.handwriting?.length && strokeMask;
     entries.push({ term: !written || visitor.term !== '손글씨' ? visitor.term || '#' : '#', strokes: written ? visitor.handwriting : null,
-      birth, peak: birth + .9, erode: 21.8 + i * .05 + random() * .1, spot: [visitor.x, visitor.z], kind: KIND.visitor });
+      birth, peak: birth + .9, erode: 21.7 + i * .05 + random() * .1, spot: [visitor.x, visitor.z], kind: KIND.visitor });
   });
+
+  const placed = [];
   for (const entry of entries) {
     const { birth, peak, erode, spot, kind } = entry;
-    const chars = [...entry.term];
     const visitor = kind === KIND.visitor;
-    const rowsTall = (mobile ? 9 : 10) + Math.floor(random() * 4), cell = visitor ? .08 : .064;
+    const chars = [...entry.term];
+    const rowsTall = (mobile ? 9 : 10) + Math.floor(random() * 4);
     const shape = entry.strokes ? strokeMask(entry.strokes, rowsTall + 3) : mask(entry.term, rowsTall);
+    let cell = visitor ? .1 : .088;
+    cell = Math.min(cell, 3.3 / shape.cols);
     const w = shape.cols * cell, h = shape.rows * cell;
     let best = null;
-    for (let attempt = 0; attempt < 60; attempt++) {
-      const side = random() < .5 ? -1 : 1;
-      const inner = frameX + .3 + w / 2, outer = (visitor ? 3.6 : 4.7) - w / 2;
-      const x = side * (inner + random() * Math.max(0, outer - inner)), y = (visitor ? 1.5 : 1.05) + h / 2 + random() * Math.max(0, (visitor ? 2.8 : 3.7) - h);
+    for (let attempt = 0; attempt < 70; attempt++) {
+      const y = neck + 1.1 + h / 2 + random() * Math.max(0, upper - 1.55 - h);
+      const sLow = (y - h / 2 - neck) / upper, sHigh = (y + h / 2 - neck) / upper;
+      const room = Math.min(hourglassWall(sLow), hourglassWall(sHigh)) - .3 - w / 2;
+      if (room <= 0) continue;
+      const x = (random() * 2 - 1) * room;
       let score = 0;
       for (const p of placed) {
         const ox = Math.max(0, Math.min(x + w / 2, p.x + p.w / 2) - Math.max(x - w / 2, p.x - p.w / 2));
         const oy = Math.max(0, Math.min(y + h / 2, p.y + p.h / 2) - Math.max(y - h / 2, p.y - p.h / 2));
         if (p.birth < erode && birth < p.erode) score += ox * oy;
       }
+      if (visitor) score += Math.abs(y - (neck + 2.6)) * .3;
       if (!best || score < best.score) best = { x, y, score };
     }
+    if (!best) best = { x: 0, y: neck + 2.5, score: 0 };
     placed.push({ x: best.x, y: best.y, w, h, birth, erode });
-    // Visitors' words stand a little in front of the others.
-    const z = visitor ? .55 + random() * .2 : (random() - .5) * 1.1;
+    const z = visitor ? .35 + random() * .15 : (random() - .5) * .8;
     for (let r = 0; r < shape.rows; r++) for (let q = 0; q < shape.cols; q++) {
       const cov = shape.cov[r * shape.cols + q];
       if (cov < .1) continue;
@@ -1684,48 +1810,22 @@ function openingStory(words, mask, { mobile = false, visitors = [], strokeMask =
       const ch = chars[c] === ' ' ? chars[c + 1] ?? '#' : chars[c];
       let land;
       if (spot) {
-        const a = random() * Math.PI * 2, d = Math.sqrt(random()) * (kind === KIND.visitor ? .3 : .42);
+        const a = random() * Math.PI * 2, d = Math.sqrt(random()) * (visitor ? .3 : .42);
         land = [spot[0] + Math.cos(a) * d * 1.25, spot[1] + Math.sin(a) * d * .7];
       } else land = landAnywhere();
-      const row = [best.x + (q - shape.cols / 2 + .5) * cell, best.y + (shape.rows / 2 - r - .5) * cell, z + (random() - .5) * .05, cov,
-        birth + random() * .25, peak, erode + cov * .55 + random() * .5, kind, land[0], land[1], random(), random(),
-        glyph(ch), glyph(initialOf(ch)), cell, 0, 0, 0, 0, 0, 99, POUR, (random() - .5) * .3, 0];
-      rows.push(row);
-      wordRows.push(row);
-    }
-  }
-
-  // The hourglass keeps time: grains collect in the upper bulb in the order words die,
-  // run through the neck at a steady rate, pile in the lower bulb, and pour out at the end.
-  const flow = wordRows.map(row => ({ row, arrive: row[6] + 1.25 + ABSORB })).sort((a, b) => a.arrive - b.arrive);
-  const rate = Math.max(1, flow.length / 8.5), lastDrain = POUR - .9;
-  let previous = -Infinity;
-  for (const f of flow) {
-    const t = Math.max(f.arrive + .4, previous + 1 / rate);
-    if (t <= lastDrain) { f.drain = t; previous = t; } else f.drain = 99;
-  }
-  const drains = flow.filter(f => f.drain < 99).map(f => f.drain);
-  let drained = 0, most = 1;
-  flow.forEach((f, i) => { while (drained < drains.length && drains[drained] <= f.arrive) drained++; f.present = i - drained; most = Math.max(most, f.present); });
-  let order = 0;
-  for (const f of flow) {
-    const sTop = .04 + bulbArea(f.present / most * .9) * .92;
-    const topY = neck + sTop * (glass - .08);
-    f.row[16] = (random() * 2 - 1) * Math.max(0, hourglassWall(sTop) - .09);
-    f.row[17] = topY;
-    f.row[20] = f.drain;
-    if (f.drain < 99) {
-      const sBot = 1 - bulbArea(order++ / Math.max(1, drains.length) * .9) * .96;
-      f.row[18] = (random() * 2 - 1) * Math.max(0, hourglassWall(sBot) - .09);
-      f.row[19] = neck - sBot * (glass - .06);
-      f.row[21] = Math.max(POUR + .25 + (f.row[19] - (neck - glass)) / glass * .5, f.arrive + .3);
-    } else {
-      f.row[21] = Math.max(POUR + .7 + (topY - neck) / glass * .7, f.arrive + .3);
+      const hx = best.x + (q - shape.cols / 2 + .5) * cell, hy = best.y + (shape.rows / 2 - r - .5) * cell;
+      // Time to slide down the glass to the neck: longer from higher and farther out.
+      const slide = .7 + Math.hypot(hx, (hy - neck) * .6) * .22 + random() * .25;
+      rows.push([hx, hy, z + (random() - .5) * .05, cov,
+        birth + random() * .25, peak, erode + (1 - cov) * -.35 + random() * .5, kind, land[0], land[1], random(), random(),
+        glyph(ch), glyph(initialOf(ch)), cell, 0, slide, (random() - .5) * .05, 0, 0, 0, 0, z * .2, 0]);
     }
   }
   const data = new Float32Array(rows.length * STRIDE);
   rows.forEach((row, i) => data.set(row, i * STRIDE));
-  return { data, glyphs, count: rows.length, visitors: recent.length };
+  // One moment per word when it starts to crumble (used by the sound).
+  const deaths = entries.map(e => e.erode).sort((a, b) => a - b);
+  return { data, glyphs, count: rows.length, visitors: recent.length, deaths };
 }
 
 const openingVertex = `#version 300 es
@@ -1738,36 +1838,17 @@ in vec4 aFlow;
 in vec4 aDrain;
 uniform mat4 uView,uProjection;
 uniform sampler2D uHeight;
-uniform float uGrid,uOpening,uDpr,uPixelHeight,uSpotlight;
+uniform float uGrid,uOpening,uDpr,uPixelHeight,uSpotlight,uDayLook;
 out float vAlpha;
 out vec3 vColor;
 flat out float vGlyph;
 ${openingGroundGLSL}
 const float NECK=${HOURGLASS.neck.toFixed(3)};
+const float GRAVITY=6.2;
 float finalHeight(vec2 p){
   return texture(uHeight,clamp((p/14.+.5)*(1.-1./uGrid)+.5/uGrid,vec2(.5/uGrid),vec2(1.-.5/uGrid))).r;
 }
-// Where a dying word's grain is at time tau: drawn into the upper bulb, waiting, through the neck, piled below.
-vec3 hourglassPath(float tau,vec3 home,float slip){
-  float arrive=slip+${ABSORB.toFixed(2)};
-  vec3 top=vec3(aFlow.xy,aDrain.z);
-  if(tau<arrive){
-    float k=smoothstep(slip,arrive,tau);
-    vec3 p=mix(home,top,k);
-    p.y+=sin(k*3.14159)*(.35+aLand.z*.5);
-    p.z+=sin(k*3.14159)*(aLand.w-.5)*.9;
-    return p;
-  }
-  float d=tau-aDrain.x;
-  if(d<0.)return top;
-  vec3 waist=vec3(0.,NECK,0.);
-  if(d<.32)return mix(top,waist,smoothstep(0.,.32,d));
-  float f=d-.32;
-  vec3 bottom=vec3(aFlow.zw,aDrain.z*.5);
-  float landAt=sqrt(2.*(NECK-bottom.y)/7.);
-  if(f<landAt)return vec3((aLand.z-.5)*.03,NECK-3.5*f*f,0.);
-  return mix(vec3(0.,bottom.y,0.),bottom,smoothstep(0.,.35,f-landAt));
-}
+vec3 bezier(vec3 a,vec3 b,vec3 c,float k){return mix(mix(a,b,k),mix(b,c,k),k);}
 void main(){
   float t=uOpening;
   vec3 home=aHome.xyz;
@@ -1775,26 +1856,27 @@ void main(){
   float seed=aLand.z,detail=aLand.w,cell=aGlyph.z;
   bool isSeed=abs(kind-2.)<.5,isGlass=abs(kind-1.)<.5,isPredicted=abs(kind-4.)<.5,isVisitor=abs(kind-5.)<.5;
   bool isBuried=abs(kind-3.)<.5||isVisitor;
-  vec3 teal=vec3(.62,.86,.84);
-  vec3 gold=vec3(.93,.78,.53);
+  float dawn=smoothstep(24.,29.,t);
+  float dayInk=smoothstep(24.5,28.,t)*uDayLook;
+  vec3 gold=vec3(.95,.8,.55),teal=vec3(.62,.86,.84),glassTint=vec3(.84,.86,.86);
   vec3 pos=home;
   float alpha=0.,glyph=1.;
   bool grain=false;
   if(isSeed){
     float breath=.5+.5*sin(t*2.1-1.57);
-    alpha=smoothstep(.25,1.3,t)*(1.-smoothstep(4.5,5.4,t))*(.42+.58*breath);
-    pos.y+=.02*sin(t*.9);
-    vColor=mix(gold,vec3(1.,.93,.8),breath*.6);
+    alpha=smoothstep(.25,1.3,t)*(1.-smoothstep(5.2,6.4,t))*(.45+.55*breath);
+    pos.y+=.012*sin(t*.9);
+    vColor=mix(gold,vec3(1.,.95,.84),breath*.6);
     vGlyph=1.;
     vec4 v=uView*vec4(pos,1.);
     gl_Position=uProjection*v;
-    gl_PointSize=clamp(cell*1.7*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,96.);
+    gl_PointSize=clamp(cell*1.8*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,110.);
     vAlpha=alpha;
     return;
   }
-  // The hourglass is drawn out of the dot; words surface from the dark where they live.
+  // Glass grows out of the grain at the neck; words surface out of the dark where they live.
   vec3 origin=isGlass?vec3(0.,NECK,0.):home+vec3((seed-.5)*.3,(detail-.5)*.3,-1.6);
-  float travel=smoothstep(birth-1.1,birth+.05,t);
+  float travel=smoothstep(birth-1.,birth+.05,t);
   pos=mix(origin,home,travel);
   if(!isGlass)pos.y+=sin(travel*3.14159)*(seed-.5)*.3;
   float rise=smoothstep(birth-.15,birth+.75,t);
@@ -1804,52 +1886,78 @@ void main(){
   float wear=clamp((t-erode)/1.25,0.,1.);
   float level=cov*vitality*(1.-wear);
   glyph=level>.8?aGlyph.x:level>.66?aGlyph.y:level>.54?5.:level>.43?4.:level>.33?3.:level>.22?2.:level>.1?1.:0.;
-  alpha=smoothstep(birth-1.1,birth-.7,t)*min(1.,.42+.9*smoothstep(0.,.85,level));
+  // Glass is only ever its own line: a dot while it grows, then \\ / | ) (.
+  if(isGlass)glyph=level>.3?aGlyph.x:1.;
+  alpha=smoothstep(birth-1.,birth-.6,t)*min(1.,.42+.9*smoothstep(0.,.85,level));
   vColor=mix(gold,vec3(1.,.95,.83),glow*rise*.8+.15*level);
   if(isVisitor)vColor=mix(teal,vec3(.9,1.,.98),glow*rise*.7+.1*level);
-  // When visitors' words arrive, the others step back so the newest words shine.
   else if(!isGlass)alpha*=1.-.55*uSpotlight*smoothstep(19.,19.9,t);
+  if(isGlass){
+    // Glass: faint, cool, with a slow shimmer running along it.
+    float shimmer=.5+.5*sin(home.y*1.7-t*1.3+home.x*.4);
+    alpha*=(.34+.22*shimmer)*(cov>.9?1.:.55);
+    vColor=mix(glassTint,vec3(1.,.96,.88),shimmer*.4);
+  }
   float slip=erode+1.25;
   if(t>slip){
     grain=true;
-    // Words travel through the hourglass; the hourglass itself simply crumbles.
-    float released=isGlass?slip:aDrain.y;
-    vec3 start=isGlass?home:hourglassPath(min(t,released),home,slip);
-    pos=start;
-    float lit=.55+seed*.36+detail*.08;
-    vColor=mix(vec3(.56,.41,.25),vec3(.95,.8,.55),lit);
-    alpha=isGlass?.5+seed*.3:.55+seed*.35;
-    if(t>released){
-      // 퇴적: poured onto the floor beneath the hourglass, then spread out into the terrain.
-      float age=t-released;
-      vec2 impact=start.xz+vec2(seed-.5,detail-.5)*(isGlass?.5:.9);
-      float impactY=openingGround(impact,finalHeight(impact),t)+.027;
-      float acceleration=4.2+seed*2.;
-      float drop=sqrt(max(.02,2.*(start.y-impactY)/acceleration));
-      pos.xz=mix(start.xz,impact,min(1.,age/drop));
-      pos.y=max(impactY,start.y-.5*acceleration*age*age);
-      if(age>drop){
-        float spill=smoothstep(released+drop,released+drop+(isVisitor?2.2:isBuried?3.:2.8+detail*1.8),t);
-        pos.xz=mix(impact,aLand.xy,spill);
-        float ground=openingGround(pos.xz,finalHeight(pos.xz),t);
-        float bounce=age-drop;
-        pos.y=ground+.021+.1*sin(min(bounce,.66)*4.75)*exp(-bounce*4.)+sin(spill*3.14159)*(.04+seed*.16);
+    float age=t-slip;
+    if(isGlass){
+      // 새벽: the glass lets go and drifts away as dust.
+      pos=home+vec3(sign(home.x)*.55*age+(seed-.5)*.7*age,.25*age-.55*age*age,(detail-.5)*.9*age);
+      alpha=(1.-smoothstep(0.,1.8,age))*.5;
+      vColor=mix(glassTint,vec3(1.,.93,.8),.5);
+    }else{
+      float slide=aFlow.x,atNeck=slip+slide;
+      vec3 neckPoint=vec3(aFlow.y,NECK,0.);
+      vec3 light=vec3(1.,.9,.7);
+      if(t<atNeck){
+        // Down the inside of the glass to the neck, gathering speed.
+        float k=(t-slip)/slide;
+        pos=bezier(home,vec3(home.x*.6,NECK+(home.y-NECK)*.32,home.z*.5),neckPoint,k*k);
+        vColor=mix(isVisitor?teal:gold,light,k);
+        alpha=.6+.3*k;
+      }else{
+        float f=t-atNeck;
+        vec2 impact=vec2(aFlow.y*5.+(seed-.5)*.14,(detail-.5)*.14);
+        float impactY=openingGround(impact,finalHeight(impact),t)+.03;
+        float drop=sqrt(max(.04,2.*(NECK-impactY)/GRAVITY));
+        if(f<drop){
+          // The thread of light through the neck.
+          pos=vec3(aFlow.y*(1.+f*3.),NECK-.5*GRAVITY*f*f,aDrain.z*f);
+          vColor=isVisitor?mix(teal,vec3(.9,1.,.98),.5):light;
+          alpha=.85;
+        }else{
+          float landed=f-drop,landAt=atNeck+drop;
+          vec2 heap=vec2(cos(detail*6.2832),sin(detail*6.2832)*.75)*(.2+1.15*seed);
+          vec2 xz=mix(impact,heap,smoothstep(0.,.8,landed));
+          float start=max(24.3,landAt+.5);
+          float spill=smoothstep(start,start+(isBuried?2.6:2.8+detail*1.5),t);
+          xz=mix(xz,aLand.xy,spill);
+          float ground=openingGround(xz,finalHeight(xz),t);
+          pos=vec3(xz.x,ground+.021+.08*sin(min(landed,.5)*6.3)*exp(-landed*5.)+sin(spill*3.14159)*(.03+seed*.12),xz.y);
+          float lit=.55+seed*.36+detail*.08;
+          vec3 sand=mix(vec3(.56,.41,.25),vec3(.95,.8,.55),lit);
+          vColor=mix(sand,vec3(.46,.36,.24),dayInk);
+          alpha=(.5+seed*.35)*(1.-smoothstep(27.+detail*.8,29.6,t));
+          if(isBuried){
+            float twinkle=.75+.25*sin(t*3.1+detail*31.);
+            alpha=.95*twinkle*(1.-smoothstep(29.3,30.,t));
+            vColor=isVisitor?mix(mix(teal,vec3(.9,1.,.98),seed),vec3(.1,.4,.4),dayInk):mix(mix(vec3(1.,.86,.6),vec3(1.,.97,.86),seed),vec3(.42,.26,.1),dayInk);
+          }
+        }
       }
-      float fade=isBuried?1.-smoothstep(29.3,30.,t):1.-smoothstep(27.+detail,29.6,t);
-      float twinkle=isBuried?.75+.25*sin(t*3.1+detail*31.):1.;
-      alpha*=fade*twinkle;
-      if(isBuried){alpha=fade*twinkle*.95;vColor=isVisitor?mix(teal,vec3(.9,1.,.98),seed):mix(vec3(1.,.86,.6),vec3(1.,.97,.86),seed);}
     }
   }
   vec4 v=uView*vec4(pos,1.);
   gl_Position=uProjection*v;
   if(grain){
     vGlyph=-1.;
-    bool shining=isBuried&&t>aDrain.y;
-    gl_PointSize=clamp(uDpr*(1.+seed*.9)*(shining?17.:10.)/max(1.,-v.z),.75,shining?8.:5.2);
+    bool shining=isBuried&&t>24.;
+    gl_PointSize=clamp(uDpr*(1.+seed*.9)*(shining?17.:11.)/max(1.,-v.z),.75,shining?8.:5.4);
   }else{
     vGlyph=glyph;
-    gl_PointSize=clamp(cell*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,96.);
+    gl_PointSize=clamp(cell*uProjection[1][1]*.5*uPixelHeight/max(.1,-v.z),1.,110.);
   }
   vAlpha=alpha;
 }
@@ -1885,6 +1993,7 @@ class CinematicOpening {
     this.strokeMask = strokeMask;
     this.words = [];
     this.visitors = [];
+    this.dayLook = 0;
     this.elapsed = 0;
     this.active = false;
   }
@@ -1894,6 +2003,9 @@ class CinematicOpening {
     this.words = Array.isArray(words) ? words : [];
     if (this.resources) this.upload();
   }
+
+  // 1 when the work is shown in daylight: grains that rest at dawn turn to ink so they stay legible.
+  setDayLook(on) { this.dayLook = on ? 1 : 0; }
 
   // Words buried by earlier visitors (this browser only) return in the next opening.
   setVisitors(visitors) {
@@ -1940,7 +2052,7 @@ class CinematicOpening {
       }
       gl.bindVertexArray(null);
       gl.bindBuffer(gl.ARRAY_BUFFER, null);
-      const uniform = Object.fromEntries(['uView','uProjection','uHeight','uGrid','uOpening','uDpr','uPixelHeight','uAtlas','uSpotlight']
+      const uniform = Object.fromEntries(['uView','uProjection','uHeight','uGrid','uOpening','uDpr','uPixelHeight','uAtlas','uSpotlight','uDayLook']
         .map(name => [name, gl.getUniformLocation(program, name)]));
       this.resources = { program, buffer, vao, texture, uniform, count: 0 };
       this.upload();
@@ -1979,15 +2091,17 @@ class CinematicOpening {
     gl.uniform1f(u.uDpr, dpr);
     gl.uniform1f(u.uPixelHeight, pixelHeight);
     gl.uniform1f(u.uSpotlight, this.story?.visitors ? 1 : 0);
+    gl.uniform1f(u.uDayLook, this.dayLook);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindVertexArray(vao);
     gl.enable(gl.BLEND);
-    // Additive: where many living words overlap the screen floods with light (정점).
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    // Additive in the night, so crowded words flood with light; plain alpha once dawn breaks.
+    if (this.elapsed < 23.5) gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
-    gl.drawArrays(gl.POINTS, 0, this.elapsed < 4.2 ? 1 : count);
+    gl.drawArrays(gl.POINTS, 0, this.elapsed < 3.6 ? 1 : count);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
     gl.bindVertexArray(null);
@@ -2000,6 +2114,13 @@ class CinematicOpening {
 
 const UNEARTHED_DURATION=8;
 const SAND_TRAIL_LANDING=7.65;
+// Colours of the dug-up word: gold for the night stage, ink when the work is shown in daylight.
+const UNEARTHED_INK={hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'};
+function setUnearthedInk(day){
+  Object.assign(UNEARTHED_INK,day
+    ?{hint:'#4a3a26',hintAlpha:.5,lit:'#35271a',dim:'#5e4a30',shade:'#f6ecd8',trail:'#3c2b19'}
+    :{hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'});
+}
 const unearthEase=(a,b,value)=>{
   const t=Math.max(0,Math.min(1,(value-a)/(b-a)));
   return t*t*(3-2*t);
@@ -2109,8 +2230,8 @@ class UnearthedWord {
     const fade=settled?1:1-unearthEase(4.65,7.85,t);
     const rise=this.reduced?0:lift*(1-land);
     if(!revealed&&this.covered<this.grains.length*.23){
-      ctx.globalAlpha=.28*(1-this.covered/(this.grains.length*.23));
-      ctx.strokeStyle='#d8bf91';
+      ctx.globalAlpha=UNEARTHED_INK.hintAlpha*(1-this.covered/(this.grains.length*.23));
+      ctx.strokeStyle=UNEARTHED_INK.hint;
       ctx.setLineDash([1,6]);
       ctx.beginPath();
       ctx.ellipse(ox,oy,36,13,0,0,Math.PI*2);
@@ -2121,7 +2242,7 @@ class UnearthedWord {
     const zx=(front[0]-ox)*(1-rise)-(up[0]-ox)*rise;
     const zy=(front[1]-oy)*(1-rise)-(up[1]-oy)*rise;
     const scale=Math.max(.72,Math.min(1.42,Math.abs(rx)/65));
-    ctx.fillStyle=revealed?'#e7c899':'#bda078';
+    ctx.fillStyle=revealed?UNEARTHED_INK.lit:UNEARTHED_INK.dim;
     for(const grain of this.grains){
       const exposed=revealed?Math.max(Math.min(1,grain.exposure),lift):Math.min(1,grain.exposure);
       if(exposed<.055)continue;
@@ -2129,10 +2250,10 @@ class UnearthedWord {
       const px=ox+x*rx+z*zx,py=oy+x*ry+z*zy-rise*20;
       const size=scale*(.75+grain.size);
       if(land>0){
-        ctx.fillStyle='#3e2d1c';
+        ctx.fillStyle=UNEARTHED_INK.shade;
         ctx.globalAlpha=land*(.22+grain.size*.4);
         ctx.fillRect(px+.8,py+1.5,size,size);
-        ctx.fillStyle='#e7c899';
+        ctx.fillStyle=UNEARTHED_INK.lit;
       }
       ctx.globalAlpha=exposed*fade*(.26+grain.size*.58)*(.63+.37*lift);
       ctx.fillRect(px,py,size,size);
@@ -2153,7 +2274,7 @@ class UnearthedWord {
 
   drawSandTrail(destination,time,project,sample){
     const {ctx}=this;
-    ctx.fillStyle='#e2bc85';
+    ctx.fillStyle=UNEARTHED_INK.trail;
     for(let i=0;i<24;i++){
       const delay=(i%8)*.14;
       const progress=(time-4.68-delay)/(SAND_TRAIL_LANDING-4.68-delay);
@@ -2280,6 +2401,562 @@ class AsciiMirror {
   }
 }
 
+// Exhibition idle mode. When nobody touches the work it keeps breathing:
+// wind wears the sand smooth and erases handwriting, grains blow across the surface,
+// and now and then a word from the data rises out of the sand and crumbles again.
+// After a long silence the sand is reset and the opening plays for the next visitor.
+
+const IDLE_DEFAULTS = { wind: 40, reset: 180, every: 9 };
+
+// ?exhibit=0 turns idle mode off; ?idle=SECONDS and ?reset=SECONDS change the timing.
+function idleSettings(search = '') {
+  const q = new URLSearchParams(search);
+  const num = (key, fallback, min) => {
+    const v = Number(q.get(key));
+    return q.has(key) && Number.isFinite(v) && v >= min ? v : fallback;
+  };
+  const wind = num('idle', IDLE_DEFAULTS.wind, 3);
+  return { enabled: q.get('exhibit') !== '0', wind, reset: Math.max(wind + 5, num('reset', IDLE_DEFAULTS.reset, 8)), every: IDLE_DEFAULTS.every };
+}
+
+class IdleWatch {
+  constructor({ wind = IDLE_DEFAULTS.wind, reset = IDLE_DEFAULTS.reset } = {}) {
+    this.wind = wind;
+    this.reset = reset;
+    this.last = null;
+  }
+  touch(now) { this.last = now; }
+  seconds(now) {
+    if (this.last === null) this.last = now;
+    return Math.max(0, (now - this.last) / 1000);
+  }
+  phase(now) {
+    const s = this.seconds(now);
+    return s >= this.reset ? 'reset' : s >= this.wind ? 'wind' : 'awake';
+  }
+  // 0 → 1 over the first 6 s of wind, so the gust arrives gently.
+  windStrength(now) {
+    const s = this.seconds(now) - this.wind;
+    return s <= 0 ? 0 : Math.min(1, s / 6);
+  }
+}
+
+const idleSmooth = (a, b, t) => { const k = Math.max(0, Math.min(1, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+
+// A rising word: 2.4 s to rise, holds, then crumbles cell by cell (later cells by `jitter`).
+const GHOST_LENGTH = 9;
+function ghostEnvelope(t, jitter = 0) {
+  if (t <= 0 || t >= GHOST_LENGTH) return 0;
+  const rise = idleSmooth(0, 2.4, t - jitter * .5);
+  const fall = 1 - idleSmooth(5.2 + jitter * 1.8, 6.3 + jitter * 1.8, t);
+  return rise * fall;
+}
+
+// Where a word may rise: inside the sand, away from the given points (capsules, buried words).
+function pickApparition(words, random, avoid = [], recent = []) {
+  const pool = (words ?? []).filter(w => w?.term && !['멘붕', '짱'].includes(w.term) && !recent.includes(w.term));
+  const list = pool.length ? pool : (words ?? []).filter(w => w?.term);
+  if (!list.length) return null;
+  const word = list[Math.floor(random() * list.length) % list.length];
+  let best = null;
+  for (let i = 0; i < 40; i++) {
+    const x = (random() * 2 - 1) * 4.1, z = (random() * 2 - 1) * 2.5;
+    const clear = Math.min(9, ...avoid.map(([ax, az, r = 1.4]) => Math.hypot(x - ax, z - az) - r));
+    if (!best || clear > best.clear) best = { x, z, clear };
+    if (clear > .4) break;
+  }
+  return { word, x: best.x, z: best.z };
+}
+
+// The life of a word as one quiet line: "엽기 · 1999 — 2018 소멸".
+function lifeLine(word) {
+  if (!word) return '';
+  const end = word.phase === 'settled' ? '정착'
+    : word.deathPredicted ? `소멸 예측 ${word.deathYear}`
+    : Number.isFinite(word.deathYear) ? `${word.deathYear} 소멸` : '';
+  return `${word.term} · ${word.born} — ${end}`.trim();
+}
+
+// Rasterise a word onto the field grid: cells (index into the field) with a relief value.
+// `mask(text, rows)` returns {cols, rows, cov}; the word lies flat on the sand, about `height` deep.
+function ghostCells(term, mask, x, z, n, { height = 1.25, random = Math.random } = {}) {
+  const shape = mask(term, 14);
+  const cell = height / shape.rows, width = shape.cols * cell;
+  const step = SIZE / (n - 1), out = [];
+  const i0 = Math.max(1, Math.floor((x - width / 2 + SIZE / 2) / step)), i1 = Math.min(n - 2, Math.ceil((x + width / 2 + SIZE / 2) / step));
+  const j0 = Math.max(1, Math.floor((z - height / 2 + SIZE / 2) / step)), j1 = Math.min(n - 2, Math.ceil((z + height / 2 + SIZE / 2) / step));
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    const wx = i * step - SIZE / 2, wz = j * step - SIZE / 2;
+    const u = (wx - (x - width / 2)) / cell - .5, v = (wz - (z - height / 2)) / cell - .5;
+    if (u < 0 || v < 0 || u > shape.cols - 1 || v > shape.rows - 1) continue;
+    const a = Math.floor(u), b = Math.floor(v), fu = u - a, fv = v - b;
+    const at = (q, r) => shape.cov[Math.min(shape.rows - 1, r) * shape.cols + Math.min(shape.cols - 1, q)];
+    const cov = (at(a, b) * (1 - fu) + at(a + 1, b) * fu) * (1 - fv) + (at(a, b + 1) * (1 - fu) + at(a + 1, b + 1) * fu) * fv;
+    if (cov > .12) out.push({ k: j * n + i, v: cov, jitter: random() });
+  }
+  return out;
+}
+
+// Wind-blown grains skimming the surface from left to right (world units).
+class WindGrains {
+  constructor(count = 150, random = Math.random) {
+    this.random = random;
+    this.grains = Array.from({ length: count }, () => this.spawn(true));
+  }
+  spawn(anywhere = false) {
+    const r = this.random;
+    return { x: anywhere ? -7 + r() * 14 : -7 - r() * 2, z: -4.2 + r() * 8.4, y: .03 + r() * r() * .5,
+      speed: 1.4 + r() * 2.4, drift: (r() - .5) * .35, phase: r() * 6.28, life: r() };
+  }
+  step(dt, strength, time) {
+    for (let i = 0; i < this.grains.length; i++) {
+      const g = this.grains[i];
+      const gust = .55 + .45 * Math.sin(time * .7 + g.phase);
+      g.px = g.x; g.pz = g.z; g.py = g.y;
+      g.x += g.speed * gust * strength * dt;
+      g.z += g.drift * strength * dt;
+      g.y = Math.max(.02, g.y + Math.sin(time * 2.1 + g.phase) * .05 * dt);
+      g.life = Math.min(1, g.life + dt * .4);
+      if (g.x > 7.2 || Math.abs(g.z) > 4.6) { this.grains[i] = this.spawn(); this.grains[i].life = 0; }
+    }
+  }
+}
+
+// 나의 말 포스터: the visitor's buried word as a gallery print (1080×1350 PNG, made in this browser).
+// The word is drawn in teal ASCII; toward its lower edge it loses strokes (# = + : ·) and falls as
+// grains into a dune. A timeline of neologisms runs down the left and ends with the visitor's word.
+const POSTER = { width: 1080, height: 1350 };
+const UNNAMED = '손글씨';
+
+// Coverage → ASCII mark; a named word keeps its own syllables in the densest cells.
+function posterGlyph(cov, syllable = null) {
+  if (cov >= .82 && syllable) return syllable;
+  return cov >= .72 ? '#' : cov >= .52 ? '=' : cov >= .34 ? '+' : cov >= .2 ? ':' : cov >= .1 ? '·' : '';
+}
+
+const pad = v => String(v).padStart(2, '0');
+
+// Everything the poster says, decided apart from drawing (so it can be tested).
+function posterText(record, index = 1) {
+  const named = record?.term && record.term !== UNNAMED;
+  const at = new Date(record?.createdAt ?? Date.now());
+  const when = Number.isNaN(at.getTime()) ? new Date() : at;
+  const fixed = v => (Number.isFinite(v) ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(2) : '—');
+  return {
+    title: named ? record.term : '이름 없는 나의 말',
+    named: !!named,
+    memory: (record?.memory ?? '').trim(),
+    date: `${when.getFullYear()}.${pad(when.getMonth() + 1)}.${pad(when.getDate())}`,
+    year: when.getFullYear(),
+    edition: `№ ${String(Math.max(1, index)).padStart(3, '0')}`,
+    meta: `모래에 묻힌 ${index}번째 말`,
+    place: `x ${fixed(record?.x)}  z ${fixed(record?.z)}`,
+    file: `living-language-${when.getFullYear()}${pad(when.getMonth() + 1)}${pad(when.getDate())}-${pad(when.getHours())}${pad(when.getMinutes())}.png`,
+  };
+}
+
+// The left-hand timeline: a few words spread across the years, ending with the visitor's.
+function posterTimeline(words, count = 15) {
+  const list = (words ?? []).filter(w => w?.term && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born || a.term.localeCompare(b.term));
+  if (list.length <= count) return list;
+  return Array.from({ length: count }, (_, i) => list[Math.round(i * (list.length - 1) / (count - 1))]);
+}
+
+const SANS = '"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif';
+// One gothic face throughout; the ASCII marks keep a fixed width only for the handwriting grid.
+const SERIF = SANS;
+const MONO = SANS;
+const GRID = '"SF Mono",Menlo,"JetBrains Mono","DejaVu Sans Mono",monospace';
+// Two tones: night (the opening) and day (the sand the visitor walks on).
+const POSTER_TONES = {
+  night: { bg: '#0B0C0A', glow: ['rgba(70,58,38,.42)', 'rgba(36,30,21,.18)', 'rgba(0,0,0,0)'], dune: [217, 183, 126], duneAlpha: 1,
+    word: [159, 214, 207], wordGlow: .5, ink: '#ECE4D2', soft: '#A9A291', dim: '#6C675B', rule: 'rgba(217,183,126,.28)',
+    settled: 'rgba(236,228,210,.78)', gone: 'rgba(169,162,145,.42)', alive: 'rgba(169,162,145,.66)', strike: 'rgba(169,162,145,.5)',
+    colophon: 'rgba(236,228,210,.62)', colophonShadow: '#000', grainLight: .045, grainDark: .12 },
+  day: { bg: '#E7DDCB', glow: ['rgba(255,248,232,.7)', 'rgba(246,236,214,.3)', 'rgba(231,221,203,0)'], dune: [118, 90, 56], duneAlpha: .9,
+    word: [24, 92, 88], wordGlow: .12, ink: '#2A241C', soft: '#5E5545', dim: '#8C8170', rule: 'rgba(90,70,45,.3)',
+    settled: 'rgba(42,36,28,.86)', gone: 'rgba(94,85,69,.45)', alive: 'rgba(94,85,69,.72)', strike: 'rgba(94,85,69,.55)',
+    colophon: 'rgba(42,36,28,.72)', colophonShadow: 'rgba(231,221,203,.9)', grainLight: .05, grainDark: .07 },
+};
+
+// Seeded noise so the same record always prints the same poster.
+function seeded(seed) {
+  let s = (seed >>> 0) || 1;
+  return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0) / 4294967296);
+}
+const hash = text => [...String(text)].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261);
+
+// Draws the poster onto `canvas`. `mask(text, rows)` and `strokeMask(strokes, rows)` give coverage grids.
+function drawPoster(canvas, record, { index = 1, words = [], terms = [], mask, strokeMask, tone = 'night', edits = null } = {}) {
+  const { width: W, height: H } = POSTER;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const P = POSTER_TONES[tone] ?? POSTER_TONES.night;
+  const INK = P.ink, SOFT = P.soft, DIM = P.dim, TEAL = P.word;
+  // Name and memory can be changed in the preview without touching the buried capsule.
+  if (edits) record = { ...record, term: edits.term?.trim() || '손글씨', memory: edits.memory ?? record?.memory };
+  const text = posterText(record, index);
+  const random = seeded(hash(`${record?.id ?? ''}${record?.createdAt ?? ''}${text.title}`));
+
+  // Ground: warm black, a low light from where the word stands.
+  ctx.fillStyle = P.bg;
+  ctx.fillRect(0, 0, W, H);
+  const light = ctx.createRadialGradient(650, 520, 30, 650, 600, 820);
+  light.addColorStop(0, P.glow[0]);
+  light.addColorStop(.55, P.glow[1]);
+  light.addColorStop(1, P.glow[2]);
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, W, H);
+
+  // The dune at the foot of the print, drawn grain by grain with the work's ripples.
+  const surface = x => 1050 + 36 * Math.sin(x * .0058 + .8) + 14 * Math.sin(x * .017 + 2.1);
+  for (let y = 990; y < H; y += 5) for (let x = 2; x < W; x += 5) {
+    const top = surface(x);
+    if (y < top) continue;
+    const depth = Math.min(1, (y - top) / 220);
+    const crest = Math.exp(-(y - top) / 10) * .35;
+    const stripe = .5 + .5 * Math.sin(x * .045 + (y - top) * .11 + 2.6 * Math.sin(x * .006));
+    const a = Math.min(.85, (.1 + .52 * stripe * stripe + crest) * (1 - depth * .5) * (.7 + random() * .6));
+    ctx.fillStyle = `rgba(${P.dune},${(a * P.duneAlpha).toFixed(3)})`;
+    const s = 1.3 + random() * 1.5;
+    ctx.fillRect(x + (random() - .5) * 4, y + (random() - .5) * 4, s, s);
+  }
+
+  // The word. Handwriting keeps its strokes; a typed word uses its own letters.
+  const strokes = record?.handwriting?.length ? record.handwriting : null;
+  const shape = strokes && strokeMask ? strokeMask(strokes, 46) : mask ? mask(text.named ? record.term : '말', 24) : null;
+  if (shape) {
+    const box = { x: 330, y: 190, w: 650, h: 600 };
+    const cell = Math.min(box.w / shape.cols, box.h / shape.rows, 34);
+    const gw = cell * shape.cols, gh = cell * shape.rows;
+    const ox = box.x + (box.w - gw) / 2, oy = box.y + (box.h - gh) / 2;
+    const chars = !strokes && text.named ? [...record.term.replace(/\s+/g, '')] : [];
+    const grains = [];
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 ${Math.round(cell * .9)}px ${strokes ? GRID : SANS}`;
+    for (let r = 0; r < shape.rows; r++) for (let q = 0; q < shape.cols; q++) {
+      const cov = shape.cov[r * shape.cols + q];
+      if (cov < .1) continue;
+      // Lower in the word, more of it has already turned to sand.
+      const fall = Math.max(0, Math.min(1, (r / shape.rows - .4) / .6 + (random() - .5) * .3));
+      const level = cov * (1 - .95 * fall);
+      const syllable = chars.length ? chars[Math.min(chars.length - 1, Math.floor((q + .5) / shape.cols * chars.length))] : null;
+      const ch = posterGlyph(level, syllable);
+      const x = ox + (q + .5) * cell, y = oy + (r + .5) * cell;
+      if (ch) {
+        const a = .38 + .62 * Math.min(1, level / .8);
+        ctx.shadowColor = `rgba(${TEAL},${(P.wordGlow * a).toFixed(3)})`;
+        ctx.shadowBlur = cell * .7;
+        ctx.fillStyle = `rgba(${TEAL},${a.toFixed(3)})`;
+        ctx.fillText(ch, x, y);
+      }
+      if (fall > .06 && random() < .3 + fall) grains.push({ x, y, fall });
+    }
+    ctx.shadowBlur = 0;
+    // What has let go drifts down into the dune: teal at first, sand by the time it lands.
+    for (const g of grains) {
+      const n = 2 + Math.floor(random() * 6 * g.fall);
+      for (let i = 0; i < n; i++) {
+        const t = Math.pow(random(), 1.25);
+        const x = g.x + (random() - .5) * 26 * t + 40 * t * t;
+        const ground = surface(x) - 4;
+        const y = g.y + (ground - g.y) * t;
+        const sand = Math.min(1, t * 1.4);
+        const rgb = TEAL.map((c, k) => Math.round(c + (P.dune[k] - c) * sand));
+        ctx.fillStyle = `rgba(${rgb},${((.7 - .38 * t) * (.5 + .5 * g.fall)).toFixed(3)})`;
+        const s = 1.5 + random() * 1.8 * (1 - t);
+        ctx.fillRect(x, y, s, s);
+      }
+    }
+  }
+
+  // Header: the print's number and date.
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = INK;
+  ctx.font = `300 44px ${SANS}`;
+  ctx.fillText(text.edition, W - 72, 96);
+  ctx.fillStyle = SOFT;
+  ctx.font = `400 16px ${MONO}`;
+  ctx.fillText(text.date, W - 72, 126);
+  ctx.strokeStyle = P.rule;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(72, 150); ctx.lineTo(W - 72, 150); ctx.stroke();
+
+  // Timeline down the left: born, and struck through once gone; the visitor's word closes it.
+  const line = posterTimeline(words.length ? words : terms.map((term, i) => ({ term, born: 1990 + i })), 15);
+  let y = 214;
+  ctx.textAlign = 'left';
+  for (const w of line) {
+    const gone = !w.deathPredicted && Number.isFinite(w.deathYear) && w.deathYear <= text.year;
+    const settled = w.phase === 'settled';
+    ctx.fillStyle = DIM;
+    ctx.font = `400 15px ${MONO}`;
+    ctx.fillText(String(w.born), 72, y);
+    ctx.fillStyle = settled ? P.settled : gone ? P.gone : P.alive;
+    ctx.font = `400 19px ${SANS}`;
+    ctx.fillText(w.term, 130, y);
+    if (gone) {
+      const width = ctx.measureText(w.term).width;
+      ctx.strokeStyle = P.strike;
+      ctx.beginPath(); ctx.moveTo(128, y - 6); ctx.lineTo(132 + width, y - 6); ctx.stroke();
+    }
+    y += 38;
+  }
+  ctx.fillStyle = `rgba(${TEAL},.9)`;
+  ctx.font = `500 15px ${MONO}`;
+  ctx.fillText(String(text.year), 72, y + 10);
+  ctx.font = `600 19px ${SANS}`;
+  ctx.fillText(text.named ? text.title : '나의 말', 130, y + 10, 180);
+  ctx.strokeStyle = `rgba(${TEAL},.55)`;
+  ctx.beginPath(); ctx.moveTo(72, y + 26); ctx.lineTo(118, y + 26); ctx.stroke();
+
+  // The word's caption, above the dune.
+  ctx.textAlign = 'left';
+  ctx.fillStyle = text.named ? INK : `rgb(${TEAL})`;
+  ctx.font = `600 ${text.named ? 60 : 44}px ${SANS}`;
+  ctx.fillText(text.title, 330, 890, W - 330 - 90);
+  let cy = 890;
+  if (text.memory) {
+    cy += 48;
+    ctx.fillStyle = SOFT;
+    ctx.font = `400 23px ${SANS}`;
+    ctx.fillText(`“${text.memory}”`, 332, cy, W - 330 - 90);
+  }
+  cy += 40;
+  ctx.fillStyle = DIM;
+  ctx.font = `400 17px ${SANS}`;
+  ctx.fillText('언젠가 모래가 되어, 다음 사람에게 발견될 말', 332, cy);
+
+  // Colophon over the sand.
+  ctx.font = `400 15px ${MONO}`;
+  ctx.fillStyle = P.colophon;
+  ctx.shadowColor = P.colophonShadow; ctx.shadowBlur = 8;
+  ctx.fillText(`${text.meta}   ·   묻힌 자리 ${text.place}`, 72, H - 62);
+  ctx.textAlign = 'right';
+  ctx.fillText('codusnee.github.io/living-language', W - 72, H - 62);
+  ctx.shadowBlur = 0;
+
+  // Film grain over everything, so it reads as a print rather than a screen.
+  for (let i = 0; i < 26000; i++) {
+    const light = random() < .5;
+    ctx.fillStyle = light ? `rgba(255,240,215,${(random() * P.grainLight).toFixed(3)})` : `rgba(0,0,0,${(random() * P.grainDark).toFixed(3)})`;
+    ctx.fillRect(random() * W, random() * H, 1, 1);
+  }
+  return text;
+}
+
+// Hands a drawn poster canvas to the browser as a PNG download. Nothing leaves this device.
+function downloadPoster(canvas, file) {
+  return new Promise(resolve => canvas.toBlob(blob => {
+    if (!blob) return resolve(null);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = file;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    resolve(file);
+  }, 'image/png'));
+}
+
+// Draws the poster and downloads it in one step.
+function savePoster(record, options) {
+  const canvas = document.createElement('canvas');
+  const text = drawPoster(canvas, record, options);
+  return new Promise(resolve => canvas.toBlob(blob => {
+    if (!blob) return resolve(null);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = text.file;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    resolve(text.file);
+  }, 'image/png'));
+}
+
+// Generative sound for Living Language. Everything is synthesised with Web Audio: no files.
+// Night: a low breath inside the hourglass, a thin hiss of sand through the neck, a dry crumble
+// whenever a word dies. Dawn: a soft open chord. Day: the scrape of sand under the hand,
+// a held tone when a word is found, a thump and a pour when something is buried, wind when idle.
+const SOUND_KEY = 'living-language.sound';
+
+// How busy the falling thread is at time t: deaths whose grains are passing the neck right now.
+function streamLevel(deaths, t) {
+  let n = 0;
+  for (const d of deaths ?? []) { const a = t - d; if (a > 1.9 && a < 4.6) n++; }
+  return 1 - Math.exp(-n / 2.2);
+}
+
+// Deaths between two moments (for one crumble per word).
+function deathsBetween(deaths, from, to) {
+  let n = 0;
+  for (const d of deaths ?? []) if (d > from && d <= to) n++;
+  return n;
+}
+
+// Hand/pointer speed (world units per second) → scrape level 0..1.
+const sweepLevel = speed => Math.max(0, Math.min(1, (speed - .15) / 6));
+
+class SandSound {
+  constructor(makeContext = () => new (globalThis.AudioContext || globalThis.webkitAudioContext)()) {
+    this.makeContext = makeContext;
+    this.ctx = null;
+    this.muted = false;
+    this.ready = false;
+  }
+
+  // Call from a user gesture (browsers start audio only then). Safe to call repeatedly.
+  enable() {
+    if (!this.ctx) {
+      try { this.ctx = this.makeContext(); } catch { return false; }
+      this.build();
+    }
+    if (this.ctx.state === 'suspended' && this.ctx.resume) this.ctx.resume().catch(() => {});
+    return true;
+  }
+
+  setMuted(muted) {
+    this.muted = muted;
+    if (this.master) this.master.gain.setTargetAtTime(muted ? 0 : .8, this.ctx.currentTime, .15);
+  }
+
+  build() {
+    const ctx = this.ctx;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 3.5; comp.attack.value = .01; comp.release.value = .3;
+    comp.connect(ctx.destination);
+    this.master = ctx.createGain();
+    this.master.gain.value = this.muted ? 0 : .8;
+    this.master.connect(comp);
+    // Two seconds of noise, reused by every grainy voice.
+    const length = ctx.sampleRate * 2, buffer = ctx.createBuffer(1, length, ctx.sampleRate), data = buffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = .99765 * b0 + white * .099; b1 = .963 * b1 + white * .2965; b2 = .57 * b2 + white * 1.0526;
+      data[i] = (b0 + b1 + b2 + white * .1848) * .18;
+    }
+    this.noise = buffer;
+    const loop = () => { const s = ctx.createBufferSource(); s.buffer = buffer; s.loop = true; s.start(); return s; };
+    const chain = (...nodes) => { for (let i = 0; i < nodes.length - 1; i++) nodes[i].connect(nodes[i + 1]); return nodes.at(-1); };
+    const gain = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+    const filter = (type, f, q = .7) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; return n; };
+
+    // Night breath: two low tones breathing slowly.
+    this.droneGain = gain(0);
+    const drone = filter('lowpass', 380, .5);
+    for (const [type, f, detune] of [['sine', 55, 0], ['triangle', 82.4, 4], ['sine', 110, -6]]) {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = detune; o.start();
+      chain(o, gain(type === 'triangle' ? .35 : .5), drone);
+    }
+    // Slow breathing inside the voice (multiplies 0.7..1.3), separate from the fade so silence stays silent.
+    const breath = gain(1), lfo = ctx.createOscillator(); lfo.frequency.value = .07; lfo.start();
+    const depth = gain(.3); chain(lfo, depth); depth.connect(breath.gain);
+    chain(drone, breath, this.droneGain, this.master);
+
+    // Dawn: an open chord that rises with the light.
+    this.dawnGain = gain(0);
+    const dawn = filter('lowpass', 2400, .4);
+    for (const f of [220, 329.6, 440, 554.4]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 8; o.start();
+      chain(o, gain(.22), dawn);
+    }
+    chain(dawn, this.dawnGain, this.master);
+
+    // The thread of sand through the neck: high, dry hiss.
+    this.streamGain = gain(0);
+    chain(loop(), filter('highpass', 2500), filter('bandpass', 5200, .9), this.streamGain, this.master);
+
+    // Sand under the hand: band of noise that brightens with speed.
+    this.sweepFilter = filter('bandpass', 1200, 1.1);
+    this.sweepGain = gain(0);
+    chain(loop(), this.sweepFilter, this.sweepGain, this.master);
+
+    // Wind for the idle hours.
+    this.windFilter = filter('bandpass', 420, .6);
+    this.windGain = gain(0);
+    chain(loop(), filter('lowpass', 900), this.windFilter, this.windGain, this.master);
+    this.ready = true;
+  }
+
+  // Continuous voices; call every frame. state: {opening: seconds|null, deaths, sweep, drawing, wind}
+  update(state, at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    const t = state.opening;
+    const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    const night = t == null ? 0 : smooth(.3, 3, t) * (1 - smooth(23.5, 28.5, t));
+    const dawn = t == null ? 0 : smooth(24, 27.5, t) * (1 - smooth(29, 30, t));
+    const stream = t == null ? 0 : streamLevel(state.deaths, t);
+    const sweep = sweepLevel(state.sweep ?? 0);
+    this.droneGain.gain.setTargetAtTime(night * .11, at, .3);
+    this.dawnGain.gain.setTargetAtTime(dawn * .07, at, .6);
+    this.streamGain.gain.setTargetAtTime(stream * .11 * (.75 + .25 * Math.random()), at, .05);
+    this.sweepFilter.frequency.setTargetAtTime((state.drawing ? 2600 : 900) + sweep * 1600, at, .05);
+    this.sweepGain.gain.setTargetAtTime(sweep * (state.drawing ? .1 : .2), at, .04);
+    const gust = (state.wind ?? 0) * (.6 + .4 * Math.sin((at ?? 0) * .45) * Math.sin((at ?? 0) * .17 + 1));
+    this.windFilter.frequency.setTargetAtTime(300 + gust * 500, at, .4);
+    this.windGain.gain.setTargetAtTime(gust * .12, at, .5);
+  }
+
+  // A short burst of filtered noise.
+  grain(at, { freq = 3000, q = 2, gain = .07, length = .06 } = {}) {
+    const ctx = this.ctx;
+    const s = ctx.createBufferSource(); s.buffer = this.noise;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain, at + .004); g.gain.exponentialRampToValueAtTime(.0001, at + length);
+    s.connect(f); f.connect(g); g.connect(this.master);
+    s.start(at, Math.random() * 1.5, length + .05);
+  }
+
+  tone(at, freqs, { gain = .05, attack = .03, length = 2.5, type = 'sine' } = {}) {
+    const ctx = this.ctx, g = ctx.createGain();
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain, at + attack); g.gain.exponentialRampToValueAtTime(.0001, at + length);
+    g.connect(this.master);
+    for (const f of freqs) { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(at); o.stop(at + length + .1); }
+  }
+
+  // A word loses its strokes.
+  crumble(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    for (let i = 0; i < 4; i++) this.grain(at + i * (.025 + Math.random() * .03), { freq: 1800 + Math.random() * 2600, q: 1.6, gain: .045 + Math.random() * .03, length: .05 + Math.random() * .05 });
+  }
+  // A word comes up out of the sand.
+  reveal(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    this.tone(at, [261.6, 392], { gain: .045, attack: .4, length: 3.2 });
+    this.crumble(at + .1);
+  }
+  // It falls apart and blows away.
+  scatter(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    for (let i = 0; i < 14; i++) this.grain(at + i * .09 + Math.random() * .05, { freq: 2200 + Math.random() * 3000, q: 1.4, gain: .04, length: .07 });
+  }
+  // It stays: a warm low tone.
+  settle(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    this.tone(at, [130.8, 196], { gain: .07, attack: .6, length: 4 });
+  }
+  // Buried: a soft thump, then sand pouring over it.
+  bury(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(80, at); o.frequency.exponentialRampToValueAtTime(38, at + .45);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.3, at + .01); g.gain.exponentialRampToValueAtTime(.0001, at + .6);
+    o.connect(g); g.connect(this.master); o.start(at); o.stop(at + .7);
+    this.grain(at + .2, { freq: 900, q: .6, gain: .06, length: 2.4 });
+  }
+  // Handwriting comes back: a faint high shimmer.
+  replay(at = this.ctx?.currentTime) {
+    if (!this.ready) return;
+    this.tone(at, [659.3, 987.8], { gain: .022, attack: .5, length: 3 });
+  }
+}
+
 const canvas=document.querySelector('#sand'),status=document.querySelector('#state');
 const fail=message=>{document.querySelector('#errorMessage').textContent=message;document.querySelector('#error').hidden=false;};
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
@@ -2287,6 +2964,10 @@ if(!gl){fail('WebGL 2를 사용할 수 없습니다. 브라우저의 하드웨�
 else{try{start();}catch(error){console.error(error);fail('그래픽 초기화에 실패했습니다. '+error.message);}}
 function start(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Look: daylight by default (the opening is night and dawn breaks into it); ?look=dusk or ?look=night.
+ const LOOKS={day:{id:1,haze:[.86,.82,.74],clear:[.86,.82,.74]},dusk:{id:2,haze:[.105,.092,.074],clear:[.105,.092,.074]},night:{id:0,haze:[.035,.039,.038],clear:[.043,.047,.046]}};
+ const LOOK=LOOKS[new URLSearchParams(location.search).get('look')]??LOOKS.day;
+ if(LOOK.id)document.body.classList.add('quiet-ui',LOOK.id===1?'look-day':'look-dusk');
  const mobile=matchMedia('(max-width:700px)').matches;
  const writing=new SandWriting();
  const discoveryPrompt=document.querySelector('#unearthedPrompt');
@@ -2312,11 +2993,20 @@ function start(){
  let mode='sweep',width=1,height=1,dpr=1,quality=mobile?1.25:1.7;
  let eye=[0,9,11.5],target=[0,0,0],fov=.74,aspect=1;
  let pointer={x:0,z:0,px:0,pz:0,down:false,inside:false,speed:0,lastMove:0,clientX:0,clientY:0,keyboard:false};
+ // Sound: synthesised live; starts on the first touch or key (browsers allow audio only after a gesture).
+ const sound=new SandSound(),soundButton=document.querySelector('#soundButton');
+ let soundOff=false;try{soundOff=localStorage.getItem(SOUND_KEY)==='off';}catch{}
+ const showSound=()=>{soundButton.textContent=soundOff?'소리 켜기':'소리 끄기';soundButton.setAttribute('aria-pressed',String(!soundOff));};
+ const setSound=off=>{soundOff=off;sound.setMuted(off);try{localStorage.setItem(SOUND_KEY,off?'off':'on');}catch{}showSound();};
+ sound.setMuted(soundOff);showSound();
+ for(const type of ['pointerdown','keydown','touchstart'])addEventListener(type,()=>sound.enable(),{capture:true,passive:true});
+ soundButton.onclick=()=>setSound(!soundOff);
+ let soundOpeningT=0;
  let pointerId=null,hidden=document.hidden,accumulator=0,last=performance.now(),elapsed=0,burstIndex=0,lastBurst=-10,frames=0,frameTime=0,statsTime=0,resetting=false;
  const bursts=new Float32Array(48),directions=new Float32Array(24);for(let i=0;i<12;i++)bursts[i*4+2]=-100;
  function program(vs,fs){const p=gl.createProgram();for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
  const surface=program(surfaceVertex,surfaceFragment),grain=program(grainVertex,grainFragment);
- const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening','uLook','uHaze'].map(k=>[k,gl.getUniformLocation(p,k)]));
  const su=locations(surface),gu=locations(grain);
  const opening=new CinematicOpening(gl,program,mobile);
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,n,0,gl.RG,gl.FLOAT,field.renderHeights());
@@ -2331,9 +3021,10 @@ function start(){
  // Stage 4.1: visitor capsules join the analysed words as newborn words.
  const plants=new PlantStore();let baseWords=[],wordsDirty=false;
  function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
+ opening.setDayLook(LOOK.id===1);setUnearthedInk(LOOK.id===1);
  loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);for(const {term,scene} of buriedWords)scene.setWord(words.find(word=>word.term===term));refreshWords();});
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
- function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=aspect<.8?[0,12.8,15.5]:[0,9,11.5];}
+ function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=(aspect<.8?[0,12.8,15.5]:[0,9,11.5]).map(v=>v*(LOOK.id?.76:1));}
  addEventListener('resize',resize);resize();
  function world(clientX,clientY){const rect=canvas.getBoundingClientRect();const r=ray((clientX-rect.left)/width*2-1,1-(clientY-rect.top)/height*2,eye,target,fov,aspect);let t=-eye[1]/r[1];for(let i=0;i<5;i++)t=(field.sample(eye[0]+r[0]*t,eye[2]+r[2]*t)-eye[1])/r[1];return {x:eye[0]+r[0]*t,z:eye[2]+r[2]*t};}
  function updatePointer(e){if(opening.active)return;if(handCamera?.state==='running'||handCamera?.state==='starting')return;pointer.keyboard=false;const p=world(e.clientX,e.clientY),now=performance.now();const delta=(now-pointer.lastMove)/1000;pointer.speed=delta>0&&delta<.15?Math.min(20,Math.hypot(p.x-pointer.x,p.z-pointer.z)/delta):0;pointer.x=p.x;pointer.z=p.z;pointer.inside=Math.hypot(p.x/6.4,p.z/5.3)<.97;pointer.lastMove=now;pointer.clientX=e.clientX;pointer.clientY=e.clientY;}
@@ -2353,7 +3044,7 @@ function start(){
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
  function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'모래 위의 희미한 자리를 여러 번 쓸어보세요':'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;resetDiscoveries();clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;resetDiscoveries();clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
  document.querySelector('#reset').onclick=reset;
  document.querySelector('#unearthedWrite').onclick=()=>{
    release();
@@ -2363,7 +3054,8 @@ function start(){
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
  document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
- addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open)return;
+ addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open||document.querySelector('#posterPreview').open)return;
+   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){setSound(!soundOff);return;}
    if(opening.active){
      if(e.key==='Escape'){e.preventDefault();finishOpening();}
      else if(e.key.toLowerCase()==='r'&&!e.repeat){e.preventDefault();playOpening();}
@@ -2603,7 +3295,7 @@ function start(){
    sweepProgress.set(nearest.id,progress);
    if(progress>=.72){
      sweepProgress.delete(nearest.id);
-     writingReplay={record:nearest,paint:null};
+     writingReplay={record:nearest,paint:null};sound.replay();
    }
  }
 
@@ -2672,7 +3364,7 @@ function start(){
    if(Math.hypot(x-BIG_CAPSULE[0],z-BIG_CAPSULE[1])<1.1){status.textContent='큰 캡슐과 조금 떨어진 자리를 골라주세요';return;}
    if(plants.items.some(r=>Math.hypot(r.x-x,r.z-z)<.42)){status.textContent='이미 다른 캡슐이 묻힌 자리예요';return;}
    const res=plants.add({...plant.draft,x,z});if(!res.ok){status.textContent=res.error;return;}
-   plant={state:'animating',record:res.record,saved:res.saved,x:res.record.x,z:res.record.z,t:0,ground:field.sample(x,z),bottom:buriedY(x,z),lastBurst:0};
+   sound.bury();plant={state:'animating',record:res.record,saved:res.saved,x:res.record.x,z:res.record.z,t:0,ground:field.sample(x,z),bottom:buriedY(x,z),lastBurst:0};
    if(res.record.handwriting?.length){
      transfer=paintWriting(inkTransfer,res.record.handwriting,{width,height,project:([px,pz])=>capProjectScreen([px,field.sample(px,pz)+.025,pz])});
      if(transfer)inkTransfer.toggleAttribute('hidden',false);
@@ -2698,7 +3390,7 @@ function start(){
    const seal=Math.sin(Math.PI*Math.max(0,Math.min(1,(t-2.5)/1)));
    if(t>3.2&&t<5.6){field.brush(x,z,'gather',0,1/60*Math.min(1,dt*60));
      if(!reduced&&elapsed-plant.lastBurst>.16){const i=burstIndex++%12;bursts.set([x,z,elapsed,.35+.25*(1-sink)],i*4);const a=Math.random()*6.28;directions.set([Math.cos(a),Math.sin(a)],i*2);plant.lastBurst=elapsed;}}
-   if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();
+   if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();showPoster(r);
      endPlantMode(saved?`「${r.term}」을 모래에 묻었습니다 · ${r.handwriting?.length?'묻은 자리를 다시 쓸어보세요':'캡슐 보기에서 별자리로 만날 수 있어요'}`:`「${r.term}」을 묻었지만 이 브라우저에 저장되지 않아 새로고침하면 사라집니다`);return null;}
    const env=plantEase(t/1.6)*(1-plantEase((t-5.0)/1.4));
    return {mini:{x,y,z,open:1-plantEase((t-2.0)/1.0),seal,glow:.35+.9*fall*(1-sink*.8),twist:-.5*plantEase((t-2.0)/1.0)},
@@ -2777,6 +3469,7 @@ function start(){
    if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
  }
  function playOpening(){
+   soundOpeningT=0;
    opening.setVisitors(plants.items);
    try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
    if(!help.hidden)toggleHelp(false);
@@ -2803,16 +3496,24 @@ function start(){
  }
  function drawOpening(){
    const t=opening.elapsed;
+   const deaths=opening.story?.deaths;
+   if(t>soundOpeningT){const n=Math.min(3,deathsBetween(deaths,soundOpeningT,t));for(let i=0;i<n;i++)sound.crumble();}
+   soundOpeningT=t;sound.update({opening:t,deaths});
    const shot=openingShot(t,aspect,eye,target,fov);
    const v=view(shot.eye,shot.target),projection=perspective(shot.fov,aspect,.1,100);
+   // Night inside the hourglass; dawn breaks into the chosen look over the last six seconds.
+   const sky=[.018,.024,.045],day=Math.max(0,Math.min(1,(t-24)/5.6)),dawnK=day*day*(3-2*day);
    const fill=t<25?0:Math.min(1,(t-25)/4.7);
-   gl.clearColor(.043*fill,.047*fill,.046*fill,1);
+   const amber=[.42,.31,.24],k1=Math.min(1,dawnK/.55),k2=Math.max(0,(dawnK-.45)/.55);
+   if(LOOK.id)gl.clearColor(...sky.map((c,i)=>{const warm=c+(amber[i]-c)*k1*k1*(3-2*k1);return warm+(LOOK.clear[i]-warm)*k2*k2*(3-2*k2);}),1);
+   else gl.clearColor(.043*fill,.047*fill,.046*fill,1);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.activeTexture(gl.TEXTURE0);
    gl.bindTexture(gl.TEXTURE_2D,texture);
    if(t>=12.1){
      uniforms(surface,su,v,projection);
      gl.uniform1f(su.uOpening,t);
+     gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);
      gl.uniform3fv(su.uEye,shot.eye);
      gl.uniform1f(su.uActive,0);
      gl.uniform4f(su.uCapsule,0,0,1,0);
@@ -2831,6 +3532,7 @@ function start(){
  function frame(now){requestAnimationFrame(frame);if(hidden)return;
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
+     idle.touch(performance.now());
      if(!opening.advance(wallDelta)){drawOpening();return;}
      finishOpening();
    }
@@ -2840,6 +3542,8 @@ function start(){
    if(now-pointer.lastMove>80)pointer.speed*=.85;
    // Clamp catch-up to prevent a long pause from destabilizing the solver.
    let count=0;while(accumulator>=1/60&&count++<3){applyBrush(1/60);field.step();accumulator-=1/60;}
+   updateIdle(now,Math.min(wallDelta,.25));
+   sound.update({opening:null,sweep:pointer.down&&pointer.inside&&plant.state==='idle'&&!capsule.engaged?pointer.speed:0,drawing:mode==='draw',wind:windPower});
    if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}
    if(!reduced&&!pointer.down){eye[0]=Math.sin(elapsed*.055)*.10;}
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,n,n,gl.RG,gl.FLOAT,field.renderHeights());
@@ -2847,16 +3551,17 @@ function start(){
    for(let i=0;i<2;i++)parallax[i]+=(parallaxTarget[i]-parallax[i])*Math.min(1,dt*1.2);
    const cam=capsule.camera(eye,target,parallax),shadow=capsule.shadowUniforms();
    if(planting){const f=planting.focus,k=planting.env;cam.eye=cam.eye.map((v,i)=>v+([f[0]-.35,f[1]+1.75,f[2]+2.9][i]-v)*.82*k);cam.target=cam.target.map((v,i)=>v+([f[0],f[1]+.3,f[2]][i]-v)*k);}
-   gl.clearColor(.043,.047,.046,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
-   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+   gl.clearColor(...LOOK.clear,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
+   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
    capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
    drawGrains(v,projection,-1);
    capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
-   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!resetting;
+   drawWind(Math.min(wallDelta,.25),now);
+   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!posterDialogOpen()&&!resetting;
    renderWritingReplay(now,discoverable&&mode!=='draw');
    const trailInFlight=!nextFindReady();
    for(const {scene} of buriedWords){
-     const previous=scene.state;
+     const previous=scene.state,before=scene.elapsed;
      scene.render(wallDelta,discoverable&&(scene!==nextFind||nextFindReady()),width,height,dpr,capProjectScreen,
        (x,z)=>field.sample(x,z),scene===firstFind?nextFind:null);
      if(scene===firstFind&&trailInFlight&&nextFindReady()&&nextFind.word){
@@ -2864,12 +3569,151 @@ function start(){
        document.querySelector('#guidance').textContent='모래알이 내려앉은 곳을 쓸어보세요';
      }
      if(previous==='playing'&&scene.state==='finished')setMode(mode);
+     if(previous==='buried'&&scene.state==='playing')sound.reveal();
+     if(scene.state==='playing'&&before<4.65&&scene.elapsed>=4.65){if(scene.word?.phase==='settled')sound.settle();else sound.scatter();}
    }
    discoveryPrompt.hidden=!discoverable||mode==='draw'
      ||buriedWords.some(({scene})=>scene.state==='playing')
      ||nextFind.state!=='finished'&&(nextFind.word||firstFind.state!=='finished');
    frames++;frameTime+=dt;if(now-statsTime>2500){const fps=frames/frameTime;diagnostics.fps=Math.round(fps);diagnostics.quality=quality;if(fps<35&&quality>1&&elapsed>5){quality=Math.max(1,quality-.25);resize();}frames=0;frameTime=0;statsTime=now;}
  }
+
+ // ── 전시 대기 모드 ─────────────────────────────────────────────
+ // No input for a while: wind wears the sand and handwriting smooth, grains blow across,
+ // and words from the data rise out of the sand and crumble. After a long silence the sand
+ // is reset and the opening plays again for the next visitor (with the words left so far).
+ const idleConfig=idleSettings(location.search),idle=new IdleWatch(idleConfig);
+ const windLayer=document.querySelector('#windLayer'),windContext=windLayer.getContext('2d'),ghostYear=document.querySelector('#ghostYear');
+ const windGrains=new WindGrains(mobile?80:120);
+ let idleState='awake',windPower=0,windDrawn=false,ghost=null,ghostRecent=[],nextGhostAt=0,seenMove=0,exhibitResetting=false;
+ const wakeUp=()=>idle.touch(performance.now());
+ for(const type of ['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(type,wakeUp,{capture:true,passive:true});
+ function clearGhost(){
+   if(ghost)for(const c of ghost.cells)field.ghost[c.k]=0;
+   ghost=null;ghostYear.hidden=true;
+ }
+ function spawnGhost(now){
+   const avoid=[[BIG_CAPSULE[0],BIG_CAPSULE[1],1.7],...plants.items.map(r=>[r.x,r.z,1.1]),...buriedWords.map(({scene})=>[scene.x,scene.z,2.1])];
+   const pick=pickApparition(baseWords,Math.random,avoid,ghostRecent);
+   if(!pick)return;
+   ghost={...pick,cells:ghostCells(pick.word.term,canvasMask,pick.x,pick.z,n),t:0};
+   ghostRecent=[...ghostRecent,pick.word.term].slice(-8);
+   ghostYear.textContent=lifeLine(pick.word);
+ }
+ function updateGhost(dt,awake){
+   if(!ghost)return;
+   // Waking up hurries the word back into the sand.
+   ghost.t+=dt*(awake?3:1);
+   if(ghost.t>=GHOST_LENGTH){clearGhost();return;}
+   for(const c of ghost.cells)field.ghost[c.k]=c.v*.15*ghostEnvelope(ghost.t,c.jitter);
+   const at=capProjectScreen([ghost.x,field.sample(ghost.x,ghost.z+.95)+.05,ghost.z+.95]);
+   const alpha=ghostEnvelope(ghost.t,.15);
+   ghostYear.hidden=!at||alpha<.02;
+   if(at){ghostYear.style.left=`${at[0]}px`;ghostYear.style.top=`${at[1]}px`;ghostYear.style.opacity=(alpha*.85).toFixed(3);}
+ }
+ function updateIdle(frameNow,dt){
+   if(!idleConfig.enabled)return;
+   // One clock for every idle decision: input handlers stamp performance.now() too.
+   const now=performance.now();
+   if(pointer.lastMove>seenMove){seenMove=pointer.lastMove;idle.touch(now);}
+   const busy=plant.state==='animating'||buriedWords.some(({scene})=>scene.state==='playing')||pointer.down||resetting||exhibitResetting||posterDialogOpen();
+   if(busy)idle.touch(now);
+   const phase=idle.phase(now),target=phase==='awake'?0:idle.windStrength(now);
+   windPower+=(target-windPower)*Math.min(1,dt*(target>windPower?.9:3.5));
+   if(phase!=='awake'&&idleState==='awake'){
+     idleState='wind';nextGhostAt=now+3500;
+     document.body.classList.add('idle');
+     document.querySelector('#guidance').textContent='손을 뻗어 모래를 쓸어보세요';
+   }else if(phase==='awake'&&idleState!=='awake'){
+     idleState='awake';document.body.classList.remove('idle');setMode(mode);
+   }
+   if(windPower>.01){
+     const left=field.weather(dt,windPower);
+     // An unfinished handwriting the wind has erased is let go.
+     if(left<.03&&writing.strokes.length&&plant.state==='idle'&&!composer.open)writing.clear();
+   }
+   if(phase!=='awake'&&!ghost&&now>=nextGhostAt){spawnGhost(now);nextGhostAt=now+(GHOST_LENGTH+idleConfig.every-GHOST_LENGTH*.5)*1000;}
+   updateGhost(dt,phase==='awake');
+   if(phase==='reset'&&!exhibitResetting)exhibitReset();
+ }
+ function exhibitReset(){
+   exhibitResetting=true;
+   if(composer.open)composer.close();
+   if(posterDialog.open)posterDialog.close();
+   if(!help.hidden)toggleHelp(false);
+   if(plant.state==='placing')cancelPlacing();
+   if(capsule.engaged)capsule.close();
+   const settle=()=>{
+     if(capsule.engaged){setTimeout(settle,300);return;}
+     clearGhost();reset();
+     setTimeout(()=>{exhibitResetting=false;document.body.classList.remove('idle');idleState='awake';windPower=0;playOpening();idle.touch(performance.now());},700);
+   };
+   settle();
+ }
+ function drawWind(dt,now){
+   const show=windPower>.01&&!reduced;
+   if(!show){if(windDrawn){windContext.clearRect(0,0,windLayer.width,windLayer.height);windDrawn=false;}return;}
+   if(windLayer.width!==Math.round(width*dpr)||windLayer.height!==Math.round(height*dpr)){windLayer.width=Math.round(width*dpr);windLayer.height=Math.round(height*dpr);}
+   windGrains.step(dt,windPower,now/1000);
+   const ctx=windContext;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.lineCap='round';
+   for(const g of windGrains.grains){
+     if(g.px===undefined)continue;
+     const a=capProjectScreen([g.px,field.sample(g.px,g.pz)+g.py,g.pz]),b=capProjectScreen([g.x,field.sample(g.x,g.z)+g.y,g.z]);
+     if(!a||!b)continue;
+     // Grains live over the sand: fade out toward the rim of the lit ellipse.
+     const edge=Math.min(1,(1.02-Math.hypot(g.x/6.4,g.z/5.3))/.3);
+     const alpha=windPower*g.life*Math.max(0,edge)*(.2+.28*Math.min(1,g.y*4));
+     if(alpha<.01)continue;
+     ctx.strokeStyle=LOOK.id===1?`rgba(96,74,46,${(alpha*.9).toFixed(3)})`:`rgba(232,208,164,${alpha.toFixed(3)})`;ctx.lineWidth=.8+g.y*1.6;
+     ctx.beginPath();ctx.moveTo(a[0]-(b[0]-a[0])*2,a[1]-(b[1]-a[1])*2);ctx.lineTo(b[0],b[1]);ctx.stroke();
+   }
+   windDrawn=true;
+ }
+
+ // ── 나의 말 포스터 ────────────────────────────────────────────
+ const posterDialogOpen=()=>document.querySelector('#posterPreview').open;
+ const posterButton=document.querySelector('#posterButton'),posterSeparator=document.querySelector('#posterSeparator');
+ let posterRecord=null;
+ function showPoster(record){
+   posterRecord=record??null;
+   posterButton.hidden=!posterRecord;posterSeparator.hidden=!posterRecord;
+ }
+ // Preview first: the visitor sees the print, can rename it, pick night or day, then save.
+ const posterDialog=document.querySelector('#posterPreview'),posterCanvas=document.querySelector('#posterCanvas');
+ const posterTerm=document.querySelector('#posterTerm'),posterMemory=document.querySelector('#posterMemory');
+ const posterTones=[...document.querySelectorAll('.poster-tone button')];
+ let posterTone='night',posterFrame=0;
+ const posterIndex=()=>Math.max(1,plants.items.findIndex(r=>r.id===posterRecord?.id)+1);
+ const posterEdits=()=>({term:posterTerm.value,memory:posterMemory.value});
+ function renderPoster(){
+   posterFrame=0;
+   if(!posterRecord)return;
+   drawPoster(posterCanvas,posterRecord,{index:posterIndex(),words:baseWords,mask:canvasMask,strokeMask:canvasStrokeMask,tone:posterTone,edits:posterEdits()});
+ }
+ const queuePoster=()=>{if(!posterFrame)posterFrame=requestAnimationFrame(renderPoster);};
+ function setPosterTone(tone){posterTone=tone;for(const b of posterTones)b.setAttribute('aria-pressed',String(b.dataset.tone===tone));queuePoster();}
+ posterButton.onclick=()=>{
+   if(!posterRecord)return;
+   posterTerm.value=posterRecord.term&&posterRecord.term!=='손글씨'?posterRecord.term:'';
+   posterMemory.value=posterRecord.memory??'';
+   setPosterTone(LOOK.id===1?'day':'night');
+   renderPoster();
+   posterDialog.showModal();
+   posterTerm.focus();
+ };
+ posterTerm.addEventListener('input',queuePoster);
+ posterMemory.addEventListener('input',queuePoster);
+ for(const b of posterTones)b.onclick=()=>setPosterTone(b.dataset.tone);
+ document.querySelector('#posterClose').onclick=()=>posterDialog.close();
+ document.querySelector('#posterForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(!posterRecord)return;
+   if(posterFrame){cancelAnimationFrame(posterFrame);renderPoster();}
+   const edited={...posterRecord,term:posterTerm.value.trim()||'손글씨',memory:posterMemory.value};
+   const file=await downloadPoster(posterCanvas,posterText(edited,posterIndex()).file);
+   status.textContent=file?`나의 말 포스터를 저장했어요 · ${file}`:'포스터를 만들지 못했어요';
+   posterDialog.close();
+ });
  addEventListener('resize',clearWritingReplay);
  restoreBurialMounds();
  playOpening();

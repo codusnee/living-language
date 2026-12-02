@@ -1,6 +1,6 @@
 export const openingGroundGLSL = `
 float openingGround(vec2 p,float natural,float time){
-  float spread=smoothstep(21.,27.,time);
+  float spread=smoothstep(23.5,28.,time);
   float settle=smoothstep(23.6,29.4,time);
   float deposits=0.;
   // Where 멘붕 and 짱 sink at the end of the opening (see BURIAL in opening.js).
@@ -10,8 +10,8 @@ float openingGround(vec2 p,float natural,float time){
     vec2 d=(p-graves[i])*vec2(1.9,2.9);
     deposits+=exp(-dot(d,d))*.16*smoothstep(graveTimes[i],graveTimes[i]+2.2,time);
   }
-  // The heap where the hourglass pours out.
-  deposits+=exp(-dot(p*vec2(1.2,1.7),p*vec2(1.2,1.7)))*.26*smoothstep(24.2,25.4,time)*(1.-smoothstep(25.8,28.8,time));
+  // The dune in the lower bulb, grown by the thread of falling words; at dawn it spreads into the ground.
+  deposits+=exp(-dot(p*vec2(.82,1.02),p*vec2(.82,1.02)))*.62*smoothstep(12.,24.,time)*(1.-smoothstep(24.6,28.6,time));
   float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
   float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
   return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
@@ -43,16 +43,26 @@ in vec3 vPosition;in vec3 vNormal;
 uniform vec3 uEye;uniform vec2 uBrush;uniform float uRadius,uActive;
 uniform vec4 uCapsule,uCapsuleGlow;
 uniform float uOpening;
+// Look: 0 = the original night stage; 1 = day (sand to the horizon, low sun); 2 = dusk (dark, full frame).
+uniform float uLook;uniform vec3 uHaze;
 out vec4 color;
-void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
+void main(){vec2 p=vPosition.xz;
+ // dawn: 0 = the night stage, 1 = the chosen look (reached at the end of the opening).
+ float dawn=uLook<.5?0.:uOpening<0.?1.:smoothstep(24.,29.6,uOpening);
+ bool day=uLook>.5&&uLook<1.5;
+ float wide=(1.-smoothstep(.8,1.,abs(p.x)/7.))*(1.-smoothstep(.62,1.,-p.y/7.))*(1.-smoothstep(.85,1.,p.y/7.));
+ float mask=mix(edge(p),wide,dawn);if(mask<.002)discard;
  vec3 n=normalize(vNormal);float grains=hash(floor(p*470.));float micro=hash(floor(p*980.));
  n=normalize(n+vec3((grains-.5)*.19,0.,(micro-.5)*.19));
- vec3 l=normalize(vec3(-.8,.55,-.45)),r=normalize(vec3(.5,.3,.8));
+ vec3 l=normalize(mix(vec3(-.8,.55,-.45),day?vec3(-.86,.3,-.41):vec3(-.8,.55,-.45),dawn)),r=normalize(vec3(.5,.3,.8));
  float diffuse=max(0.,dot(n,l));float rim=max(0.,dot(n,r));
  float shadow=1.;for(int i=1;i<=6;i++){float t=float(i)*.2;float blocker=heightAt(p+l.xz*t)-vPosition.y-l.y*t;shadow*=1.-clamp(blocker*1.3,0.,.17);}
  float ao=clamp(.95+vPosition.y*.13,.65,1.);
  vec3 sand=mix(vec3(.31,.275,.21),vec3(.61,.55,.43),grains*.62+micro*.12);
  vec3 c=sand*(.18+diffuse*1.45*shadow+rim*.13)*ao;
+ vec3 lookC=day?mix(vec3(.74,.64,.5),vec3(.95,.87,.72),grains*.6+micro*.14)*(.62+diffuse*.62*mix(1.,shadow,.7)+rim*.04)*ao
+   :sand*(.3+diffuse*1.5*shadow+rim*.16)*ao*vec3(1.06,1.,.92);
+ c=mix(c,lookC,uLook>.5?dawn:0.);
  vec3 hv=normalize(l+normalize(uEye-vPosition));float sparkle=pow(max(dot(n,hv),0.),60.)*step(.982,grains)*.26;
  c+=vec3(.76,.67,.45)*sparkle;
  if(uOpening<0.)c*=1.-sandAt(p).g*(.42+.13*micro);
@@ -62,8 +72,10 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
  c+=vec3(.62,.5,.32)*uCapsuleGlow.w*exp(-pow(length(p-uCapsuleGlow.xy)/uCapsuleGlow.z,2.));
  float dist=length(p-uBrush);float ring=(1.-smoothstep(.012,.03,abs(dist-uRadius)))*uActive;
  c+=ring*vec3(.15,.135,.10);
- c=mix(vec3(.035,.039,.038),c,mask);
  c=pow(max(c,vec3(0.)),vec3(.86));
+ // Night ground fades into night; the chosen look fades into its own haze (a horizon, not a stage).
+ vec3 rim2=mix(mix(vec3(.056,.062,.06),vec3(.42,.31,.24),smoothstep(0.,.55,dawn)),uHaze,smoothstep(.45,1.,dawn));
+ c=mix(uOpening<0.?mix(vec3(.056,.062,.06),uHaze,dawn):rim2,c,mask);
  if(uOpening>=0.){
    float radius=length(p/vec2(6.6,5.5));
    float sandFront=mix(.08,1.38,smoothstep(24.3,28.6,uOpening));
@@ -75,7 +87,10 @@ void main(){vec2 p=vPosition.xz;float mask=edge(p);if(mask<.002)discard;
      vec2 d=(p-graves[i])*vec2(1.25,1.9);
      pools=max(pools,exp(-dot(d,d))*.3*smoothstep(graveTimes[i],graveTimes[i]+2.,uOpening));
    }
-   c=mix(vec3(.043,.047,.046)*smoothstep(25.,29.7,uOpening),c,max(exposed,pools));
+   // Dawn: night blue → warm first light → the day's haze.
+   float d=smoothstep(24.,29.6,uOpening)*step(.5,uLook);
+   vec3 sky=mix(mix(vec3(.018,.024,.045),vec3(.42,.31,.24),smoothstep(0.,.55,d)),uHaze,smoothstep(.45,1.,d));
+   c=mix(sky,c,max(exposed,pools));
    // A faint warm pool where 멘붕 and 짱 sank, so the eye keeps the place.
    for(int i=0;i<2;i++){
      vec2 d=(p-graves[i])*vec2(1.5,2.3);

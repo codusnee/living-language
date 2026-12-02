@@ -101,3 +101,97 @@
 #asciiMirror{position:absolute;inset:0;width:100%;height:100%}
 #cameraPreview>span{z-index:1;color:#9a917c}
 @media(max-width:700px){#cameraPreview{width:192px;height:144px}}
+/* Exhibition idle mode: wind layer, a rising word's life line, a breathing invitation. */
+#windLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ghost-year{color:#cdbb98;font-size:12px;letter-spacing:.22em;transition:none}
+body.idle #guidance{visibility:visible;animation:idle-breathe 4.8s ease-in-out infinite}
+@keyframes idle-breathe{0%,100%{opacity:.35}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){body.idle #guidance{animation:none;opacity:.8}}
+#posterButton[hidden],#posterSeparator[hidden]{display:none}
+/* Look study: a quieter interface without template chrome (only with ?look=day / ?look=dusk). */
+body.quiet-ui header{display:none}
+body.quiet-ui .tools{background:none;border:0;backdrop-filter:none;padding:0;gap:30px}
+body.quiet-ui .tools svg,body.quiet-ui .tools kbd{display:none}
+body.quiet-ui .tools button{padding:6px 2px;min-height:36px;font-size:16px;letter-spacing:.04em;border-radius:0;background:none!important;border-bottom:1px solid transparent}
+body.quiet-ui .tools button[aria-pressed=true]{border-bottom-color:currentColor}
+body.quiet-ui #guidance{font-size:17px;letter-spacing:.02em}
+body.quiet-ui .bottom-line{justify-content:flex-start}
+body.quiet-ui .bottom-line>div{opacity:.0;transition:opacity .4s}
+body.quiet-ui footer:hover .bottom-line>div{opacity:1}
+body.quiet-ui #state{font-size:13px;letter-spacing:.02em}
+body.look-day{background:#DCD2BF}
+body.look-day .tools button{color:#7a705f}
+body.look-day .tools button:hover,body.look-day .tools button[aria-pressed=true]{color:#2a251e}
+body.look-day #guidance{color:#3d362c;text-shadow:none}
+body.look-day #state,body.look-day .bottom-line button,body.look-day .separator{color:#5d5547;text-shadow:none}
+body.look-day .unearthed-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
+body.look-dusk .tools button{color:#9d927c}
+body.look-dusk .tools button:hover,body.look-dusk .tools button[aria-pressed=true]{color:#f0e6d0}
+body.look-dusk #guidance{color:#e2d7bf}
+/* Daylight: handwriting comes back in ink, lifted by a pale edge instead of a dark shadow. */
+body.look-day #buriedWriting path{stroke:#33261a;filter:drop-shadow(0 1.5px 0 #fbf3e2)}
+body.look-day #inkTransfer path{stroke:#4a3826}
+body.look-day #openingYear{color:#a99c80}
+/* Poster preview */
+#posterPreview{background:transparent;border:0;padding:0;max-width:none;max-height:none;width:fit-content;height:fit-content;margin:auto;overflow:visible;color:#e6dcc6}
+#posterPreview::backdrop{background:rgba(8,8,7,.78);backdrop-filter:blur(6px)}
+.poster-preview{display:flex;gap:40px;align-items:center}
+#posterCanvas{height:min(82vh,780px);width:auto;aspect-ratio:4/5;box-shadow:0 30px 80px rgba(0,0,0,.45);display:block}
+#posterForm{width:280px;display:flex;flex-direction:column;gap:16px}
+#posterForm h2{margin:0;font-weight:500;font-size:22px;letter-spacing:.04em}
+#posterForm .poster-note{margin:0;font-size:13px;line-height:1.7;color:#a9a291}
+#posterForm label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#a9a291}
+#posterForm input{font:inherit;font-size:16px;color:#ece4d2;background:transparent;border:0;border-bottom:1px solid #5d574a;padding:6px 0;outline:none}
+#posterForm input:focus{border-bottom-color:#d9b77e}
+.poster-tone{display:flex;gap:18px}
+.poster-tone button,.poster-actions button{font:inherit;font-size:15px;background:none;border:0;color:#a9a291;padding:6px 0;cursor:pointer;border-bottom:1px solid transparent}
+.poster-tone button[aria-pressed=true]{color:#ece4d2;border-bottom-color:currentColor}
+.poster-actions{display:flex;gap:24px;margin-top:8px}
+.poster-actions #posterSave{color:#ece4d2;border-bottom-color:#d9b77e}
+.poster-keys{margin:0;font-size:12px;color:#6c675b}
+body.look-day #posterPreview{color:#2a241c}
+body.look-day #posterPreview::backdrop{background:rgba(232,224,208,.72)}
+body.look-day #posterCanvas{box-shadow:0 30px 70px rgba(70,52,28,.28)}
+body.look-day #posterForm .poster-note,body.look-day #posterForm label,body.look-day .poster-tone button,body.look-day .poster-actions button{color:#6b6252}
+body.look-day #posterForm input{color:#2a241c;border-bottom-color:#b5a88f}
+body.look-day #posterForm input:focus{border-bottom-color:#6b4f2c}
+body.look-day .poster-tone button[aria-pressed=true],body.look-day .poster-actions #posterSave{color:#2a241c}
+body.look-day .poster-actions #posterSave{border-bottom-color:#6b4f2c}
+body.look-day .poster-keys{color:#9a8f7b}
+@media(max-width:760px){.poster-preview{flex-direction:column;gap:18px}#posterCanvas{height:min(56vh,520px)}#posterForm{width:min(86vw,340px)}}
+/* Daylight panels: cream paper, ink text (the night versions above stay for ?look=night/dusk). */
+body.look-day #help{background:#f5efe4f2;border-color:#cdbfa4;box-shadow:0 14px 60px rgba(90,66,32,.18)}
+body.look-day #help h2{color:#2a241c}
+body.look-day #help p{color:#574f41}
+body.look-day #help .hint{color:#7d7462}
+body.look-day #closeHelp{color:#6b6252}
+body.look-day #cameraConsent{background:#f5efe4;color:#2f2920;border-color:#cdbfa4;box-shadow:0 20px 80px rgba(90,66,32,.25)}
+body.look-day #cameraConsent::backdrop{background:rgba(232,224,208,.6)}
+body.look-day #cameraConsent .camera-detail{color:#6b6252}
+body.look-day #cameraConsent button{color:#3b3328}
+body.look-day #capsuleLabel{text-shadow:0 1px 10px #f6efe2,0 0 2px #f6efe2;background:radial-gradient(ellipse 70% 60% at 35% 50%,#f4ede0e6 0%,#f4ede099 55%,#f4ede000 100%)}
+body.look-day #capsuleLabel h3{color:#2a241c}
+body.look-day #capsuleLabel .phase{color:#6b6252}
+body.look-day #capsuleLabel .meaning{color:#4d4538}
+body.look-day #capsuleLabel polyline{stroke:#6b4f2c}
+body.look-day #plantComposer{color:#2a241c}
+body.look-day #plantComposer::backdrop{background:radial-gradient(ellipse at 50% 45%,rgba(240,233,219,.82),rgba(226,216,198,.94))}
+body.look-day .plant-kicker{color:#7d7462}
+body.look-day #plantForm input{color:#2a241c;border-bottom-color:#a99d86}
+body.look-day #plantForm input:focus{border-bottom-color:#6b4f2c}
+body.look-day #plantForm input::placeholder{color:#a69c88}
+body.look-day .plant-note{color:#7d7462}
+body.look-day .plant-note.error{color:#9a4a22}
+body.look-day .plant-actions button{color:#6b6252}
+body.look-day .plant-actions button:hover{color:#2a241c}
+body.look-day .plant-clear{color:#7d7462}
+body.look-day #inkPrompt{background:#f5efe4f0;border-color:#cdbfa4;color:#3b3328}
+body.look-day #inkPrompt button{color:#2a241c}
+body.look-day #inkPrompt button:last-child{color:#7d7462}
+body.look-day #unearthedPrompt{color:#3b3328;text-shadow:0 1px 6px #f3ead8}
+body.look-day #unearthedPrompt button{border-bottom-color:#8a7a5c}
+body.look-day .ink-replay path,body.look-day #inkPreview path{stroke:#33261a}
+body.look-day #help dt{color:#2a241c}
+body.look-day #help dd{color:#5b5345}
+body.look-day #plantNext{color:#2a241c;border-bottom-color:#6b4f2c}
+body.look-day #cameraConsent select{background:#fbf7ef;color:#2a241c;border:1px solid #b9ab90}
