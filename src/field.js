@@ -1,20 +1,20 @@
 // Deterministic, fixed-step heightfield. No DOM/WebGL dependency.
 export const SIZE=14;
 export class SandField {
-  constructor(n=160){this.n=n;this.base=new Float32Array(n*n);this.height=new Float32Array(n*n);this.velocity=new Float32Array(n*n);this.next=new Float32Array(n*n);this.sculpt=new Float32Array(n*n);this.time=0;this.cut=new Float32Array(n*n);this.ridge=new Float32Array(n*n);this.textureData=new Float32Array(n*n*2);this.reset();}
+  constructor(n=160){this.n=n;this.base=new Float32Array(n*n);this.height=new Float32Array(n*n);this.velocity=new Float32Array(n*n);this.next=new Float32Array(n*n);this.sculpt=new Float32Array(n*n);this.time=0;this.cut=new Float32Array(n*n);this.ghost=new Float32Array(n*n);this.ridge=new Float32Array(n*n);this.textureData=new Float32Array(n*n*2);this.reset();}
   reset(){const n=this.n;for(let z=0;z<n;z++)for(let x=0;x<n;x++){
     const u=(x/(n-1)-.5)*SIZE,v=(z/(n-1)-.5)*SIZE;
     const envelope=Math.exp(-.014*(u*u+v*v));
     const dunes=.33*Math.sin(u*.61+v*.34)+.21*Math.sin(v*.83-u*.29)+.09*Math.cos(u*1.32+v*.72);
     const ripples=.035*Math.sin(u*13+v*3+2*Math.sin(v*.71)+dunes*7);
     this.base[z*n+x]=.1+(dunes+ripples)*envelope;
-  }this.height.set(this.base);this.velocity.fill(0);this.next.fill(0);this.sculpt.fill(0);this.clearEngraving();}
+  }this.height.set(this.base);this.velocity.fill(0);this.next.fill(0);this.sculpt.fill(0);this.ghost.fill(0);this.clearEngraving();}
   sample(x,z,heights=this.height,engraving=heights===this.height){
     const n=this.n;
     const u=Math.max(0,Math.min(n-1.001,(x/SIZE+.5)*(n-1)));
     const v=Math.max(0,Math.min(n-1.001,(z/SIZE+.5)*(n-1)));
     const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*n+i;
-    const read=index=>heights[index]+(engraving?this.ridge[index]*(1-this.cut[index])-.24*this.cut[index]:0);
+    const read=index=>heights[index]+(engraving?this.ghost[index]+this.ridge[index]*(1-this.cut[index])-.24*this.cut[index]:0);
     return (read(k)*(1-a)+read(k+1)*a)*(1-b)+(read(k+n)*(1-a)+read(k+n+1)*a)*b;
   }
   clearEngraving(){this.cut.fill(0);this.ridge.fill(0);}
@@ -40,9 +40,18 @@ export class SandField {
       this.ridge[k]=Math.max(this.ridge[k],edge*.14*clumps);
     }
   }
+  // Wind: sculpted sand and engraved strokes relax back toward the dunes over `seconds`.
+  // Returns how much engraving is left (0 = the wind has erased every stroke).
+  weather(seconds,strength=1){
+    if(!(seconds>0)||!(strength>0))return this.engravingLeft();
+    const sand=Math.exp(-seconds*strength/14),marks=Math.exp(-seconds*strength/9);
+    for(let i=0;i<this.sculpt.length;i++){this.sculpt[i]*=sand;this.cut[i]*=marks;this.ridge[i]*=marks;}
+    return this.engravingLeft();
+  }
+  engravingLeft(){let most=0;for(let i=0;i<this.cut.length;i++)if(this.cut[i]>most)most=this.cut[i];return most;}
   renderHeights(){
     for(let i=0;i<this.height.length;i++){
-      this.textureData[i*2]=this.height[i]+this.ridge[i]*(1-this.cut[i])-.24*this.cut[i];
+      this.textureData[i*2]=this.height[i]+this.ghost[i]+this.ridge[i]*(1-this.cut[i])-.24*this.cut[i];
       this.textureData[i*2+1]=this.cut[i];
     }
     return this.textureData;

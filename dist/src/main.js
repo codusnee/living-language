@@ -1,6 +1,8 @@
-import {UnearthedWord,SAND_TRAIL_LANDING} from './unearthed.js';
+import {UnearthedWord,SAND_TRAIL_LANDING,setUnearthedInk} from './unearthed.js';
 import {SandWriting,cleanHandwriting,paintWriting,writingAtCapsule} from './handwriting.js';
-import {CinematicOpening,openingShot,storyYear} from './opening.js';
+import {CinematicOpening,openingShot,storyYear,canvasMask,canvasStrokeMask} from './opening.js';
+import {idleSettings,IdleWatch,WindGrains,ghostCells,ghostEnvelope,pickApparition,lifeLine,GHOST_LENGTH} from './idle.js';
+import {drawPoster,downloadPoster,posterText} from './poster.js';
 import {HandCamera,preferredHandCamera,handWithTimeout} from './hand-camera.js';
 import {SandField,SIZE} from './field.js';
 import {view,perspective,ray} from './math.js';
@@ -9,6 +11,7 @@ import {TimeCapsule,capMul,MINI_HEIGHT} from './capsule.js';
 import {PlantStore,plantedAsWords,plantDate,validatePlant} from './planted.js';
 import {loadWords} from './words.js';
 import {AsciiMirror} from './ascii-mirror.js';
+import {SandSound,SOUND_KEY,deathsBetween} from './sound.js';
 const canvas=document.querySelector('#sand'),status=document.querySelector('#state');
 const fail=message=>{document.querySelector('#errorMessage').textContent=message;document.querySelector('#error').hidden=false;};
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
@@ -16,6 +19,10 @@ if(!gl){fail('WebGL 2를 사용할 수 없습니다. 브라우저의 하드웨�
 else{try{start();}catch(error){console.error(error);fail('그래픽 초기화에 실패했습니다. '+error.message);}}
 function start(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Look: daylight by default (the opening is night and dawn breaks into it); ?look=dusk or ?look=night.
+ const LOOKS={day:{id:1,haze:[.86,.82,.74],clear:[.86,.82,.74]},dusk:{id:2,haze:[.105,.092,.074],clear:[.105,.092,.074]},night:{id:0,haze:[.035,.039,.038],clear:[.043,.047,.046]}};
+ const LOOK=LOOKS[new URLSearchParams(location.search).get('look')]??LOOKS.day;
+ if(LOOK.id)document.body.classList.add('quiet-ui',LOOK.id===1?'look-day':'look-dusk');
  const mobile=matchMedia('(max-width:700px)').matches;
  const writing=new SandWriting();
  const discoveryPrompt=document.querySelector('#unearthedPrompt');
@@ -41,11 +48,20 @@ function start(){
  let mode='sweep',width=1,height=1,dpr=1,quality=mobile?1.25:1.7;
  let eye=[0,9,11.5],target=[0,0,0],fov=.74,aspect=1;
  let pointer={x:0,z:0,px:0,pz:0,down:false,inside:false,speed:0,lastMove:0,clientX:0,clientY:0,keyboard:false};
+ // Sound: synthesised live; starts on the first touch or key (browsers allow audio only after a gesture).
+ const sound=new SandSound(),soundButton=document.querySelector('#soundButton');
+ let soundOff=false;try{soundOff=localStorage.getItem(SOUND_KEY)==='off';}catch{}
+ const showSound=()=>{soundButton.textContent=soundOff?'소리 켜기':'소리 끄기';soundButton.setAttribute('aria-pressed',String(!soundOff));};
+ const setSound=off=>{soundOff=off;sound.setMuted(off);try{localStorage.setItem(SOUND_KEY,off?'off':'on');}catch{}showSound();};
+ sound.setMuted(soundOff);showSound();
+ for(const type of ['pointerdown','keydown','touchstart'])addEventListener(type,()=>sound.enable(),{capture:true,passive:true});
+ soundButton.onclick=()=>setSound(!soundOff);
+ let soundOpeningT=0;
  let pointerId=null,hidden=document.hidden,accumulator=0,last=performance.now(),elapsed=0,burstIndex=0,lastBurst=-10,frames=0,frameTime=0,statsTime=0,resetting=false;
  const bursts=new Float32Array(48),directions=new Float32Array(24);for(let i=0;i<12;i++)bursts[i*4+2]=-100;
  function program(vs,fs){const p=gl.createProgram();for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
  const surface=program(surfaceVertex,surfaceFragment),grain=program(grainVertex,grainFragment);
- const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening','uLook','uHaze'].map(k=>[k,gl.getUniformLocation(p,k)]));
  const su=locations(surface),gu=locations(grain);
  const opening=new CinematicOpening(gl,program,mobile);
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,n,0,gl.RG,gl.FLOAT,field.renderHeights());
@@ -60,9 +76,10 @@ function start(){
  // Stage 4.1: visitor capsules join the analysed words as newborn words.
  const plants=new PlantStore();let baseWords=[],wordsDirty=false;
  function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
+ opening.setDayLook(LOOK.id===1);setUnearthedInk(LOOK.id===1);
  loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);for(const {term,scene} of buriedWords)scene.setWord(words.find(word=>word.term===term));refreshWords();});
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
- function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=aspect<.8?[0,12.8,15.5]:[0,9,11.5];}
+ function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=(aspect<.8?[0,12.8,15.5]:[0,9,11.5]).map(v=>v*(LOOK.id?.76:1));}
  addEventListener('resize',resize);resize();
  function world(clientX,clientY){const rect=canvas.getBoundingClientRect();const r=ray((clientX-rect.left)/width*2-1,1-(clientY-rect.top)/height*2,eye,target,fov,aspect);let t=-eye[1]/r[1];for(let i=0;i<5;i++)t=(field.sample(eye[0]+r[0]*t,eye[2]+r[2]*t)-eye[1])/r[1];return {x:eye[0]+r[0]*t,z:eye[2]+r[2]*t};}
  function updatePointer(e){if(opening.active)return;if(handCamera?.state==='running'||handCamera?.state==='starting')return;pointer.keyboard=false;const p=world(e.clientX,e.clientY),now=performance.now();const delta=(now-pointer.lastMove)/1000;pointer.speed=delta>0&&delta<.15?Math.min(20,Math.hypot(p.x-pointer.x,p.z-pointer.z)/delta):0;pointer.x=p.x;pointer.z=p.z;pointer.inside=Math.hypot(p.x/6.4,p.z/5.3)<.97;pointer.lastMove=now;pointer.clientX=e.clientX;pointer.clientY=e.clientY;}
@@ -82,7 +99,7 @@ function start(){
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
  function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'모래 위의 희미한 자리를 여러 번 쓸어보세요':'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;resetDiscoveries();clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;resetDiscoveries();clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
  document.querySelector('#reset').onclick=reset;
  document.querySelector('#unearthedWrite').onclick=()=>{
    release();
@@ -92,7 +109,8 @@ function start(){
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
  document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
- addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open)return;
+ addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open||document.querySelector('#posterPreview').open)return;
+   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){setSound(!soundOff);return;}
    if(opening.active){
      if(e.key==='Escape'){e.preventDefault();finishOpening();}
      else if(e.key.toLowerCase()==='r'&&!e.repeat){e.preventDefault();playOpening();}
@@ -332,7 +350,7 @@ function start(){
    sweepProgress.set(nearest.id,progress);
    if(progress>=.72){
      sweepProgress.delete(nearest.id);
-     writingReplay={record:nearest,paint:null};
+     writingReplay={record:nearest,paint:null};sound.replay();
    }
  }
 
@@ -401,7 +419,7 @@ function start(){
    if(Math.hypot(x-BIG_CAPSULE[0],z-BIG_CAPSULE[1])<1.1){status.textContent='큰 캡슐과 조금 떨어진 자리를 골라주세요';return;}
    if(plants.items.some(r=>Math.hypot(r.x-x,r.z-z)<.42)){status.textContent='이미 다른 캡슐이 묻힌 자리예요';return;}
    const res=plants.add({...plant.draft,x,z});if(!res.ok){status.textContent=res.error;return;}
-   plant={state:'animating',record:res.record,saved:res.saved,x:res.record.x,z:res.record.z,t:0,ground:field.sample(x,z),bottom:buriedY(x,z),lastBurst:0};
+   sound.bury();plant={state:'animating',record:res.record,saved:res.saved,x:res.record.x,z:res.record.z,t:0,ground:field.sample(x,z),bottom:buriedY(x,z),lastBurst:0};
    if(res.record.handwriting?.length){
      transfer=paintWriting(inkTransfer,res.record.handwriting,{width,height,project:([px,pz])=>capProjectScreen([px,field.sample(px,pz)+.025,pz])});
      if(transfer)inkTransfer.toggleAttribute('hidden',false);
@@ -427,7 +445,7 @@ function start(){
    const seal=Math.sin(Math.PI*Math.max(0,Math.min(1,(t-2.5)/1)));
    if(t>3.2&&t<5.6){field.brush(x,z,'gather',0,1/60*Math.min(1,dt*60));
      if(!reduced&&elapsed-plant.lastBurst>.16){const i=burstIndex++%12;bursts.set([x,z,elapsed,.35+.25*(1-sink)],i*4);const a=Math.random()*6.28;directions.set([Math.cos(a),Math.sin(a)],i*2);plant.lastBurst=elapsed;}}
-   if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();
+   if(t>=6.4){const r=plant.record,saved=plant.saved;plant={state:'idle'};refreshWords();showPoster(r);
      endPlantMode(saved?`「${r.term}」을 모래에 묻었습니다 · ${r.handwriting?.length?'묻은 자리를 다시 쓸어보세요':'캡슐 보기에서 별자리로 만날 수 있어요'}`:`「${r.term}」을 묻었지만 이 브라우저에 저장되지 않아 새로고침하면 사라집니다`);return null;}
    const env=plantEase(t/1.6)*(1-plantEase((t-5.0)/1.4));
    return {mini:{x,y,z,open:1-plantEase((t-2.0)/1.0),seal,glow:.35+.9*fall*(1-sink*.8),twist:-.5*plantEase((t-2.0)/1.0)},
@@ -506,6 +524,7 @@ function start(){
    if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
  }
  function playOpening(){
+   soundOpeningT=0;
    opening.setVisitors(plants.items);
    try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
    if(!help.hidden)toggleHelp(false);
@@ -532,16 +551,24 @@ function start(){
  }
  function drawOpening(){
    const t=opening.elapsed;
+   const deaths=opening.story?.deaths;
+   if(t>soundOpeningT){const n=Math.min(3,deathsBetween(deaths,soundOpeningT,t));for(let i=0;i<n;i++)sound.crumble();}
+   soundOpeningT=t;sound.update({opening:t,deaths});
    const shot=openingShot(t,aspect,eye,target,fov);
    const v=view(shot.eye,shot.target),projection=perspective(shot.fov,aspect,.1,100);
+   // Night inside the hourglass; dawn breaks into the chosen look over the last six seconds.
+   const sky=[.018,.024,.045],day=Math.max(0,Math.min(1,(t-24)/5.6)),dawnK=day*day*(3-2*day);
    const fill=t<25?0:Math.min(1,(t-25)/4.7);
-   gl.clearColor(.043*fill,.047*fill,.046*fill,1);
+   const amber=[.42,.31,.24],k1=Math.min(1,dawnK/.55),k2=Math.max(0,(dawnK-.45)/.55);
+   if(LOOK.id)gl.clearColor(...sky.map((c,i)=>{const warm=c+(amber[i]-c)*k1*k1*(3-2*k1);return warm+(LOOK.clear[i]-warm)*k2*k2*(3-2*k2);}),1);
+   else gl.clearColor(.043*fill,.047*fill,.046*fill,1);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.activeTexture(gl.TEXTURE0);
    gl.bindTexture(gl.TEXTURE_2D,texture);
    if(t>=12.1){
      uniforms(surface,su,v,projection);
      gl.uniform1f(su.uOpening,t);
+     gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);
      gl.uniform3fv(su.uEye,shot.eye);
      gl.uniform1f(su.uActive,0);
      gl.uniform4f(su.uCapsule,0,0,1,0);
@@ -560,6 +587,7 @@ function start(){
  function frame(now){requestAnimationFrame(frame);if(hidden)return;
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
+     idle.touch(performance.now());
      if(!opening.advance(wallDelta)){drawOpening();return;}
      finishOpening();
    }
@@ -569,6 +597,8 @@ function start(){
    if(now-pointer.lastMove>80)pointer.speed*=.85;
    // Clamp catch-up to prevent a long pause from destabilizing the solver.
    let count=0;while(accumulator>=1/60&&count++<3){applyBrush(1/60);field.step();accumulator-=1/60;}
+   updateIdle(now,Math.min(wallDelta,.25));
+   sound.update({opening:null,sweep:pointer.down&&pointer.inside&&plant.state==='idle'&&!capsule.engaged?pointer.speed:0,drawing:mode==='draw',wind:windPower});
    if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}
    if(!reduced&&!pointer.down){eye[0]=Math.sin(elapsed*.055)*.10;}
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,n,n,gl.RG,gl.FLOAT,field.renderHeights());
@@ -576,16 +606,17 @@ function start(){
    for(let i=0;i<2;i++)parallax[i]+=(parallaxTarget[i]-parallax[i])*Math.min(1,dt*1.2);
    const cam=capsule.camera(eye,target,parallax),shadow=capsule.shadowUniforms();
    if(planting){const f=planting.focus,k=planting.env;cam.eye=cam.eye.map((v,i)=>v+([f[0]-.35,f[1]+1.75,f[2]+2.9][i]-v)*.82*k);cam.target=cam.target.map((v,i)=>v+([f[0],f[1]+.3,f[2]][i]-v)*k);}
-   gl.clearColor(.043,.047,.046,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
-   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+   gl.clearColor(...LOOK.clear,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
+   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
    capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
    drawGrains(v,projection,-1);
    capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
-   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!resetting;
+   drawWind(Math.min(wallDelta,.25),now);
+   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!posterDialogOpen()&&!resetting;
    renderWritingReplay(now,discoverable&&mode!=='draw');
    const trailInFlight=!nextFindReady();
    for(const {scene} of buriedWords){
-     const previous=scene.state;
+     const previous=scene.state,before=scene.elapsed;
      scene.render(wallDelta,discoverable&&(scene!==nextFind||nextFindReady()),width,height,dpr,capProjectScreen,
        (x,z)=>field.sample(x,z),scene===firstFind?nextFind:null);
      if(scene===firstFind&&trailInFlight&&nextFindReady()&&nextFind.word){
@@ -593,12 +624,151 @@ function start(){
        document.querySelector('#guidance').textContent='모래알이 내려앉은 곳을 쓸어보세요';
      }
      if(previous==='playing'&&scene.state==='finished')setMode(mode);
+     if(previous==='buried'&&scene.state==='playing')sound.reveal();
+     if(scene.state==='playing'&&before<4.65&&scene.elapsed>=4.65){if(scene.word?.phase==='settled')sound.settle();else sound.scatter();}
    }
    discoveryPrompt.hidden=!discoverable||mode==='draw'
      ||buriedWords.some(({scene})=>scene.state==='playing')
      ||nextFind.state!=='finished'&&(nextFind.word||firstFind.state!=='finished');
    frames++;frameTime+=dt;if(now-statsTime>2500){const fps=frames/frameTime;diagnostics.fps=Math.round(fps);diagnostics.quality=quality;if(fps<35&&quality>1&&elapsed>5){quality=Math.max(1,quality-.25);resize();}frames=0;frameTime=0;statsTime=now;}
  }
+
+ // ── 전시 대기 모드 ─────────────────────────────────────────────
+ // No input for a while: wind wears the sand and handwriting smooth, grains blow across,
+ // and words from the data rise out of the sand and crumble. After a long silence the sand
+ // is reset and the opening plays again for the next visitor (with the words left so far).
+ const idleConfig=idleSettings(location.search),idle=new IdleWatch(idleConfig);
+ const windLayer=document.querySelector('#windLayer'),windContext=windLayer.getContext('2d'),ghostYear=document.querySelector('#ghostYear');
+ const windGrains=new WindGrains(mobile?80:120);
+ let idleState='awake',windPower=0,windDrawn=false,ghost=null,ghostRecent=[],nextGhostAt=0,seenMove=0,exhibitResetting=false;
+ const wakeUp=()=>idle.touch(performance.now());
+ for(const type of ['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(type,wakeUp,{capture:true,passive:true});
+ function clearGhost(){
+   if(ghost)for(const c of ghost.cells)field.ghost[c.k]=0;
+   ghost=null;ghostYear.hidden=true;
+ }
+ function spawnGhost(now){
+   const avoid=[[BIG_CAPSULE[0],BIG_CAPSULE[1],1.7],...plants.items.map(r=>[r.x,r.z,1.1]),...buriedWords.map(({scene})=>[scene.x,scene.z,2.1])];
+   const pick=pickApparition(baseWords,Math.random,avoid,ghostRecent);
+   if(!pick)return;
+   ghost={...pick,cells:ghostCells(pick.word.term,canvasMask,pick.x,pick.z,n),t:0};
+   ghostRecent=[...ghostRecent,pick.word.term].slice(-8);
+   ghostYear.textContent=lifeLine(pick.word);
+ }
+ function updateGhost(dt,awake){
+   if(!ghost)return;
+   // Waking up hurries the word back into the sand.
+   ghost.t+=dt*(awake?3:1);
+   if(ghost.t>=GHOST_LENGTH){clearGhost();return;}
+   for(const c of ghost.cells)field.ghost[c.k]=c.v*.15*ghostEnvelope(ghost.t,c.jitter);
+   const at=capProjectScreen([ghost.x,field.sample(ghost.x,ghost.z+.95)+.05,ghost.z+.95]);
+   const alpha=ghostEnvelope(ghost.t,.15);
+   ghostYear.hidden=!at||alpha<.02;
+   if(at){ghostYear.style.left=`${at[0]}px`;ghostYear.style.top=`${at[1]}px`;ghostYear.style.opacity=(alpha*.85).toFixed(3);}
+ }
+ function updateIdle(frameNow,dt){
+   if(!idleConfig.enabled)return;
+   // One clock for every idle decision: input handlers stamp performance.now() too.
+   const now=performance.now();
+   if(pointer.lastMove>seenMove){seenMove=pointer.lastMove;idle.touch(now);}
+   const busy=plant.state==='animating'||buriedWords.some(({scene})=>scene.state==='playing')||pointer.down||resetting||exhibitResetting||posterDialogOpen();
+   if(busy)idle.touch(now);
+   const phase=idle.phase(now),target=phase==='awake'?0:idle.windStrength(now);
+   windPower+=(target-windPower)*Math.min(1,dt*(target>windPower?.9:3.5));
+   if(phase!=='awake'&&idleState==='awake'){
+     idleState='wind';nextGhostAt=now+3500;
+     document.body.classList.add('idle');
+     document.querySelector('#guidance').textContent='손을 뻗어 모래를 쓸어보세요';
+   }else if(phase==='awake'&&idleState!=='awake'){
+     idleState='awake';document.body.classList.remove('idle');setMode(mode);
+   }
+   if(windPower>.01){
+     const left=field.weather(dt,windPower);
+     // An unfinished handwriting the wind has erased is let go.
+     if(left<.03&&writing.strokes.length&&plant.state==='idle'&&!composer.open)writing.clear();
+   }
+   if(phase!=='awake'&&!ghost&&now>=nextGhostAt){spawnGhost(now);nextGhostAt=now+(GHOST_LENGTH+idleConfig.every-GHOST_LENGTH*.5)*1000;}
+   updateGhost(dt,phase==='awake');
+   if(phase==='reset'&&!exhibitResetting)exhibitReset();
+ }
+ function exhibitReset(){
+   exhibitResetting=true;
+   if(composer.open)composer.close();
+   if(posterDialog.open)posterDialog.close();
+   if(!help.hidden)toggleHelp(false);
+   if(plant.state==='placing')cancelPlacing();
+   if(capsule.engaged)capsule.close();
+   const settle=()=>{
+     if(capsule.engaged){setTimeout(settle,300);return;}
+     clearGhost();reset();
+     setTimeout(()=>{exhibitResetting=false;document.body.classList.remove('idle');idleState='awake';windPower=0;playOpening();idle.touch(performance.now());},700);
+   };
+   settle();
+ }
+ function drawWind(dt,now){
+   const show=windPower>.01&&!reduced;
+   if(!show){if(windDrawn){windContext.clearRect(0,0,windLayer.width,windLayer.height);windDrawn=false;}return;}
+   if(windLayer.width!==Math.round(width*dpr)||windLayer.height!==Math.round(height*dpr)){windLayer.width=Math.round(width*dpr);windLayer.height=Math.round(height*dpr);}
+   windGrains.step(dt,windPower,now/1000);
+   const ctx=windContext;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.lineCap='round';
+   for(const g of windGrains.grains){
+     if(g.px===undefined)continue;
+     const a=capProjectScreen([g.px,field.sample(g.px,g.pz)+g.py,g.pz]),b=capProjectScreen([g.x,field.sample(g.x,g.z)+g.y,g.z]);
+     if(!a||!b)continue;
+     // Grains live over the sand: fade out toward the rim of the lit ellipse.
+     const edge=Math.min(1,(1.02-Math.hypot(g.x/6.4,g.z/5.3))/.3);
+     const alpha=windPower*g.life*Math.max(0,edge)*(.2+.28*Math.min(1,g.y*4));
+     if(alpha<.01)continue;
+     ctx.strokeStyle=LOOK.id===1?`rgba(96,74,46,${(alpha*.9).toFixed(3)})`:`rgba(232,208,164,${alpha.toFixed(3)})`;ctx.lineWidth=.8+g.y*1.6;
+     ctx.beginPath();ctx.moveTo(a[0]-(b[0]-a[0])*2,a[1]-(b[1]-a[1])*2);ctx.lineTo(b[0],b[1]);ctx.stroke();
+   }
+   windDrawn=true;
+ }
+
+ // ── 나의 말 포스터 ────────────────────────────────────────────
+ const posterDialogOpen=()=>document.querySelector('#posterPreview').open;
+ const posterButton=document.querySelector('#posterButton'),posterSeparator=document.querySelector('#posterSeparator');
+ let posterRecord=null;
+ function showPoster(record){
+   posterRecord=record??null;
+   posterButton.hidden=!posterRecord;posterSeparator.hidden=!posterRecord;
+ }
+ // Preview first: the visitor sees the print, can rename it, pick night or day, then save.
+ const posterDialog=document.querySelector('#posterPreview'),posterCanvas=document.querySelector('#posterCanvas');
+ const posterTerm=document.querySelector('#posterTerm'),posterMemory=document.querySelector('#posterMemory');
+ const posterTones=[...document.querySelectorAll('.poster-tone button')];
+ let posterTone='night',posterFrame=0;
+ const posterIndex=()=>Math.max(1,plants.items.findIndex(r=>r.id===posterRecord?.id)+1);
+ const posterEdits=()=>({term:posterTerm.value,memory:posterMemory.value});
+ function renderPoster(){
+   posterFrame=0;
+   if(!posterRecord)return;
+   drawPoster(posterCanvas,posterRecord,{index:posterIndex(),words:baseWords,mask:canvasMask,strokeMask:canvasStrokeMask,tone:posterTone,edits:posterEdits()});
+ }
+ const queuePoster=()=>{if(!posterFrame)posterFrame=requestAnimationFrame(renderPoster);};
+ function setPosterTone(tone){posterTone=tone;for(const b of posterTones)b.setAttribute('aria-pressed',String(b.dataset.tone===tone));queuePoster();}
+ posterButton.onclick=()=>{
+   if(!posterRecord)return;
+   posterTerm.value=posterRecord.term&&posterRecord.term!=='손글씨'?posterRecord.term:'';
+   posterMemory.value=posterRecord.memory??'';
+   setPosterTone(LOOK.id===1?'day':'night');
+   renderPoster();
+   posterDialog.showModal();
+   posterTerm.focus();
+ };
+ posterTerm.addEventListener('input',queuePoster);
+ posterMemory.addEventListener('input',queuePoster);
+ for(const b of posterTones)b.onclick=()=>setPosterTone(b.dataset.tone);
+ document.querySelector('#posterClose').onclick=()=>posterDialog.close();
+ document.querySelector('#posterForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(!posterRecord)return;
+   if(posterFrame){cancelAnimationFrame(posterFrame);renderPoster();}
+   const edited={...posterRecord,term:posterTerm.value.trim()||'손글씨',memory:posterMemory.value};
+   const file=await downloadPoster(posterCanvas,posterText(edited,posterIndex()).file);
+   status.textContent=file?`나의 말 포스터를 저장했어요 · ${file}`:'포스터를 만들지 못했어요';
+   posterDialog.close();
+ });
  addEventListener('resize',clearWritingReplay);
  restoreBurialMounds();
  playOpening();
