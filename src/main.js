@@ -12,6 +12,7 @@ import {PlantStore,plantedAsWords,plantDate,validatePlant} from './planted.js';
 import {loadWords} from './words.js';
 import {AsciiMirror} from './ascii-mirror.js';
 import {SandSound,SOUND_KEY,deathsBetween} from './sound.js';
+import {SandKids} from './kids.js';
 const canvas=document.querySelector('#sand'),status=document.querySelector('#state');
 const fail=message=>{document.querySelector('#errorMessage').textContent=message;document.querySelector('#error').hidden=false;};
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
@@ -64,6 +65,8 @@ function start(){
  const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening','uLook','uHaze'].map(k=>[k,gl.getUniformLocation(p,k)]));
  const su=locations(surface),gu=locations(grain);
  const opening=new CinematicOpening(gl,program,mobile);
+ // 모래 아이들: they rise out of the sand when the opening lands and live on the field from then on.
+ const kids=new SandKids(gl,program,{mobile});
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,n,0,gl.RG,gl.FLOAT,field.renderHeights());
  function attribute(p,data,size){const vao=gl.createVertexArray();gl.bindVertexArray(vao);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,0,0);return vao;}
  const vertices=new Float32Array(n*n*2);let k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){vertices[k++]=(i/(n-1)-.5)*SIZE;vertices[k++]=(j/(n-1)-.5)*SIZE;}
@@ -76,7 +79,7 @@ function start(){
  // Stage 4.1: visitor capsules join the analysed words as newborn words.
  const plants=new PlantStore();let baseWords=[],wordsDirty=false;
  function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
- opening.setDayLook(LOOK.id===1);setUnearthedInk(LOOK.id===1);
+ opening.setDayLook(LOOK.id===1);opening.setSky(LOOK.clear);setUnearthedInk(LOOK.id===1);
  loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);for(const {term,scene} of buriedWords)scene.setWord(words.find(word=>word.term===term));refreshWords();});
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
  function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=(aspect<.8?[0,12.8,15.5]:[0,9,11.5]).map(v=>v*(LOOK.id?.76:1));}
@@ -510,12 +513,13 @@ function start(){
  const openingYear=document.querySelector('#openingYear');
  // The year runs with the data (1990→2026).
  function storyText(t){
-   const yearAlpha=Math.min(1,Math.max(0,(t-8.6)/.8))*(1-Math.min(1,Math.max(0,(t-21.2)/1.2)));
+   const yearAlpha=Math.min(1,Math.max(0,(t-8.2)/.8))*(1-Math.min(1,Math.max(0,(t-21.3)/1.1)));
    openingYear.hidden=yearAlpha<=0;
    if(yearAlpha>0){const y=String(storyYear(t));if(openingYear.textContent!==y)openingYear.textContent=y;openingYear.style.opacity=yearAlpha.toFixed(3);}
  }
  function finishOpening(){
    opening.stop();
+   kids.emerge();
    openingYear.hidden=true;
    document.body.classList.remove('opening-active');
    document.body.classList.add('opening-landed');
@@ -525,6 +529,7 @@ function start(){
  }
  function playOpening(){
    soundOpeningT=0;
+   kids.hide();
    opening.setVisitors(plants.items);
    try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
    if(!help.hidden)toggleHelp(false);
@@ -556,13 +561,9 @@ function start(){
    soundOpeningT=t;sound.update({opening:t,deaths});
    const shot=openingShot(t,aspect,eye,target,fov);
    const v=view(shot.eye,shot.target),projection=perspective(shot.fov,aspect,.1,100);
-   // Night inside the hourglass; dawn breaks into the chosen look over the last six seconds.
-   const sky=[.018,.024,.045],day=Math.max(0,Math.min(1,(t-24)/5.6)),dawnK=day*day*(3-2*day);
-   const fill=t<25?0:Math.min(1,(t-25)/4.7);
-   const amber=[.42,.31,.24],k1=Math.min(1,dawnK/.55),k2=Math.max(0,(dawnK-.45)/.55);
-   if(LOOK.id)gl.clearColor(...sky.map((c,i)=>{const warm=c+(amber[i]-c)*k1*k1*(3-2*k1);return warm+(LOOK.clear[i]-warm)*k2*k2*(3-2*k2);}),1);
-   else gl.clearColor(.043*fill,.047*fill,.046*fill,1);
-   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   // The opening paints the night sky into its own frame; the sand is drawn into it, then light,
+   // bloom and the dawn grade go onto the screen. The last frame is exactly the live view.
+   opening.begin(canvas.width,canvas.height);
    gl.activeTexture(gl.TEXTURE0);
    gl.bindTexture(gl.TEXTURE_2D,texture);
    if(t>=12.1){
@@ -577,13 +578,13 @@ function start(){
      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
      if(t>=24.2)drawGrains(v,projection,t);
    }
-   opening.draw(v,projection,n,dpr,canvas.height);
+   opening.draw(shot,v,projection,n,canvas.height);
    storyText(t);
  }
  canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
  addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
  document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
- const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},plants,get discovery(){return buriedWords[0].scene.state},get discoveries(){return Object.fromEntries(buriedWords.map(({term,scene})=>[term,scene.state]))},get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
+ const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},get kids(){return kids.world.kids.map(k=>({x:+k.x.toFixed(2),z:+k.z.toFixed(2),state:k.state,rise:+k.rise.toFixed(2)}))},plants,get discovery(){return buriedWords[0].scene.state},get discoveries(){return Object.fromEntries(buriedWords.map(({term,scene})=>[term,scene.state]))},get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
  function frame(now){requestAnimationFrame(frame);if(hidden)return;
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
@@ -610,6 +611,9 @@ function start(){
    uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
    capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
    drawGrains(v,projection,-1);
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+   kids.step(dt,{pointer:{...pointer,still:!pointer.down&&now-pointer.lastMove>600},quiet:mode==='draw'||composer.open||plant.state!=='idle'||capsule.engaged});
+   kids.draw(v,projection,n,canvas.height,fov);
    capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
    drawWind(Math.min(wallDelta,.25),now);
    const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!posterDialogOpen()&&!resetting;

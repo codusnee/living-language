@@ -4,7 +4,7 @@ import re
 root = Path(__file__).resolve().parent
 dist = root / 'dist'
 js = []
-for name in ('field.js', 'math.js', 'shaders.js', 'hand-input.js', 'hand-camera.js', 'words.js', 'handwriting.js', 'planted.js', 'capsule.js', 'opening.js', 'unearthed.js', 'ascii-mirror.js', 'idle.js', 'poster.js', 'sound.js', 'main.js'):
+for name in ('field.js', 'math.js', 'shaders.js', 'hand-input.js', 'hand-camera.js', 'words.js', 'handwriting.js', 'planted.js', 'capsule.js', 'opening.js', 'kids.js', 'unearthed.js', 'ascii-mirror.js', 'idle.js', 'poster.js', 'sound.js', 'main.js'):
     source = (dist / 'src' / name).read_text()
     source = re.sub(r'^import .*?;\n', '', source, flags=re.M)
     source = re.sub(r'\bexport (?=(const|class|function|async)\b)', '', source)

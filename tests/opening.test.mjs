@@ -1,22 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CinematicOpening,OPENING_LENGTH,openingStory,openingShot,storyYear,yearTime,hourglassCells,hourglassWall,BURIAL,RAMP,STORY,HOURGLASS,VISITOR_LIMIT} from '../dist/src/opening.js';
+import {CinematicOpening,OPENING_LENGTH,openingStory,openingShot,storyYear,yearTime,hourglassRadius,growRoots,BURIAL,STORY,HOURGLASS,VISITOR_LIMIT,KIND,landingDelay,ROOT_SPEED} from '../dist/src/opening.js';
 
-// Node has no canvas: a solid block stands in for the rasterised glyphs.
-const boxMask = (text, rows) => {
-  const cols = [...text].length * rows;
-  return { cols, rows, cov: new Float32Array(cols * rows).fill(1) };
-};
 const word = (term, born, peakYear, deathYear, phase, deathPredicted = false) => ({ term, born, peakYear, deathYear, phase, deathPredicted });
 const WORDS = [
   word('멘붕', 2011, 2012, 2021, 'faded'),
   word('짱', 2000, 2014, null, 'settled'),
   word('엽기', 1999, 2001, 2018, 'faded'),
   word('갓생', 2021, 2023, 2035, 'declining', true),
+  word('캡숑', 1997, 2005, 2010, 'faded'),
 ];
-const STRIDE = 24;
-const rowsOf = story => Array.from({ length: story.count }, (_, i) => story.data.subarray(i * STRIDE, (i + 1) * STRIDE));
-const glyphRows = (story, term) => rowsOf(story).filter(r => r[7] !== 1 && r[7] !== 2 && story.glyphs[r[12]] && [...term].includes(story.glyphs[r[12]]));
+const find = (story, term) => story.entries.find(e => e.term === term);
 
 test('years map onto the story clock in order and back again', () => {
   assert.equal(yearTime(STORY.start), STORY.from);
@@ -26,115 +20,93 @@ test('years map onto the story clock in order and back again', () => {
   assert.equal(storyYear(yearTime(2011)), 2011);
 });
 
-test('the grain comes first, the glass is drawn before any word, and words live inside the upper bulb', () => {
-  const story = openingStory(WORDS, boxMask);
-  const rows = rowsOf(story);
-  assert.equal(rows[0][7], 2);
-  assert.deepEqual([rows[0][0], rows[0][1]], [0, Math.fround(HOURGLASS.neck)]);
-  assert.deepEqual(story.glyphs.slice(0, RAMP.length), RAMP);
-  const glass = rows.filter(r => r[7] === 1);
-  assert.ok(glass.length > 300);
-  for (const ch of ['\\', '/', '|', ')', '(']) assert.ok(glass.some(r => story.glyphs[r[12]] === ch), ch);
-  assert.ok(Math.max(...glass.map(r => r[4])) < STORY.from, 'glass is complete before the first word');
-  assert.ok(Math.min(...glass.map(r => r[6])) >= HOURGLASS.dawn - 1.2, 'glass holds until dawn');
-  const words = rows.filter(r => r[7] !== 1 && r[7] !== 2);
-  assert.ok(Math.min(...words.map(r => r[4])) >= STORY.from);
-  for (const r of words) {
-    assert.ok(r[4] < r[5] && r[5] < r[6] + .4, 'birth < peak < erosion');
-    const s = (r[1] - HOURGLASS.neck) / HOURGLASS.upper;
-    assert.ok(s > 0 && s < 1 && Math.abs(r[0]) < hourglassWall(s), 'inside the upper bulb');
-    assert.ok(r[16] > .5 && r[16] < 3, 'slides down the glass to the neck');
+test('the glass is an hourglass: a narrow neck, wider below than above', () => {
+  assert.ok(hourglassRadius(0) < .1);
+  assert.ok(hourglassRadius(-HOURGLASS.half) > hourglassRadius(HOURGLASS.half));
+  for (let y = .2; y < 3; y += .4) assert.ok(hourglassRadius(y + .2) > hourglassRadius(y));
+});
+
+test('words are born in the upper bulb and die in their own years; only the dead fall', () => {
+  const story = openingStory(WORDS);
+  for (const e of story.entries) {
+    assert.ok(e.tb >= STORY.from && e.tb < e.tp, e.term);
+    assert.ok(e.y > .5 && e.y < HOURGLASS.half, 'inside the upper bulb');
   }
-  const erosion = term => Math.min(...glyphRows(story, term).map(r => r[6]));
-  // Real death years order the erosion; predicted deaths go after 2026; settled 짱 goes last.
-  assert.ok(erosion('엽기') < erosion('멘붕'));
-  assert.ok(erosion('멘붕') < STORY.to && erosion('갓생') > STORY.to - .4);
-  assert.ok(erosion('짱') > erosion('갓생'));
+  assert.ok(find(story, '캡숑').td < find(story, '엽기').td && find(story, '엽기').td < find(story, '멘붕').td);
+  assert.ok(find(story, '멘붕').td > find(story, '멘붕').tp);
+  assert.equal(find(story, '갓생').td, 99, 'a death still to come does not fall');
+  assert.equal(find(story, '갓생').land, null);
+  assert.equal(find(story, '캡숑').kind, KIND.faded);
+  assert.equal(find(story, '짱').kind, KIND.settled);
+  assert.deepEqual(story.deaths, story.entries.filter(e => e.td < 99).map(e => e.td).sort((a, b) => a - b));
 });
 
-test('the glass is an hourglass: narrow at the neck, wide below over the field', () => {
-  assert.ok(hourglassWall(0) < .1 && hourglassWall(0, true) < .1);
-  assert.ok(hourglassWall(1, true) > hourglassWall(1));
-  for (let s = .1; s < .95; s += .1) assert.ok(hourglassWall(s + .05) > hourglassWall(s));
-  const cells = hourglassCells();
-  assert.ok(cells.every(c => c.y > .2), 'the glass meets the ground, never below it');
-  assert.ok(cells.some(c => c.y > HOURGLASS.neck + HOURGLASS.upper * .9) && cells.some(c => c.y < 1));
+test('멘붕 and 짱 fall to where the visitor digs them up; the others land on the dune under the neck', () => {
+  const story = openingStory(WORDS);
+  for (const [term, spot] of Object.entries(BURIAL)) assert.deepEqual(find(story, term).land, spot);
+  assert.ok(find(story, '짱').td > STORY.to, '짱 goes down after 2026, when the glass breaks');
+  for (const e of story.entries) if (e.land && !BURIAL[e.term]) assert.ok(Math.hypot(...e.land) < 1, e.term);
+  for (const e of story.entries) if (e.land) assert.equal(e.tl, e.td + landingDelay);
+  assert.ok(Math.max(...story.entries.filter(e => e.land).map(e => e.tl)) < OPENING_LENGTH - 2, 'everything lands before the end');
 });
 
-test('멘붕 and 짱 grains come to rest where the visitor digs them up; the rest stay on the sand', () => {
-  const story = openingStory(WORDS, boxMask);
-  for (const [term, [x, z]] of Object.entries(BURIAL)) {
-    const rows = glyphRows(story, term);
-    assert.ok(rows.length > 0);
-    for (const r of rows) {
-      assert.equal(r[7], 3);
-      assert.ok(Math.hypot((r[8] - x) / 1.25, (r[9] - z) / .7) <= .43);
-    }
-  }
-  for (const r of rowsOf(story)) if (r[7] !== 3) assert.ok(Math.hypot(r[8] / 5.7, r[9] / 4.45) <= 1.0001);
-});
-
-test('words buried by earlier visitors return last, in their own hand, and rest where they were buried', () => {
-  const strokeMask = (strokes, rows) => ({ cols: rows, rows, cov: new Float32Array(rows * rows).fill(1) });
+test('words buried by earlier visitors return as the newest words and go home to their own spots', () => {
   const visitors = Array.from({ length: 9 }, (_, i) => ({ id: 'v' + i, term: i % 2 ? '손글씨' : '안녕' + i, x: -4 + i, z: 1.8, createdAt: '2026-11-29T00:00:00Z',
     handwriting: i === 8 ? undefined : [[[0, 0], [.5, .5]], [[.5, 0]]] }));
-  const story = openingStory(WORDS, boxMask, { visitors, strokeMask });
-  const rows = rowsOf(story), mine = rows.filter(r => r[7] === 5);
-  const nearest = r => visitors.reduce((best, v, i) => Math.hypot(v.x - r[8], v.z - r[9]) < Math.hypot(visitors[best].x - r[8], visitors[best].z - r[9]) ? i : best, 0);
-  const spots = new Set(mine.map(nearest));
-  assert.equal(spots.size, VISITOR_LIMIT, 'only the most recent visitors');
-  for (const r of mine) {
-    assert.ok(r[4] >= yearTime(2024) - .5 && r[4] < STORY.to + .6, 'born as the newest words');
-    const spot = visitors[nearest(r)];
-    assert.ok(Math.hypot(spot.x - r[8], spot.z - r[9]) < .4 && spot.id >= 'v3', 'lands where it was buried');
+  const story = openingStory(WORDS, { visitors });
+  const mine = story.entries.filter(e => e.kind === KIND.visitor);
+  assert.equal(mine.length, VISITOR_LIMIT);
+  assert.equal(story.visitors, VISITOR_LIMIT);
+  mine.forEach((e, i) => {
+    const v = visitors[visitors.length - VISITOR_LIMIT + i];
+    assert.deepEqual(e.land, [v.x, v.z]);
+    assert.ok(e.tb >= yearTime(2024) - .5 && e.tb < STORY.to);
+    assert.equal(!!e.strokes, !!v.handwriting);
+  });
+  assert.ok(Math.min(...mine.map(e => e.td)) > find(story, '멘붕').td);
+});
+
+test('roots grow outward from each landing, arriving only after it lands, and stay on the field', () => {
+  const story = openingStory(WORDS);
+  assert.ok(story.roots.length > 200);
+  const landed = story.entries.filter(e => e.land);
+  for (const [x, z, arrival, dist, weight] of story.roots) {
+    assert.ok(Math.abs(x) < 7 && Math.abs(z) < 7);
+    assert.ok(weight > 0 && weight <= 1);
+    const from = landed.find(e => Math.abs(arrival - dist / ROOT_SPEED - e.tl) < 1e-6);
+    assert.ok(from, 'every root point belongs to a landing');
   }
-  const others = rows.filter(r => r[7] === 0 || r[7] === 3 || r[7] === 4);
-  assert.ok(Math.min(...mine.map(r => r[6])) > Math.max(...others.filter(r => r[7] !== 3).map(r => r[6])) - 1.2);
-  // Plain handwriting is drawn in ASCII marks; a named word keeps its own syllables.
-  assert.ok(mine.some(r => story.glyphs[r[12]] === '#'));
-  assert.ok(mine.some(r => story.glyphs[r[12]] === '안'));
-  // No canvas → the visitor's typed word is used instead of the strokes.
-  const plain = openingStory([], boxMask, { visitors: [{ term: '안녕', x: 0, z: 0, handwriting: [[[0, 0], [1, 1]]] }] });
-  assert.ok(rowsOf(plain).some(r => r[7] === 5 && plain.glyphs[r[12]] === '안'));
+  assert.deepEqual(growRoots([]), []);
+  assert.deepEqual(openingStory(WORDS).roots, story.roots, 'deterministic');
 });
 
-test('without data the opening still draws the hourglass', () => {
-  const story = openingStory([], boxMask);
-  assert.ok(story.count > 300);
-  assert.ok(rowsOf(story).every(r => r[7] === 1 || r[7] === 2));
-  assert.equal(hourglassCells().length, story.count - 1);
-});
-
-test('the pullback lands on exactly the live camera in both orientations', () => {
-  for (const [aspect, eye, fov] of [[16/9,[0,9,11.5],.74],[9/16,[0,12.8,15.5],1.02]]) {
-    for (const time of [29.9,30]) assert.deepEqual(openingShot(time,aspect,eye,[0,0,0],fov),{eye,target:[0,0,0],fov});
+test('the camera starts under the neck looking up and lands exactly on the live camera', () => {
+  const start = openingShot(0, 16 / 9, [0, 9, 11.5], [0, 0, 0], .74);
+  assert.ok(start.eye[1] < HOURGLASS.lift && start.target[1] > HOURGLASS.lift, 'below the neck, looking up through it');
+  assert.ok(start.aperture > 0);
+  for (const [aspect, eye, fov] of [[16 / 9, [0, 9, 11.5], .74], [9 / 16, [0, 12.8, 15.5], 1.02], [16 / 9, [0, 6.84, 8.74], .74]]) {
+    for (const time of [30.9, 31]) {
+      const shot = openingShot(time, aspect, eye, [0, 0, 0], fov);
+      assert.deepEqual([shot.eye, shot.target, shot.fov, shot.aperture], [eye, [0, 0, 0], fov, 0]);
+    }
+    const before = openingShot(30.85, aspect, eye, [0, 0, 0], fov);
+    assert.ok(Math.hypot(...before.eye.map((v, i) => v - eye[i])) < .05, 'no jump at the hand-off');
   }
+  // A narrow screen stands farther back while the whole hourglass is in view.
+  const wide = openingShot(15, 16 / 9, [0, 9, 11.5], [0, 0, 0], .74), tall = openingShot(15, 9 / 16, [0, 12.8, 15.5], [0, 0, 0], 1.02);
+  assert.ok(Math.hypot(tall.eye[0], tall.eye[2]) > Math.hypot(wide.eye[0], wide.eye[2]) * 1.5);
 });
 
-test('replay resets the 30-second clock and end deletes the GPU resources exactly once', () => {
-  const deleted = [];
-  const noop = () => {};
-  const gl = {
-    createBuffer: () => 'buffer', createVertexArray: () => 'vao', createTexture: () => 'texture',
-    bindVertexArray: noop, bindBuffer: noop, bufferData: noop, enableVertexAttribArray: noop, vertexAttribPointer: noop,
-    bindTexture: noop, texParameteri: noop, texImage2D: noop, generateMipmap: noop, activeTexture: noop,
-    getAttribLocation: () => 0, getUniformLocation: () => null,
-    deleteVertexArray: x => deleted.push(x), deleteBuffer: x => deleted.push(x), deleteTexture: x => deleted.push(x), deleteProgram: x => deleted.push(x),
-  };
-  const opening = new CinematicOpening(gl, () => 'program', true, { mask: boxMask, atlas: () => null });
-  opening.start();
+test('the clock runs 31 seconds, replay resets it, and stop without a frame touches no GPU', () => {
+  const opening = new CinematicOpening(null, () => { throw new Error('no GPU in this test'); }, true);
   opening.setWords(WORDS);
-  assert.ok(opening.story.count > 100);
-  assert.equal(opening.advance(29.99), false);
+  opening.setVisitors([{ term: '안녕', x: 1, z: 1, createdAt: '2026-11-29T00:00:00Z' }]);
+  assert.equal(opening.story.visitors, 1);
+  opening.start();
+  assert.equal(opening.advance(OPENING_LENGTH - .01), false);
   opening.start();
   assert.equal(opening.elapsed, 0);
   assert.equal(opening.advance(OPENING_LENGTH), true);
-  opening.stop();
-  opening.stop();
-  assert.deepEqual(deleted, ['vao','buffer','texture','program']);
+  opening.stop(); opening.stop();
   assert.equal(opening.active, false);
-  opening.start();
-  assert.equal(opening.advance(.1), false);
-  opening.stop();
-  assert.equal(deleted.length, 8);
 });
