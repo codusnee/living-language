@@ -207,3 +207,27 @@ body.look-day #openingInvitation {
   color: #382b1d;
   text-shadow: 0 1px 8px #f0dfc2;
 }
+
+#openingStart {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 10%;
+  width: max-content;
+  max-width: 90%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+#openingStart[hidden] { display: none; }
+#openingStart button {
+  color: #e8dcc3;
+  background: #171615d9;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 2px;
+}
+#startWithMusic { border: 1px solid #b09d7d; }
+#openingStart button:hover, #openingStart button:focus-visible { background: #3d3528; }

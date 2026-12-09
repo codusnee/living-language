@@ -34,7 +34,9 @@ function start(){
  const sound=new SandSound(),soundButton=document.querySelector('#soundButton');
  const openingScore=document.querySelector('#openingScore');
  const openingSound=document.querySelector('#openingSound');
- let scoreEnabled=false,scoreStarting=false;
+ const openingStart=document.querySelector('#openingStart');
+ let scoreEnabled=false,scoreStarting=false,openingWaiting=false;
+ let waitingWidth=0,waitingHeight=0;
  let soundOff=false;try{soundOff=localStorage.getItem(SOUND_KEY)==='off';}catch{}
  function showSound(){
    soundButton.textContent=soundOff?'소리 켜기':'소리 끄기';
@@ -50,7 +52,7 @@ function start(){
    showSound();
  }
  function syncOpeningScore(forceSeek=false){
-   if(!opening.active||!scoreEnabled||soundOff||document.hidden){
+   if(!opening.active||openingWaiting||!scoreEnabled||soundOff||document.hidden){
      openingScore.pause();
      return;
    }
@@ -61,7 +63,8 @@ function start(){
    if(forceSeek||Math.abs(openingScore.currentTime-time)>.7)openingScore.currentTime=time;
    if(openingScore.paused&&!scoreStarting){
      scoreStarting=true;
-     openingScore.play().catch(()=>{
+     openingScore.play().catch(error=>{
+       if(error.name==='AbortError')return;
        scoreEnabled=false;
        showSound();
      }).finally(()=>{scoreStarting=false;});
@@ -76,6 +79,20 @@ function start(){
    showSound();
    syncOpeningScore(true);
  };
+ function beginOpening(withMusic){
+   if(!openingWaiting)return;
+   scoreEnabled=withMusic;
+   setSound(!withMusic);
+   openingWaiting=false;
+   openingStart.hidden=true;
+   openingSound.hidden=false;
+   introSkip.hidden=false;
+   canvas.focus({preventScroll:true});
+   last=performance.now();
+   syncOpeningScore(true);
+ }
+ document.querySelector('#startWithMusic').onclick=()=>beginOpening(true);
+ document.querySelector('#startSilently').onclick=()=>beginOpening(false);
  let soundOpeningT=0;
  let pointerId=null,hidden=document.hidden,accumulator=0,last=performance.now(),elapsed=0,burstIndex=0,lastBurst=-10,frames=0,frameTime=0,statsTime=0,resetting=false;
  const bursts=new Float32Array(48),directions=new Float32Array(24);for(let i=0;i<12;i++)bursts[i*4+2]=-100;
@@ -139,7 +156,7 @@ function start(){
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
  document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
  addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open||document.querySelector('#posterPreview').open)return;
-   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){if(opening.active){openingSound.click();}else{setSound(!soundOff);}return;}
+   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){if(openingWaiting){beginOpening(true);}else if(opening.active){openingSound.click();}else{setSound(!soundOff);}return;}
    if(opening.active){
      if(e.key==='Escape'){e.preventDefault();finishOpening();}
      else if(e.key.toLowerCase()==='r'&&!e.repeat){e.preventDefault();playOpening();}
@@ -631,6 +648,8 @@ function start(){
  }
  function finishOpening(keepStoryPoses=false){
    opening.stop();
+   openingWaiting=false;
+   openingStart.hidden=true;
    openingScore.pause();
    openingSound.hidden=true;
    document.body.classList.remove('opening-daylight');
@@ -645,7 +664,9 @@ function start(){
    introSkip.hidden=true;
    if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
  }
- function playOpening(from=0){
+ function playOpening(from=0,waitForChoice=false){
+   openingWaiting=waitForChoice;
+   waitingWidth=0;waitingHeight=0;
    soundOpeningT=from;
    kidStoryTime=0;
    kids.hide();
@@ -657,8 +678,9 @@ function start(){
    document.body.classList.remove('quiet','opening-landed');
    document.body.classList.add('opening-active');
    introUI.forEach(element=>{element.inert=true;});
-   introSkip.hidden=false;
-   openingSound.hidden=false;
+   openingStart.hidden=!openingWaiting;
+   introSkip.hidden=openingWaiting;
+   openingSound.hidden=openingWaiting;
    syncOpeningScore(true);
    last=performance.now();
  }
@@ -718,6 +740,13 @@ function start(){
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
      idle.touch(performance.now());
+     if(openingWaiting||scoreStarting&&opening.elapsed===0){
+       if(waitingWidth!==canvas.width||waitingHeight!==canvas.height){
+         waitingWidth=canvas.width;waitingHeight=canvas.height;
+         drawOpening();
+       }
+       return;
+     }
      if(!opening.advance(wallDelta)){syncOpeningScore();drawOpening();return;}
      if(!reduced&&kidStoryTime<kidStoryLength){
        syncOpeningScore();
@@ -905,6 +934,7 @@ function start(){
  });
  addEventListener('resize',clearWritingReplay);
  restoreBurialMounds();
- playOpening(new URLSearchParams(location.search).has('transition')?23.8:0);
+ const previewTransition=new URLSearchParams(location.search).has('transition');
+ playOpening(previewTransition?23.8:0,!previewTransition);
  requestAnimationFrame(frame);
 }
