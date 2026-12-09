@@ -150,7 +150,7 @@ function start(){
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
  function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'';},500);}
  document.querySelector('#reset').onclick=reset;
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
@@ -194,7 +194,6 @@ function start(){
    if(handCamera&&(handCamera.state==='starting'||handCamera.state==='running'))handCamera.stop();
    inputSource='pointer';
  }
- const previewSeparator=document.querySelector('#previewSeparator');
  const mirror=new AsciiMirror({canvas:document.querySelector('#asciiMirror'),video});
  function setCameraPreview(visible){
    if(visible)mirror.start();else mirror.stop();
@@ -208,7 +207,6 @@ function start(){
    cameraButton.setAttribute('aria-pressed',String(state==='running'));
    const running=state==='running';
    previewToggle.hidden=!running;
-   previewSeparator.hidden=!running;
    if(!running)setCameraPreview(false);
    status.textContent=message;
    if(state==='off'||state==='error'){inputSource='pointer';release();setMode(mode);}
@@ -307,7 +305,7 @@ function start(){
    capsuleButton.textContent=capsule.direction>0?'캡슐 닫기':'캡슐 보기';capsuleButton.setAttribute('aria-pressed',String(capsule.direction>0));
    const hand=handCamera?.state==='running';
    document.body.classList.toggle('capsule-view',next!=='off');
-   if(next==='off'){if(wordsDirty)refreshWords();status.textContent=hand?'손으로 참여 중':'순간의 지형 · 4단계 연구';setMode(mode);}
+   if(next==='off'){if(wordsDirty)refreshWords();status.textContent=hand?'손으로 참여 중':'';setMode(mode);}
    else if(next==='opening')status.textContent='캡슐이 열립니다';
    else if(next==='closing')status.textContent='기억이 캡슐로 돌아갑니다';
    else status.textContent=!capsule.hasData?'단어 데이터가 아직 연결되지 않았습니다 · Esc 닫기':hand?'손끝을 구체 위에 머물러 보세요 · 주먹을 쥐면 닫힙니다':'구체 위에 머물러 보세요 · ← → 탐색 · Esc 닫기';
@@ -442,7 +440,7 @@ function start(){
  function baseHeight(x,z){return field.sample(x,z,field.base);}
  // Buried capsules rest just below the original terrain: sweeping the sand away reveals them.
  const buriedY=(x,z)=>baseHeight(x,z)-.1-MINI_HEIGHT;
- function idleStatus(){return handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';}
+ function idleStatus(){return handCamera?.state==='running'?'손으로 참여 중':'';}
  function openComposer(strokes=[]){
    if(capsule.engaged||plant.state!=='idle'){status.textContent='캡슐을 닫은 뒤 묻을 수 있어요';return;}
    if(plants.full){status.textContent='이 기기에 묻을 수 있는 캡슐이 가득 찼어요';return;}
@@ -732,6 +730,17 @@ function start(){
    opening.draw(shot,v,projection,n,canvas.height);
    storyText(t);
  }
+ const artworkMenu=document.querySelector('#artworkMenu');
+ document.addEventListener('pointerdown',event=>{
+   if(artworkMenu.open&&!artworkMenu.contains(event.target))artworkMenu.open=false;
+ });
+ artworkMenu.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&artworkMenu.open){
+     event.stopPropagation();
+     artworkMenu.open=false;
+     artworkMenu.querySelector('summary').focus();
+   }
+ });
  canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
  addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
  document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
@@ -890,11 +899,11 @@ function start(){
 
  // ── 나의 말 포스터 ────────────────────────────────────────────
  const posterDialogOpen=()=>document.querySelector('#posterPreview').open;
- const posterButton=document.querySelector('#posterButton'),posterSeparator=document.querySelector('#posterSeparator');
+ const posterButton=document.querySelector('#posterButton');
  let posterRecord=null;
  function showPoster(record){
    posterRecord=record??null;
-   posterButton.hidden=!posterRecord;posterSeparator.hidden=!posterRecord;
+   posterButton.hidden=!posterRecord;
  }
  // Preview first: the visitor sees the print, can rename it, pick night or day, then save.
  const posterDialog=document.querySelector('#posterPreview'),posterCanvas=document.querySelector('#posterCanvas');

@@ -6,11 +6,11 @@
   <meta name="description" content="손끝의 움직임이 지형이 되고, 잠시 머문 흔적은 다시 모래가 된다. 살아 있는 언어의 키네틱 모래 연구.">
   <title>살아 있는 언어 — 모래의 기억</title>
   <style>@font-face{font-family:Pretendard;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;color:#d2cdc1;background:#090a0a;font-synthesis:none}*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}button:focus-visible,canvas:focus-visible{outline:1px solid #e1cfaa;outline-offset:5px}#artwork{height:100svh;min-height:360px;position:relative;overflow:hidden}#sand{width:100%;height:100%;display:block;touch-action:none;outline:none}header{position:absolute;top:42px;left:48px;right:48px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .8s}.identity h1{font-size:23px;font-weight:300;letter-spacing:.17em;margin:0}.identity p{font-size:10px;letter-spacing:.38em;margin:12px 0;color:#8b887e}.chapter{text-align:right;padding-top:2px}.chapter span{font-size:14px;font-weight:300;letter-spacing:.13em}.chapter small{display:block;margin-top:12px;font-size:10px;letter-spacing:.21em;color:#77776f}.margin-note{position:absolute;left:48px;top:45%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.14em;font-weight:300;color:#797a71;pointer-events:none;transition:opacity 1s}#arrival{position:absolute;top:45%;left:0;right:0;text-align:center;pointer-events:none;animation:arrive 7s both;text-shadow:0 2px 28px #000}#arrival p{font-weight:300;font-size:30px;letter-spacing:.13em}#arrival span{font-size:13px;color:#bbb5a8;letter-spacing:.12em}@keyframes arrive{0%{opacity:0;transform:translateY(10px)}20%,45%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}footer{position:absolute;bottom:26px;left:48px;right:48px;pointer-events:none;transition:opacity .8s}.interaction{display:flex;align-items:center;flex-direction:column;gap:17px}.interaction>p{font-size:13px;font-weight:300;letter-spacing:.06em;margin:0;color:#a8a395;text-shadow:0 1px 8px #000}.tools{display:flex;gap:8px;pointer-events:auto;padding:5px 7px;background:#111210a6;border:1px solid #44423766;border-radius:4px;backdrop-filter:blur(16px)}.tools button{display:flex;align-items:center;gap:10px;padding:11px 17px;color:#898b81;transition:background .3s,color .3s;min-height:44px;border-radius:2px;font-size:14px}.tools button:hover{color:#e4dfd0}.tools button[aria-pressed=true]{background:#35362c94;color:#e3d9c3}.tools svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.tools kbd{font:10px Pretendard,sans-serif;opacity:.5;margin-left:6px}.bottom-line{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:12px;color:#777a70}.bottom-line>div{display:flex;align-items:center;gap:13px;pointer-events:auto}.bottom-line button{font-size:12px;padding:8px 0}.bottom-line button:hover{color:#ded8ca}.separator{opacity:.45}#help{position:absolute;right:38px;bottom:87px;width:355px;padding:28px;background:#121511f2;border:1px solid #4b4e3d;backdrop-filter:blur(24px);box-shadow:0 10px 80px #0008}#help h2{font-size:19px;font-weight:400;letter-spacing:.03em;margin:6px 0 22px}#help p{font-size:14px;line-height:1.85;color:#b6b7aa}#help .hint{font-size:12px;color:#959b8d}#closeHelp{float:right;font-size:12px;color:#a4ab9d}dl{display:grid;grid-template-columns:50px 1fr;font-size:13px;row-gap:15px;margin:24px 0}dt{color:#dfd6bd}dd{margin:0;line-height:1.5;color:#b4b6a7}#error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090a0a;padding:30px;text-align:center}#error[hidden],#help[hidden]{display:none}#error p{max-width:500px;line-height:1.8}#error button{padding:12px 24px;border:1px solid #666}.quiet header,.quiet footer,.quiet .margin-note{opacity:0;pointer-events:none}.quiet footer button,.quiet .tools{pointer-events:none}body:not(.quiet).working .margin-note{opacity:.35}
-@media(max-width:700px){header{left:24px;right:24px;top:27px}.identity h1{font-size:20px}.identity p,.chapter small{font-size:9px}.chapter span{font-size:12px}.margin-note{display:none}footer{left:20px;right:20px;bottom:15px}.bottom-line{font-size:10px;align-items:flex-end;gap:10px}.bottom-line>div{gap:9px}.bottom-line button{font-size:11px}.tools{gap:3px}.tools button{padding:10px 13px;gap:8px}.tools kbd{display:none}#help{right:20px;left:20px;width:auto;bottom:80px}#arrival p{font-size:24px}.interaction>p{font-size:12px}}
+:root{color-scheme:dark;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;color:#d2cdc1;background:#090a0a;font-synthesis:none}*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}button:focus-visible,canvas:focus-visible{outline:1px solid #e1cfaa;outline-offset:5px}#artwork{height:100svh;min-height:360px;position:relative;overflow:hidden}#sand{width:100%;height:100%;display:block;touch-action:none;outline:none}header{position:absolute;top:42px;left:48px;right:48px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .8s}.identity h1{font-size:23px;font-weight:300;letter-spacing:.17em;margin:0}.identity p{font-size:10px;letter-spacing:.38em;margin:12px 0;color:#8b887e}.chapter{text-align:right;padding-top:2px}.chapter span{font-size:14px;font-weight:300;letter-spacing:.13em}.chapter small{display:block;margin-top:12px;font-size:10px;letter-spacing:.21em;color:#77776f}.margin-note{position:absolute;left:48px;top:45%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.14em;font-weight:300;color:#797a71;pointer-events:none;transition:opacity 1s}#arrival{position:absolute;top:45%;left:0;right:0;text-align:center;pointer-events:none;animation:arrive 7s both;text-shadow:0 2px 28px #000}#arrival p{font-weight:300;font-size:30px;letter-spacing:.13em}#arrival span{font-size:13px;color:#bbb5a8;letter-spacing:.12em}@keyframes arrive{0%{opacity:0;transform:translateY(10px)}20%,45%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}footer{position:absolute;bottom:26px;left:48px;right:48px;pointer-events:none;transition:opacity .8s}.interaction{display:flex;align-items:center;flex-direction:column;gap:17px}.interaction>p{font-size:13px;font-weight:300;letter-spacing:.06em;margin:0;color:#a8a395;text-shadow:0 1px 8px #000}.tools{display:flex;gap:8px;pointer-events:auto;padding:5px 7px;background:#111210a6;border:1px solid #44423766;border-radius:4px;backdrop-filter:blur(16px)}.tools button{display:flex;align-items:center;gap:10px;padding:11px 17px;color:#898b81;transition:background .3s,color .3s;min-height:44px;border-radius:2px;font-size:14px}.tools button:hover{color:#e4dfd0}.tools button[aria-pressed=true]{background:#35362c94;color:#e3d9c3}.tools svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.tools kbd{font:10px Pretendard,sans-serif;opacity:.5;margin-left:6px}.bottom-line{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:12px;color:#777a70}.bottom-line button{font-size:12px;padding:8px 0}.bottom-line button:hover{color:#ded8ca}.separator{opacity:.45}#help{position:absolute;right:38px;bottom:87px;width:355px;padding:28px;background:#121511f2;border:1px solid #4b4e3d;backdrop-filter:blur(24px);box-shadow:0 10px 80px #0008}#help h2{font-size:19px;font-weight:400;letter-spacing:.03em;margin:6px 0 22px}#help p{font-size:14px;line-height:1.85;color:#b6b7aa}#help .hint{font-size:12px;color:#959b8d}#closeHelp{float:right;font-size:12px;color:#a4ab9d}dl{display:grid;grid-template-columns:50px 1fr;font-size:13px;row-gap:15px;margin:24px 0}dt{color:#dfd6bd}dd{margin:0;line-height:1.5;color:#b4b6a7}#error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090a0a;padding:30px;text-align:center}#error[hidden],#help[hidden]{display:none}#error p{max-width:500px;line-height:1.8}#error button{padding:12px 24px;border:1px solid #666}.quiet header,.quiet footer,.quiet .margin-note{opacity:0;pointer-events:none}.quiet footer button,.quiet .tools{pointer-events:none}body:not(.quiet).working .margin-note{opacity:.35}
+@media(max-width:700px){header{left:24px;right:24px;top:27px}.identity h1{font-size:20px}.identity p,.chapter small{font-size:9px}.chapter span{font-size:12px}.margin-note{display:none}footer{left:20px;right:20px;bottom:15px}.bottom-line{font-size:10px;align-items:flex-end;gap:10px}.bottom-line button{font-size:11px}.tools{gap:3px}.tools button{padding:10px 13px;gap:8px}.tools kbd{display:none}#help{right:20px;left:20px;width:auto;bottom:80px}#arrival p{font-size:24px}.interaction>p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#arrival{display:none}*{transition:none!important}}
 .camera-select-label{display:block;font-size:14px;margin-top:20px;margin-bottom:8px}#cameraSelect{width:100%;padding:12px 32px 12px 12px;font:inherit;font-size:14px;background:#20231a;color:#ddd7c5;border:1px solid #626550;border-radius:2px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23bbb8a8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.camera-secondary{font-size:12px!important;margin-right:14px;text-decoration:underline;text-underline-offset:4px}#cameraConsent button:disabled{opacity:.4;cursor:default}#cameraConsent{max-height:calc(100svh - 40px);overflow:auto}
-#cameraConsent{max-width:440px;width:calc(100% - 40px);padding:32px;background:#141610;color:#d5cfbf;border:1px solid #555746;border-radius:3px;box-shadow:0 20px 100px #000b}#cameraConsent::backdrop{background:#0009;backdrop-filter:blur(8px)}#cameraConsent h2{font-weight:300;font-size:23px;line-height:1.5;margin:0 0 20px}#cameraConsent p{font-size:15px;line-height:1.9}#cameraConsent .camera-detail{font-size:13px;color:#a9ad9e}#cameraConsent>div{display:flex;justify-content:flex-end;gap:18px;margin-top:26px}#cameraConsent button{min-height:44px;font-size:14px}#cameraStart{border-bottom:1px solid #c5bc9f}#cameraButton[aria-pressed=true]{color:#d7caab}#state{max-width:45%;line-height:1.6}#cameraPreview{position:absolute;left:48px;bottom:95px;width:160px;height:120px;opacity:0;pointer-events:none;overflow:hidden;border:1px solid #44483a;background:#111;transition:opacity .4s}#cameraPreview.visible{opacity:1}#handVideo{display:block;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}#cameraPreview>span{position:absolute;bottom:5px;left:8px;font-size:10px;text-shadow:0 1px 4px #000}.preview-control{display:flex;align-items:center;gap:8px;font-size:13px;color:#bcc2b2}.preview-control input{accent-color:#a99d78}#help{max-height:calc(100svh - 130px);overflow:auto}@media(max-width:700px){.bottom-line{flex-direction:column;align-items:center;margin-top:14px;gap:2px}#state{max-width:100%;text-align:center}#cameraPreview{left:18px;bottom:160px;width:120px;height:90px}.bottom-line>div{gap:12px}}
+#cameraConsent{max-width:440px;width:calc(100% - 40px);padding:32px;background:#141610;color:#d5cfbf;border:1px solid #555746;border-radius:3px;box-shadow:0 20px 100px #000b}#cameraConsent::backdrop{background:#0009;backdrop-filter:blur(8px)}#cameraConsent h2{font-weight:300;font-size:23px;line-height:1.5;margin:0 0 20px}#cameraConsent p{font-size:15px;line-height:1.9}#cameraConsent .camera-detail{font-size:13px;color:#a9ad9e}#cameraConsent>div{display:flex;justify-content:flex-end;gap:18px;margin-top:26px}#cameraConsent button{min-height:44px;font-size:14px}#cameraStart{border-bottom:1px solid #c5bc9f}#cameraButton[aria-pressed=true]{color:#d7caab}#state{max-width:45%;line-height:1.6}#cameraPreview{position:absolute;left:48px;bottom:95px;width:160px;height:120px;opacity:0;pointer-events:none;overflow:hidden;border:1px solid #44483a;background:#111;transition:opacity .4s}#cameraPreview.visible{opacity:1}#handVideo{display:block;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}#cameraPreview>span{position:absolute;bottom:5px;left:8px;font-size:10px;text-shadow:0 1px 4px #000}.preview-control{display:flex;align-items:center;gap:8px;font-size:13px;color:#bcc2b2}.preview-control input{accent-color:#a99d78}#help{max-height:calc(100svh - 130px);overflow:auto}@media(max-width:700px){.bottom-line{flex-direction:column;align-items:center;margin-top:14px;gap:2px}#state{max-width:100%;text-align:center}#cameraPreview{left:18px;bottom:160px;width:120px;height:90px}}
 
 .camera-version{display:block;color:#929783;font-size:11px;letter-spacing:.04em;margin-bottom:12px}
 
@@ -78,9 +78,9 @@ body.look-day.opening-daylight :is(#openingSkip,#openingSound) { color:#514330; 
 #inkPreview{display:block;margin:8px auto}
 .ink-replay path,#inkPreview path{fill:none;stroke:#e1c89f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.bottom-line>div{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+
 #previewToggle{white-space:nowrap}
-@media(max-width:700px){.bottom-line>div{justify-content:center}}
+@media(max-width:700px){}
 
 .life-timeline { width: min(188px, 48vw); margin-top: 14px; color: #c6bca7; text-align: left; }
 #capsuleLabel.flip .life-timeline { margin-left: auto; }
@@ -110,7 +110,7 @@ body.look-day.opening-daylight :is(#openingSkip,#openingSound) { color:#514330; 
 body.idle #guidance{visibility:visible;animation:idle-breathe 4.8s ease-in-out infinite}
 @keyframes idle-breathe{0%,100%{opacity:.35}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){body.idle #guidance{animation:none;opacity:.8}}
-#posterButton[hidden],#posterSeparator[hidden]{display:none}
+#posterButton[hidden]{display:none}
 /* Look study: a quieter interface without template chrome (only with ?look=day / ?look=dusk). */
 body.quiet-ui header{display:none}
 body.quiet-ui .tools{background:none;border:0;backdrop-filter:none;padding:0;gap:30px}
@@ -118,9 +118,9 @@ body.quiet-ui .tools svg,body.quiet-ui .tools kbd{display:none}
 body.quiet-ui .tools button{padding:6px 2px;min-height:36px;font-size:16px;letter-spacing:.04em;border-radius:0;background:none!important;border-bottom:1px solid transparent}
 body.quiet-ui .tools button[aria-pressed=true]{border-bottom-color:currentColor}
 body.quiet-ui #guidance{font-size:17px;letter-spacing:.02em}
-body.quiet-ui .bottom-line{justify-content:flex-start}
-body.quiet-ui .bottom-line>div{opacity:.0;transition:opacity .4s}
-body.quiet-ui footer:hover .bottom-line>div{opacity:1}
+
+
+
 body.quiet-ui #state{font-size:13px;letter-spacing:.02em}
 body.look-day{background:#DCD2BF}
 body.look-day .tools button{color:#7a705f}
@@ -238,6 +238,56 @@ body.look-day #openingInvitation {
 }
 #startWithMusic { border: 1px solid #b09d7d; }
 #openingStart button:hover, #openingStart button:focus-visible { background: #3d3528; }
+
+#state:empty { display: none; }
+#artworkMenu {
+  position: relative;
+  margin-left: auto;
+  pointer-events: auto;
+  text-align: left;
+  color: #ede3d2;
+}
+#artworkMenu summary {
+  min-width: 62px;
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #242018ed;
+  border: 1px solid #8a795e;
+  border-radius: 3px;
+}
+#artworkMenu summary::-webkit-details-marker { display: none; }
+#artworkMenu summary:hover, #artworkMenu summary:focus-visible {
+  background: #453a2a;
+}
+#artworkMenu .menu-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 174px;
+  width: min(218px, 80vw);
+  max-height: 65vh;
+  overflow: auto;
+  padding: 6px;
+  background: #242018f5;
+  border: 1px solid #8a795e;
+  border-radius: 3px;
+}
+#artworkMenu button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: #ede3d2;
+  text-align: left;
+}
+#artworkMenu button[hidden] { display: none; }
+#artworkMenu button:hover, #artworkMenu button:focus-visible { background: #453a2a; }
+.opening-active #artworkMenu, .quiet #artworkMenu { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -263,7 +313,23 @@ body.look-day #openingInvitation {
           <button data-mode="draw" aria-pressed="false" title="손글씨 (3)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21C22 24 1 9 19 6M17 4l5 1-2 5"/></svg><span>손글씨</span><kbd>3</kbd></button>
         </div>
       </div>
-      <div class="bottom-line"><span id="state" role="status">순간의 지형 · 4단계 연구</span><div><button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button><span id="posterSeparator" class="separator" hidden>/</span><button id="posterButton" type="button" title="방금 묻은 말을 아스키 포스터로 미리 보고 저장" hidden>포스터 보기</button><span class="separator">/</span><button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button><span class="separator">/</span><button id="cameraButton" aria-pressed="false">손으로 참여</button><span id="previewSeparator" class="separator" hidden>/</span><button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button><span class="separator">/</span><button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button><span class="separator">/</span><button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button><span class="separator">/</span><button id="soundButton" type="button" aria-pressed="true" title="소리 켜기/끄기 (M)">소리 끄기</button><span class="separator">/</span><button id="fullscreen">전체 화면</button></div></div>
+      <div class="bottom-line">
+        <span id="state" role="status"></span>
+        <details id="artworkMenu">
+          <summary>메뉴</summary>
+          <div class="menu-panel">
+            <button id="plantButton" title="나의 말을 캡슐에 담아 모래에 묻기">캡슐 묻기</button>
+            <button id="posterButton" type="button" title="방금 묻은 말을 아스키 포스터로 미리 보고 저장" hidden>포스터 보기</button>
+            <button id="capsuleButton" aria-pressed="false" title="타임캡슐 열기 (C)">캡슐 보기</button>
+            <button id="cameraButton" aria-pressed="false">손으로 참여</button>
+            <button id="previewToggle" type="button" aria-controls="cameraPreview" aria-expanded="false" hidden>카메라 화면 보기</button>
+            <button id="reset" title="모래를 처음 지형으로 되돌리기 (R)">다시 고르기</button>
+            <button id="helpButton" aria-expanded="false" aria-controls="help">조작 안내</button>
+            <button id="soundButton" type="button" aria-pressed="true" title="소리 켜기/끄기 (M)">소리 끄기</button>
+            <button id="fullscreen">전체 화면</button>
+          </div>
+        </details>
+      </div>
     </footer>
     <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시 · M 소리 켜기/끄기</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">포스터 보기: 방금 묻은 말을 아스키 포스터로 미리 보고, 이름·기억·톤을 고친 뒤 PNG로 저장합니다<br>아무도 만지지 않으면 바람이 모래를 고르고, 오래 비면 오프닝이 다시 시작됩니다</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
     <svg id="buriedWriting" aria-hidden="true" hidden></svg>
@@ -3337,7 +3403,7 @@ function start(){
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
  function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'';},500);}
  document.querySelector('#reset').onclick=reset;
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
@@ -3381,7 +3447,6 @@ function start(){
    if(handCamera&&(handCamera.state==='starting'||handCamera.state==='running'))handCamera.stop();
    inputSource='pointer';
  }
- const previewSeparator=document.querySelector('#previewSeparator');
  const mirror=new AsciiMirror({canvas:document.querySelector('#asciiMirror'),video});
  function setCameraPreview(visible){
    if(visible)mirror.start();else mirror.stop();
@@ -3395,7 +3460,6 @@ function start(){
    cameraButton.setAttribute('aria-pressed',String(state==='running'));
    const running=state==='running';
    previewToggle.hidden=!running;
-   previewSeparator.hidden=!running;
    if(!running)setCameraPreview(false);
    status.textContent=message;
    if(state==='off'||state==='error'){inputSource='pointer';release();setMode(mode);}
@@ -3494,7 +3558,7 @@ function start(){
    capsuleButton.textContent=capsule.direction>0?'캡슐 닫기':'캡슐 보기';capsuleButton.setAttribute('aria-pressed',String(capsule.direction>0));
    const hand=handCamera?.state==='running';
    document.body.classList.toggle('capsule-view',next!=='off');
-   if(next==='off'){if(wordsDirty)refreshWords();status.textContent=hand?'손으로 참여 중':'순간의 지형 · 4단계 연구';setMode(mode);}
+   if(next==='off'){if(wordsDirty)refreshWords();status.textContent=hand?'손으로 참여 중':'';setMode(mode);}
    else if(next==='opening')status.textContent='캡슐이 열립니다';
    else if(next==='closing')status.textContent='기억이 캡슐로 돌아갑니다';
    else status.textContent=!capsule.hasData?'단어 데이터가 아직 연결되지 않았습니다 · Esc 닫기':hand?'손끝을 구체 위에 머물러 보세요 · 주먹을 쥐면 닫힙니다':'구체 위에 머물러 보세요 · ← → 탐색 · Esc 닫기';
@@ -3629,7 +3693,7 @@ function start(){
  function baseHeight(x,z){return field.sample(x,z,field.base);}
  // Buried capsules rest just below the original terrain: sweeping the sand away reveals them.
  const buriedY=(x,z)=>baseHeight(x,z)-.1-MINI_HEIGHT;
- function idleStatus(){return handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';}
+ function idleStatus(){return handCamera?.state==='running'?'손으로 참여 중':'';}
  function openComposer(strokes=[]){
    if(capsule.engaged||plant.state!=='idle'){status.textContent='캡슐을 닫은 뒤 묻을 수 있어요';return;}
    if(plants.full){status.textContent='이 기기에 묻을 수 있는 캡슐이 가득 찼어요';return;}
@@ -3919,6 +3983,17 @@ function start(){
    opening.draw(shot,v,projection,n,canvas.height);
    storyText(t);
  }
+ const artworkMenu=document.querySelector('#artworkMenu');
+ document.addEventListener('pointerdown',event=>{
+   if(artworkMenu.open&&!artworkMenu.contains(event.target))artworkMenu.open=false;
+ });
+ artworkMenu.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&artworkMenu.open){
+     event.stopPropagation();
+     artworkMenu.open=false;
+     artworkMenu.querySelector('summary').focus();
+   }
+ });
  canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
  addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
  document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
@@ -4077,11 +4152,11 @@ function start(){
 
  // ── 나의 말 포스터 ────────────────────────────────────────────
  const posterDialogOpen=()=>document.querySelector('#posterPreview').open;
- const posterButton=document.querySelector('#posterButton'),posterSeparator=document.querySelector('#posterSeparator');
+ const posterButton=document.querySelector('#posterButton');
  let posterRecord=null;
  function showPoster(record){
    posterRecord=record??null;
-   posterButton.hidden=!posterRecord;posterSeparator.hidden=!posterRecord;
+   posterButton.hidden=!posterRecord;
  }
  // Preview first: the visitor sees the print, can rename it, pick night or day, then save.
  const posterDialog=document.querySelector('#posterPreview'),posterCanvas=document.querySelector('#posterCanvas');
