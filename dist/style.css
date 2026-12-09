@@ -42,12 +42,11 @@
 .planting .interaction{opacity:0;pointer-events:none}.planting .interaction .tools{pointer-events:none}
 
 /* The cinematic and the interactive work share the same canvas. */
-#arrival[hidden], #openingSkip[hidden] { display: none; }
+#arrival[hidden], #openingSkip[hidden], #openingSound[hidden] { display: none; }
 .opening-active header, .opening-active footer { visibility: hidden; }
 .opening-landed header, .opening-landed #guidance, .opening-landed #state { visibility: hidden; }
-#openingSkip {
+#openingSkip, #openingSound {
   position: absolute;
-  right: max(22px, env(safe-area-inset-right));
   bottom: max(19px, env(safe-area-inset-bottom));
   min-height: 44px;
   padding: 0 12px;
@@ -55,6 +54,10 @@
   font-size: 12px;
   letter-spacing: .06em;
 }
+#openingSkip { right: max(22px, env(safe-area-inset-right)); }
+#openingSound { left: max(22px, env(safe-area-inset-left)); }
+#openingSound:hover, #openingSound:focus-visible { color: #dfd7c3; }
+body.look-day.opening-daylight :is(#openingSkip,#openingSound) { color:#514330; }
 #openingSkip span { margin-left: .6em; opacity: .6; }
 #openingSkip:hover, #openingSkip:focus-visible { color: #dfd7c3; }
 
@@ -80,15 +83,8 @@
 .life-events { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 10px; line-height: 1.5; }
 .life-events time { color: #efe3cb; font-variant-numeric: tabular-nums; }
 
-.unearthed-grains { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.unearthed-year { position: absolute; margin: 0; transform: translateX(-50%); pointer-events: none; color: #d8c6a2; font-size: 11px; letter-spacing: .18em; white-space: nowrap; text-shadow: 0 1px 6px #000; }
-#unearthedPrompt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; color: #e4d5b9; font-size: 13px; text-shadow: 0 1px 6px #000; }
-#unearthedPrompt button { pointer-events: auto; border-bottom: 1px solid #a99879; padding: 5px 1px; }
-.unearthed-grains[hidden], .unearthed-year[hidden], #unearthedPrompt[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  #unearthedPrompt { animation: unearth-prompt 1.3s ease both; }
-  @keyframes unearth-prompt { from { opacity: 0; transform: translateY(4px); } }
-}
+.ghost-year { position: absolute; margin: 0; transform: translateX(-50%); pointer-events: none; color: #d8c6a2; font-size: 11px; letter-spacing: .18em; white-space: nowrap; text-shadow: 0 1px 6px #000; }
+.ghost-year[hidden] { display: none; }
 
 #buriedWriting { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 #buriedWriting[hidden] { display:none; }
@@ -124,7 +120,7 @@ body.look-day .tools button{color:#7a705f}
 body.look-day .tools button:hover,body.look-day .tools button[aria-pressed=true]{color:#2a251e}
 body.look-day #guidance{color:#3d362c;text-shadow:none}
 body.look-day #state,body.look-day .bottom-line button,body.look-day .separator{color:#5d5547;text-shadow:none}
-body.look-day .unearthed-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
+body.look-day .ghost-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
 body.look-dusk .tools button{color:#9d927c}
 body.look-dusk .tools button:hover,body.look-dusk .tools button[aria-pressed=true]{color:#f0e6d0}
 body.look-dusk #guidance{color:#e2d7bf}
@@ -188,10 +184,26 @@ body.look-day .plant-clear{color:#7d7462}
 body.look-day #inkPrompt{background:#f5efe4f0;border-color:#cdbfa4;color:#3b3328}
 body.look-day #inkPrompt button{color:#2a241c}
 body.look-day #inkPrompt button:last-child{color:#7d7462}
-body.look-day #unearthedPrompt{color:#3b3328;text-shadow:0 1px 6px #f3ead8}
-body.look-day #unearthedPrompt button{border-bottom-color:#8a7a5c}
 body.look-day .ink-replay path,body.look-day #inkPreview path{stroke:#33261a}
 body.look-day #help dt{color:#2a241c}
 body.look-day #help dd{color:#5b5345}
 body.look-day #plantNext{color:#2a241c;border-bottom-color:#6b4f2c}
 body.look-day #cameraConsent select{background:#fbf7ef;color:#2a241c;border:1px solid #b9ab90}
+
+#openingInvitation {
+  position: absolute;
+  bottom: 14%;
+  left: 14%;
+  right: 14%;
+  margin: 0;
+  text-align: center;
+  color: #e8dcc3;
+  text-shadow: 0 1px 7px #21180f;
+  pointer-events: none;
+  font-size: clamp(14px, 2.5vw, 19px);
+  letter-spacing: .06em;
+}
+body.look-day #openingInvitation {
+  color: #382b1d;
+  text-shadow: 0 1px 8px #f0dfc2;
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CinematicOpening,OPENING_LENGTH,openingStory,openingShot,storyYear,yearTime,hourglassRadius,growRoots,BURIAL,STORY,HOURGLASS,VISITOR_LIMIT,KIND,landingDelay,ROOT_SPEED} from '../dist/src/opening.js';
+import {CinematicOpening,OPENING_LENGTH,openingStory,openingShot,storyYear,yearTime,hourglassRadius,growRoots,STORY,HOURGLASS,VISITOR_LIMIT,KIND,landingDelay,ROOT_SPEED} from '../dist/src/opening.js';
 
 const word = (term, born, peakYear, deathYear, phase, deathPredicted = false) => ({ term, born, peakYear, deathYear, phase, deathPredicted });
 const WORDS = [
@@ -8,6 +8,7 @@ const WORDS = [
   word('짱', 2000, 2014, null, 'settled'),
   word('엽기', 1999, 2001, 2018, 'faded'),
   word('갓생', 2021, 2023, 2035, 'declining', true),
+  word('열공', 2002, 2010, null, 'settled'),
   word('캡숑', 1997, 2005, 2010, 'faded'),
 ];
 const find = (story, term) => story.entries.find(e => e.term === term);
@@ -32,20 +33,21 @@ test('words are born in the upper bulb and die in their own years; only the dead
     assert.ok(e.tb >= STORY.from && e.tb < e.tp, e.term);
     assert.ok(e.y > .5 && e.y < HOURGLASS.half, 'inside the upper bulb');
   }
-  assert.ok(find(story, '캡숑').td < find(story, '엽기').td && find(story, '엽기').td < find(story, '멘붕').td);
-  assert.ok(find(story, '멘붕').td > find(story, '멘붕').tp);
+  assert.ok(find(story, '캡숑').td < find(story, '엽기').td);
+  assert.ok(find(story, '엽기').td > find(story, '엽기').tp);
   assert.equal(find(story, '갓생').td, 99, 'a death still to come does not fall');
   assert.equal(find(story, '갓생').land, null);
   assert.equal(find(story, '캡숑').kind, KIND.faded);
-  assert.equal(find(story, '짱').kind, KIND.settled);
+  assert.equal(find(story, '열공').kind, KIND.settled);
   assert.deepEqual(story.deaths, story.entries.filter(e => e.td < 99).map(e => e.td).sort((a, b) => a - b));
 });
 
-test('멘붕 and 짱 fall to where the visitor digs them up; the others land on the dune under the neck', () => {
+test('the retired discovery words have no opening scenes; falling words land on the dune', () => {
   const story = openingStory(WORDS);
-  for (const [term, spot] of Object.entries(BURIAL)) assert.deepEqual(find(story, term).land, spot);
-  assert.ok(find(story, '짱').td > STORY.to, '짱 goes down after 2026, when the glass breaks');
-  for (const e of story.entries) if (e.land && !BURIAL[e.term]) assert.ok(Math.hypot(...e.land) < 1, e.term);
+  assert.equal(find(story, '멘붕'), undefined);
+  assert.equal(find(story, '짱'), undefined);
+  assert.equal(find(story, '열공').land, null);
+  for (const e of story.entries) if (e.land) assert.ok(Math.hypot(...e.land) < 1, e.term);
   for (const e of story.entries) if (e.land) assert.equal(e.tl, e.td + landingDelay);
   assert.ok(Math.max(...story.entries.filter(e => e.land).map(e => e.tl)) < OPENING_LENGTH - 2, 'everything lands before the end');
 });
@@ -63,7 +65,7 @@ test('words buried by earlier visitors return as the newest words and go home to
     assert.ok(e.tb >= yearTime(2024) - .5 && e.tb < STORY.to);
     assert.equal(!!e.strokes, !!v.handwriting);
   });
-  assert.ok(Math.min(...mine.map(e => e.td)) > find(story, '멘붕').td);
+  assert.ok(Math.min(...mine.map(e => e.td)) > find(story, '엽기').td);
 });
 
 test('roots grow outward from each landing, arriving only after it lands, and stay on the field', () => {

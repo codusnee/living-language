@@ -10,17 +10,15 @@
 <body>
   <main id="artwork" aria-label="살아 있는 언어, 키네틱 모래 공간">
     <canvas id="sand" tabindex="0" aria-label="모래 조형 화면. 누른 채 움직여 조형하세요. 키보드는 방향키로 위치 이동, 스페이스로 조형, 1·2·3으로 도구 선택."></canvas>
-    <canvas class="unearthed-grains" id="unearthedGrains" aria-hidden="true" hidden></canvas>
-    <p class="unearthed-year" id="unearthedYear" hidden></p>
-    <canvas class="unearthed-grains" id="settledGrains" aria-hidden="true" hidden></canvas>
-    <p class="unearthed-year" id="settledYear" hidden></p>
     <header><div class="identity"><p>LIVING LANGUAGE</p></div><div class="chapter"><small>KINETIC STUDY</small></div></header>
     <div id="arrival" aria-hidden="true" hidden><p>움직임이 머문 자리.</p><span>모래를 천천히 쓸어보세요</span></div>
+    <p id="openingInvitation" hidden>여기에 어떤 말을 남기고 싶나요?</p>
     <p id="openingYear" aria-hidden="true" hidden></p>
+    <audio id="openingScore" src="./media/footsteps-in-the-sand.mp3" preload="auto"></audio>
+    <button id="openingSound" type="button" aria-pressed="false" hidden>음악 켜기</button>
     <button id="openingSkip" type="button" hidden>건너뛰기 <span aria-hidden="true">Esc</span></button>
     <footer>
       <div class="interaction">
-        <div id="unearthedPrompt" hidden><span>너는 어떤 말을 남기고 싶어?</span><button id="unearthedWrite" type="button">손글씨 쓰기</button></div>
         <div id="inkPrompt" hidden><span>이 손글씨를 캡슐에 담을까요?</span><button id="inkSave" type="button">담기</button><button id="inkDiscard" type="button">새 글씨</button></div><p id="guidance" aria-live="polite">누른 채 움직여 모래를 쓸어보세요</p>
         <div class="tools" role="group" aria-label="모래 조형 도구">
           <button data-mode="sweep" aria-pressed="true" title="쓸기 (1)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10c5-6 15 6 20 0M4 15c5-6 15 6 20 0M4 20c5-6 15 6 20 0"/></svg><span>쓸기</span><kbd>1</kbd></button>
@@ -33,7 +31,7 @@
     <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시 · M 소리 켜기/끄기</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">포스터 보기: 방금 묻은 말을 아스키 포스터로 미리 보고, 이름·기억·톤을 고친 뒤 PNG로 저장합니다<br>아무도 만지지 않으면 바람이 모래를 고르고, 오래 비면 오프닝이 다시 시작됩니다</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
     <svg id="buriedWriting" aria-hidden="true" hidden></svg>
     <canvas id="windLayer" aria-hidden="true"></canvas>
-    <p class="unearthed-year ghost-year" id="ghostYear" aria-hidden="true" hidden></p>
+    <p class="ghost-year" id="ghostYear" aria-hidden="true" hidden></p>
     <svg id="inkTransfer" aria-hidden="true" hidden></svg>
     <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><div class="life-timeline" hidden><div class="life-axis" aria-hidden="true"></div><ol class="life-events"></ol></div><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
     <div id="capsuleCursor" aria-hidden="true"></div>

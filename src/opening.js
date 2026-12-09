@@ -8,11 +8,10 @@ import {openingGroundGLSL} from './shaders.js';
 // 18–29 Where a word lands, light spreads under the sand as drifting grains — the roots of the
 //       language — and spores of light rise from them.
 // 24–31 새벽: the glass scatters, the sky pales into the chosen look and the camera settles on the
-//       live view. 멘붕 and 짱 and the words earlier visitors buried come to rest where they are dug up.
+//       live view. Words from earlier visitors return to their original spots.
 // The hourglass stands on the field: its lower bulb's floor is the sand the visitor will touch.
 export const OPENING_LENGTH = 31;
 export const STORY = { start: 1990, end: 2026, from: 8, to: 21 };
-export const BURIAL = { '멘붕': [-1.85, .25], '짱': [1.65, 1.5] };
 export const VISITOR_LIMIT = 6;
 // Half height, neck radius, bulb radii, and how far the neck stands above the field (world y).
 export const HOURGLASS = { half: 5, waist: .06, upper: 3.0, lower: 3.4, lift: 5 };
@@ -52,7 +51,7 @@ const KEYS = [
   { t: 17, eye: [1.2, L + 1.7, 15], target: [0, L + .6, 0], fov: 41, focus: 14.8, aperture: .022, fit: true },
   { t: 21, eye: [-5.2, L + .2, 12.8], target: [0, L - 1, 0], fov: 42, focus: 13.6, aperture: .022, fit: true },
   { t: 24.5, eye: [-3.4, L - 2.3, 8.2], target: [0, L - 4.2, 0], fov: 46, focus: 8.8, aperture: .03, fit: true },
-  { t: 27.5, eye: [-1, L - .9, 7.6], target: [0, L - 4.4, -.2], fov: 48, focus: 8, aperture: .02 },
+  { t: 27.1, eye: [-1.4, L - 2.1, 7.9], target: [0, L - 4.2, 0], fov: 47, focus: 8.3, aperture: .017 },
 ];
 const LAND = 30.9;
 function catmull(p0, p1, p2, p3, t) { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); }
@@ -74,7 +73,7 @@ export function openingShot(time, aspect, eye, target, fov) {
 export const KIND = { faded: 0, waning: 1, settled: 2, visitor: 3 };
 export function openingStory(words, { visitors = [], seed = 20261205 } = {}) {
   const random = rng(seed);
-  const list = (words ?? []).filter(w => w?.term && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
+  const list = (words ?? []).filter(w => w?.term && !['멘붕', '짱'].includes(w.term) && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
   const entries = [];
   list.forEach((word, k) => {
     const tb = Math.max(STORY.from, yearTime(word.born)) + random() * .3;
@@ -83,14 +82,12 @@ export function openingStory(words, { visitors = [], seed = 20261205 } = {}) {
     const dies = word.phase === 'faded' && Number.isFinite(word.deathYear) && word.deathYear <= STORY.end;
     let td = 99;
     if (dies) td = Math.max(tp + .9, yearTime(word.deathYear));
-    else if (BURIAL[word.term]) td = SETTLE_FALL;
     const kind = dies ? KIND.faded : settled ? KIND.settled : KIND.waning;
     const lane = k * 2.39996 + random() * .3, y = .8 + ((k * .618034 + random() * .35) % 1) * 3.6;
     let land = null;
     if (td < 99) {
-      const spot = BURIAL[word.term];
-      if (spot) land = [...spot];
-      else { const a = random() * Math.PI * 2, r = .15 + Math.sqrt(random()) * .75; land = [Math.cos(a) * r, Math.sin(a) * r]; }
+      const a = random() * Math.PI * 2, r = .15 + Math.sqrt(random()) * .75;
+      land = [Math.cos(a) * r, Math.sin(a) * r];
     }
     entries.push({ term: word.term, kind, lane, y, tb, tp, td, land, tl: td < 99 ? td + landingDelay : 99 });
   });

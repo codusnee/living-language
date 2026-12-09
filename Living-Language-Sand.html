@@ -49,12 +49,11 @@
 .planting .interaction{opacity:0;pointer-events:none}.planting .interaction .tools{pointer-events:none}
 
 /* The cinematic and the interactive work share the same canvas. */
-#arrival[hidden], #openingSkip[hidden] { display: none; }
+#arrival[hidden], #openingSkip[hidden], #openingSound[hidden] { display: none; }
 .opening-active header, .opening-active footer { visibility: hidden; }
 .opening-landed header, .opening-landed #guidance, .opening-landed #state { visibility: hidden; }
-#openingSkip {
+#openingSkip, #openingSound {
   position: absolute;
-  right: max(22px, env(safe-area-inset-right));
   bottom: max(19px, env(safe-area-inset-bottom));
   min-height: 44px;
   padding: 0 12px;
@@ -62,6 +61,10 @@
   font-size: 12px;
   letter-spacing: .06em;
 }
+#openingSkip { right: max(22px, env(safe-area-inset-right)); }
+#openingSound { left: max(22px, env(safe-area-inset-left)); }
+#openingSound:hover, #openingSound:focus-visible { color: #dfd7c3; }
+body.look-day.opening-daylight :is(#openingSkip,#openingSound) { color:#514330; }
 #openingSkip span { margin-left: .6em; opacity: .6; }
 #openingSkip:hover, #openingSkip:focus-visible { color: #dfd7c3; }
 
@@ -87,15 +90,8 @@
 .life-events { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 10px; line-height: 1.5; }
 .life-events time { color: #efe3cb; font-variant-numeric: tabular-nums; }
 
-.unearthed-grains { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.unearthed-year { position: absolute; margin: 0; transform: translateX(-50%); pointer-events: none; color: #d8c6a2; font-size: 11px; letter-spacing: .18em; white-space: nowrap; text-shadow: 0 1px 6px #000; }
-#unearthedPrompt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; color: #e4d5b9; font-size: 13px; text-shadow: 0 1px 6px #000; }
-#unearthedPrompt button { pointer-events: auto; border-bottom: 1px solid #a99879; padding: 5px 1px; }
-.unearthed-grains[hidden], .unearthed-year[hidden], #unearthedPrompt[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  #unearthedPrompt { animation: unearth-prompt 1.3s ease both; }
-  @keyframes unearth-prompt { from { opacity: 0; transform: translateY(4px); } }
-}
+.ghost-year { position: absolute; margin: 0; transform: translateX(-50%); pointer-events: none; color: #d8c6a2; font-size: 11px; letter-spacing: .18em; white-space: nowrap; text-shadow: 0 1px 6px #000; }
+.ghost-year[hidden] { display: none; }
 
 #buriedWriting { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 #buriedWriting[hidden] { display:none; }
@@ -131,7 +127,7 @@ body.look-day .tools button{color:#7a705f}
 body.look-day .tools button:hover,body.look-day .tools button[aria-pressed=true]{color:#2a251e}
 body.look-day #guidance{color:#3d362c;text-shadow:none}
 body.look-day #state,body.look-day .bottom-line button,body.look-day .separator{color:#5d5547;text-shadow:none}
-body.look-day .unearthed-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
+body.look-day .ghost-year{color:#3d362c;text-shadow:0 1px 6px #f3ead8}
 body.look-dusk .tools button{color:#9d927c}
 body.look-dusk .tools button:hover,body.look-dusk .tools button[aria-pressed=true]{color:#f0e6d0}
 body.look-dusk #guidance{color:#e2d7bf}
@@ -195,29 +191,43 @@ body.look-day .plant-clear{color:#7d7462}
 body.look-day #inkPrompt{background:#f5efe4f0;border-color:#cdbfa4;color:#3b3328}
 body.look-day #inkPrompt button{color:#2a241c}
 body.look-day #inkPrompt button:last-child{color:#7d7462}
-body.look-day #unearthedPrompt{color:#3b3328;text-shadow:0 1px 6px #f3ead8}
-body.look-day #unearthedPrompt button{border-bottom-color:#8a7a5c}
 body.look-day .ink-replay path,body.look-day #inkPreview path{stroke:#33261a}
 body.look-day #help dt{color:#2a241c}
 body.look-day #help dd{color:#5b5345}
 body.look-day #plantNext{color:#2a241c;border-bottom-color:#6b4f2c}
 body.look-day #cameraConsent select{background:#fbf7ef;color:#2a241c;border:1px solid #b9ab90}
+
+#openingInvitation {
+  position: absolute;
+  bottom: 14%;
+  left: 14%;
+  right: 14%;
+  margin: 0;
+  text-align: center;
+  color: #e8dcc3;
+  text-shadow: 0 1px 7px #21180f;
+  pointer-events: none;
+  font-size: clamp(14px, 2.5vw, 19px);
+  letter-spacing: .06em;
+}
+body.look-day #openingInvitation {
+  color: #382b1d;
+  text-shadow: 0 1px 8px #f0dfc2;
+}
 </style>
 </head>
 <body>
   <main id="artwork" aria-label="살아 있는 언어, 키네틱 모래 공간">
     <canvas id="sand" tabindex="0" aria-label="모래 조형 화면. 누른 채 움직여 조형하세요. 키보드는 방향키로 위치 이동, 스페이스로 조형, 1·2·3으로 도구 선택."></canvas>
-    <canvas class="unearthed-grains" id="unearthedGrains" aria-hidden="true" hidden></canvas>
-    <p class="unearthed-year" id="unearthedYear" hidden></p>
-    <canvas class="unearthed-grains" id="settledGrains" aria-hidden="true" hidden></canvas>
-    <p class="unearthed-year" id="settledYear" hidden></p>
     <header><div class="identity"><p>LIVING LANGUAGE</p></div><div class="chapter"><small>KINETIC STUDY</small></div></header>
     <div id="arrival" aria-hidden="true" hidden><p>움직임이 머문 자리.</p><span>모래를 천천히 쓸어보세요</span></div>
+    <p id="openingInvitation" hidden>여기에 어떤 말을 남기고 싶나요?</p>
     <p id="openingYear" aria-hidden="true" hidden></p>
+    <audio id="openingScore" src="./media/footsteps-in-the-sand.mp3" preload="auto"></audio>
+    <button id="openingSound" type="button" aria-pressed="false" hidden>음악 켜기</button>
     <button id="openingSkip" type="button" hidden>건너뛰기 <span aria-hidden="true">Esc</span></button>
     <footer>
       <div class="interaction">
-        <div id="unearthedPrompt" hidden><span>너는 어떤 말을 남기고 싶어?</span><button id="unearthedWrite" type="button">손글씨 쓰기</button></div>
         <div id="inkPrompt" hidden><span>이 손글씨를 캡슐에 담을까요?</span><button id="inkSave" type="button">담기</button><button id="inkDiscard" type="button">새 글씨</button></div><p id="guidance" aria-live="polite">누른 채 움직여 모래를 쓸어보세요</p>
         <div class="tools" role="group" aria-label="모래 조형 도구">
           <button data-mode="sweep" aria-pressed="true" title="쓸기 (1)"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10c5-6 15 6 20 0M4 15c5-6 15 6 20 0M4 20c5-6 15 6 20 0"/></svg><span>쓸기</span><kbd>1</kbd></button>
@@ -230,7 +240,7 @@ body.look-day #cameraConsent select{background:#fbf7ef;color:#2a241c;border:1px 
     <aside id="help" hidden><button id="closeHelp" aria-label="안내 닫기">닫기</button><h2>손끝으로 만드는 지형</h2><p>마우스나 트랙패드를 누른 채 움직여보세요.<br>빠르면 모래가 흩날리고, 느리면 흔적이 겹칩니다.</p><dl><dt>쓸기</dt><dd>모래를 밀어내고 낮은 파동을 만듭니다.</dd><dt>모으기</dt><dd>누르고 있으면 모래가 봉우리로 모입니다.</dd><dt>새기기</dt><dd>가느다란 선과 문양을 남깁니다.</dd></dl><p class="hint">1 · 2 · 3 도구 선택 &nbsp; R 처음 지형 · Shift + R 오프닝 다시 보기<br>방향키 위치 이동 · 스페이스 조형<br>H 화면 글자 숨기기 · Esc 다시 표시 · M 소리 켜기/끄기</p><p class="hint">손바닥 펼치기: 쓸기 · 주먹: 모으기<br>검지만 펼치기: 손글씨 · 손을 내리면 멈춤<br>캡슐 보기(C): 손끝을 구체에 머물면 선택 · 주먹 유지로 닫기<br>마우스를 누르거나 Esc를 누르면 카메라 종료<br>묻은 캡슐은 이 기기의 브라우저에만 저장됩니다.</p><p class="hint">카메라를 켜면 화면 아래의 ‘카메라 화면 보기’로 내 손이 어떻게 잡히는지 볼 수 있습니다.</p><p class="hint">포스터 보기: 방금 묻은 말을 아스키 포스터로 미리 보고, 이름·기억·톤을 고친 뒤 PNG로 저장합니다<br>아무도 만지지 않으면 바람이 모래를 고르고, 오래 비면 오프닝이 다시 시작됩니다</p><p class="hint">캡슐 묻기: 말을 적고 모래 위 자리를 누르거나(손은 주먹 유지) · 얕게 솟은 자리를 쓸면 묻은 손글씨가 돌아옵니다</p><button id="plantClear" class="plant-clear">이 기기에 묻은 캡슐 모두 지우기</button></aside>
     <svg id="buriedWriting" aria-hidden="true" hidden></svg>
     <canvas id="windLayer" aria-hidden="true"></canvas>
-    <p class="unearthed-year ghost-year" id="ghostYear" aria-hidden="true" hidden></p>
+    <p class="ghost-year" id="ghostYear" aria-hidden="true" hidden></p>
     <svg id="inkTransfer" aria-hidden="true" hidden></svg>
     <div id="capsuleLabel" aria-live="polite"><h3></h3><svg class="ink-replay" aria-label="캡슐에 담긴 손글씨" hidden></svg><p class="phase"></p><div class="life-timeline" hidden><div class="life-axis" aria-hidden="true"></div><ol class="life-events"></ol></div><p class="meaning"></p><svg viewBox="0 0 120 28" aria-hidden="true"><polyline points=""/></svg></div>
     <div id="capsuleCursor" aria-hidden="true"></div>
@@ -746,19 +756,15 @@ const openingGroundGLSL = `
 float openingGround(vec2 p,float natural,float time){
   float spread=smoothstep(23.5,28.,time);
   float settle=smoothstep(23.6,29.4,time);
-  float deposits=0.;
-  // Where 멘붕 and 짱 sink at the end of the opening (see BURIAL in opening.js).
-  vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
-  vec2 graveTimes=vec2(25.8,26.2);
-  for(int i=0;i<2;i++){
-    vec2 d=(p-graves[i])*vec2(1.9,2.9);
-    deposits+=exp(-dot(d,d))*.16*smoothstep(graveTimes[i],graveTimes[i]+2.2,time);
-  }
   // The dune in the lower bulb, grown by the thread of falling words; at dawn it spreads into the ground.
-  deposits+=exp(-dot(p*vec2(.82,1.02),p*vec2(.82,1.02)))*.62*smoothstep(12.,24.,time)*(1.-smoothstep(24.6,28.6,time));
+  float deposits=exp(-dot(p*vec2(.82,1.02),p*vec2(.82,1.02)))*.62*smoothstep(12.,24.,time)*(1.-smoothstep(24.6,28.6,time));
   float crest=.23*exp(-dot(p*vec2(.32,.76),p*vec2(.32,.76)));
   float ripples=.046*sin(length(p*vec2(.9,1.35))*7.5-time*2.0);
-  return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle);
+  vec2 fromLeft=(p-vec2(-.96,.34))*vec2(2.7,3.6);
+  vec2 fromRight=(p-vec2(.96,.11))*vec2(2.7,3.6);
+  float left=.30*exp(-dot(fromLeft,fromLeft))*smoothstep(27.25,28.55,time)*(1.-smoothstep(29.2,30.75,time));
+  float right=.30*exp(-dot(fromRight,fromRight))*smoothstep(27.8,29.1,time)*(1.-smoothstep(29.8,30.95,time));
+  return mix(-.24,natural,spread)+(deposits+(crest+ripples)*spread)*(1.-settle)+left+right;
 }
 `;
 
@@ -767,7 +773,15 @@ precision highp float;
 uniform sampler2D uHeight;
 uniform float uGrid;
 vec2 sandAt(vec2 p){return texture(uHeight,clamp((p/14.+.5)*(1.-1./uGrid)+.5/uGrid,vec2(.5/uGrid),vec2(1.-.5/uGrid))).rg;}
-float heightAt(vec2 p){return sandAt(p).r;}
+float heightAt(vec2 p){
+  float extent=max(abs(p.x),abs(p.y));
+  if(extent<=7.)return sandAt(p).r;
+  float envelope=smoothstep(7.,19.,extent)*(1.-smoothstep(46.,80.,extent));
+  float dune=.85*sin(p.x*.23+p.y*.26+.6*sin(p.y*.14))
+    +.46*cos(p.y*.44-p.x*.18)+.25*sin(p.x*.47+p.y*.36);
+  float distant=.10+dune*envelope;
+  return extent>=10.?distant:mix(sandAt(p).r,distant,smoothstep(7.,10.,extent));
+}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
 float edge(vec2 p){return 1.-smoothstep(.68,1.,length(p/vec2(6.6,5.5)));}
 `;
@@ -786,30 +800,65 @@ ${common}
 in vec3 vPosition;in vec3 vNormal;
 uniform vec3 uEye;uniform vec2 uBrush;uniform float uRadius,uActive;
 uniform vec4 uCapsule,uCapsuleGlow;
+uniform vec4 uFootprints[13];
+uniform int uFootprintCount;
 uniform float uOpening;
 // Look: 0 = the original night stage; 1 = day (sand to the horizon, low sun); 2 = dusk (dark, full frame).
-uniform float uLook;uniform vec3 uHaze;
+uniform float uLook,uWindTime;uniform vec3 uHaze;
 out vec4 color;
 void main(){vec2 p=vPosition.xz;
  // dawn: 0 = the night stage, 1 = the chosen look (reached at the end of the opening).
  float dawn=uLook<.5?0.:uOpening<0.?1.:smoothstep(24.,29.6,uOpening);
  bool day=uLook>.5&&uLook<1.5;
- float wide=(1.-smoothstep(.8,1.,abs(p.x)/7.))*(1.-smoothstep(.62,1.,-p.y/7.))*(1.-smoothstep(.85,1.,p.y/7.));
- float mask=mix(edge(p),wide,dawn);if(mask<.002)discard;
- vec3 n=normalize(vNormal);float grains=hash(floor(p*470.));float micro=hash(floor(p*980.));
- n=normalize(n+vec3((grains-.5)*.19,0.,(micro-.5)*.19));
+ float revealWorld=uOpening<0.?1.:smoothstep(25.4,30.78,uOpening);
+ float mask=mix(edge(p),1.,revealWorld);
+ if(mask<.002)discard;
+ // Filter details against the pixel footprint so distant ripples do not shimmer.
+ vec2 pixel=fwidth(p);
+ float footprint=max(pixel.x,pixel.y);
+ float grainDetail=1.-smoothstep(.002,.014,footprint);
+ float grains=hash(floor(p*320.)),micro=hash(floor(p*680.));
+ float furrow=dot(p,vec2(16.,32.))+1.7*sin(dot(p,vec2(1.8,-2.6)))+.65*sin(dot(p,vec2(7.,1.5)));
+ float ribbon=sin(dot(p,vec2(3.5,6.))+sin(p.x*2.));
+ float ripple=cos(furrow)+.36*cos(furrow*2.);
+ float relief=(1.-smoothstep(.023,.081,footprint))*(.58+.42*ribbon);
+ vec2 slope=vec2(.039,.074)*ripple*relief+(vec2(grains,micro)-.5)*.18*grainDetail;
+ // Indentations use the same sand colour and lighting as the surrounding dune.
+ float packedSand=0.;
+ if(uFootprintCount>0&&abs(p.x)<1.35&&p.y>-.1&&p.y<2.05){
+   for(int i=0;i<13;i++){
+     if(i>=uFootprintCount)break;
+     vec4 mark=uFootprints[i];
+     vec2 delta=p-mark.xy;
+     if(dot(delta,delta)>.025||mark.w<.005)continue;
+     vec2 forward=vec2(cos(mark.z),sin(mark.z));
+     vec2 side=vec2(-forward.y,forward.x);
+     float along=dot(delta,forward)/.116;
+     float across=dot(delta,side)/(.065+.010*clamp(along,-1.,1.));
+     float distanceToRim=length(vec2(along,across))+(micro-.5)*.14;
+     float bowl=1.-smoothstep(.36,1.12,distanceToRim);
+     float wall=smoothstep(.29,.61,distanceToRim)*(1.-smoothstep(.77,1.15,distanceToRim));
+     slope=mix(slope,slope*.33,mark.w*bowl);
+     slope+=mark.w*wall*(forward*along*.21+side*across*.31);
+     packedSand=max(packedSand,mark.w*bowl);
+   }
+ }
+ vec3 n=normalize(vNormal-vec3(slope.x,0.,slope.y));
  vec3 l=normalize(mix(vec3(-.8,.55,-.45),day?vec3(-.86,.3,-.41):vec3(-.8,.55,-.45),dawn)),r=normalize(vec3(.5,.3,.8));
  float diffuse=max(0.,dot(n,l));float rim=max(0.,dot(n,r));
  float shadow=1.;for(int i=1;i<=6;i++){float t=float(i)*.2;float blocker=heightAt(p+l.xz*t)-vPosition.y-l.y*t;shadow*=1.-clamp(blocker*1.3,0.,.17);}
  float ao=clamp(.95+vPosition.y*.13,.65,1.);
+ grains=mix(.5,grains,grainDetail);micro=mix(.5,micro,grainDetail);
  vec3 sand=mix(vec3(.31,.275,.21),vec3(.61,.55,.43),grains*.62+micro*.12);
  vec3 c=sand*(.18+diffuse*1.45*shadow+rim*.13)*ao;
  vec3 lookC=day?mix(vec3(.74,.64,.5),vec3(.95,.87,.72),grains*.6+micro*.14)*(.62+diffuse*.62*mix(1.,shadow,.7)+rim*.04)*ao
    :sand*(.3+diffuse*1.5*shadow+rim*.16)*ao*vec3(1.06,1.,.92);
  c=mix(c,lookC,uLook>.5?dawn:0.);
+ c*=1.-packedSand*.29;
  vec3 hv=normalize(l+normalize(uEye-vPosition));float sparkle=pow(max(dot(n,hv),0.),60.)*step(.982,grains)*.26;
- c+=vec3(.76,.67,.45)*sparkle;
- if(uOpening<0.)c*=1.-sandAt(p).g*(.42+.13*micro);
+ float windSheet=.5+.5*sin(dot(p,vec2(1.65,4.5))+sin(p.x*2.1)-max(0.,uWindTime)*.85);
+ c+=vec3(.76,.67,.45)*(sparkle+pow(windSheet,6.)*.024*relief*diffuse);
+ if(uOpening<0.&&max(abs(p.x),abs(p.y))<7.)c*=1.-sandAt(p).g*(.42+.13*micro);
  // Stage 4: soft cast shadow of the time capsule (light from -x,-z) and the warm pool of released light.
  vec2 cs=p-uCapsule.xy;float along=clamp(dot(cs,vec2(.872,.49)),0.,uCapsule.z);float cd=length(cs-vec2(.872,.49)*along);
  c*=1.-uCapsule.w*exp(-pow(cd/.36,2.))*(1.-.55*along/max(uCapsule.z,.001))-uCapsule.w*.35*exp(-pow(length(cs)/.5,2.));
@@ -819,27 +868,25 @@ void main(){vec2 p=vPosition.xz;
  c=pow(max(c,vec3(0.)),vec3(.86));
  // Night ground fades into night; the chosen look fades into its own haze (a horizon, not a stage).
  vec3 rim2=mix(mix(vec3(.056,.062,.06),vec3(.42,.31,.24),smoothstep(0.,.55,dawn)),uHaze,smoothstep(.45,1.,dawn));
- c=mix(uOpening<0.?mix(vec3(.056,.062,.06),uHaze,dawn):rim2,c,mask);
+ float range=length(uEye-vPosition);
+ float distanceFog=1.-exp(-.026*pow(max(0.,range-8.),1.7));
+ c=mix(c,mix(vec3(.056,.062,.06),uHaze,dawn),distanceFog*mix(.42,.83,dawn));
+ vec3 horizon=uLook<.5?vec3(.043,.047,.046):uHaze;
+ c=mix(c,horizon,smoothstep(19.,43.,range));
+ c=mix(uOpening<0.?horizon:rim2,c,mask);
  if(uOpening>=0.){
    float radius=length(p/vec2(6.6,5.5));
-   float sandFront=mix(.08,1.38,smoothstep(24.3,28.6,uOpening));
-   float exposed=(1.-smoothstep(sandFront-.29,sandFront,radius))*smoothstep(24.1,25.3,uOpening);
-   float pools=0.;
-   vec2 graves[2]=vec2[2](vec2(-1.85,.25),vec2(1.65,1.5));
-   vec2 graveTimes=vec2(25.8,26.2);
-   for(int i=0;i<2;i++){
-     vec2 d=(p-graves[i])*vec2(1.25,1.9);
-     pools=max(pools,exp(-dot(d,d))*.3*smoothstep(graveTimes[i],graveTimes[i]+2.,uOpening));
-   }
+   float reveal=smoothstep(25.8,29.45,uOpening);
+   float sandFront=mix(.045,1.55,reveal);
+   float exposed=(1.-smoothstep(max(0.,sandFront-.18),sandFront,radius))*smoothstep(25.55,26.15,uOpening);
+   float advancingEdge=exp(-pow((radius-sandFront+.085)/.046,2.));
+   float edgeLight=advancingEdge*smoothstep(25.8,26.2,uOpening)*(1.-smoothstep(28.3,29.25,uOpening));
+   c+=vec3(.28,.16,.065)*edgeLight;
    // Dawn: night blue → warm first light → the day's haze.
    float d=smoothstep(24.,29.6,uOpening)*step(.5,uLook);
    vec3 sky=mix(mix(vec3(.018,.024,.045),vec3(.42,.31,.24),smoothstep(0.,.55,d)),uHaze,smoothstep(.45,1.,d));
-   c=mix(sky,c,max(exposed,pools));
-   // A faint warm pool where 멘붕 and 짱 sank, so the eye keeps the place.
-   for(int i=0;i<2;i++){
-     vec2 d=(p-graves[i])*vec2(1.5,2.3);
-     c+=vec3(.17,.12,.065)*exp(-dot(d,d))*smoothstep(graveTimes[i],graveTimes[i]+2.4,uOpening)*(1.-smoothstep(29.,30.,uOpening));
-   }
+   float landscape=smoothstep(28.45,30.78,uOpening);
+   c=mix(sky,c,mix(exposed,1.,landscape));
  }
  color=vec4(c,1.);
 }
@@ -850,21 +897,67 @@ in vec3 aPosition;
 uniform mat4 uView,uProjection;
 uniform vec4 uBursts[12];
 uniform vec2 uDirections[12];
-uniform float uTime,uDpr;
+uniform float uTime,uDpr,uWindTime;
 uniform float uOpening;
-out float vLight;out float vAlpha;
+out float vLight;out float vAlpha;out float vDawnLight;
+${openingGroundGLSL}
 void main(){vec2 p=aPosition.xz;float seed=aPosition.y;float lift=0.;vec2 drift=vec2(0.);
  for(int i=0;i<12;i++){vec4 b=uBursts[i];float age=uTime-b.z;float d=length(p-b.xy);float affect=(1.-smoothstep(.1,1.1,d))*b.w;
  if(age>0.&&age<1.8&&affect>.01){float duration=.7+seed*.8;float t=age/duration;float flight=max(0.,4.*t*(1.-t));lift+=flight*affect*(.2+seed*.55);drift+=uDirections[i]*age*affect*.17+normalize(p-b.xy+vec2(.001))*.22*flight*affect;}}
- vec3 pos=vec3(p.x+drift.x,heightAt(p)+.012+lift,p.y+drift.y);
+ // A small share of the existing grains travels near the ground.
+ // Opacity drops at the ends of each flight to hide the wrapped motion.
+ float airborne=step(.985,seed)*step(0.,uWindTime);
+ float flight=fract(uWindTime*(.19+fract(seed*231.)*.13)+fract(seed*1297.));
+ float envelope=smoothstep(0.,.2,flight)*(1.-smoothstep(.68,1.,flight));
+ vec2 wind=vec2(.86,-.43);
+ vec2 grainPosition=p+drift+airborne*(flight-.5)*wind*2.5;
+ float floating=airborne*envelope*(.11+.29*fract(seed*471.));
+ vec3 pos=vec3(grainPosition.x,heightAt(p)+.012+lift+floating,grainPosition.y);
+ // A last group of grains falls beneath the neck, then rides the spreading dune.
+ vDawnLight=0.;
+ float landingAlpha=0.;
+ bool isFalling=uOpening>=24.2&&uOpening<30.95&&seed>=.94;
+ if(isFalling){
+   bool lastShower=seed<.973;
+   float side=fract(seed*541.)<.5?-1.:1.;
+   vec2 mound=vec2(side*.96,side<0.?.34:.11);
+   float seedPhase=fract(seed*1019.);
+   float speed=fract(seed*743.);
+   float delay=lastShower?26.03:24.25;
+   float landingAge=uOpening-delay-seedPhase*(lastShower?1.38:1.15);
+   float fallDuration=mix(1.05,1.65,speed);
+   float fall=clamp(landingAge/fallDuration,0.,1.);
+   float spread=smoothstep(fallDuration,fallDuration+1.22,landingAge);
+   // Both deposits come from the same spill. Grains fan out only at ground level.
+   vec2 landingPoint=lastShower
+     ?mound*(.1*fall+.9*spread)+p*(.013+.021*fall+.044*spread)
+     :p*(.018+.39*spread);
+   float floor=openingGround(landingPoint,heightAt(landingPoint),uOpening);
+   float arc=sin(spread*3.14159)*(.08+.25*speed);
+   float drop=(1.-fall*fall)*mix(2.85,3.55,seedPhase);
+   vec3 falling=vec3(landingPoint.x,floor+.025+drop+arc,landingPoint.y);
+   pos=mix(falling,pos,smoothstep(29.8,30.95,uOpening));
+   float sunlight=exp(-abs(dot(pos.xz,vec2(.85,.48))-(uOpening-26.3)*.46)*1.9);
+   vDawnLight=.33+.54*sunlight;
+   float settle=1.-smoothstep(fallDuration+.58,fallDuration+1.65,landingAge);
+   landingAlpha=smoothstep(0.,.32,landingAge)*settle*(.22+.55*sunlight)*mix(.55,1.,speed);
+ }
  vec4 mv=uView*vec4(pos,1.);gl_Position=uProjection*mv;
- gl_PointSize=clamp((1.+seed*.7)*uDpr*13./(-mv.z),.65,3.3);
- vLight=.48+seed*.52+lift*.13;vAlpha=edge(pos.xz)*(.32+seed*.5)*(uOpening<0.?1.:smoothstep(24.2,29.75,uOpening));
+ gl_PointSize=clamp((1.+seed*.7+floating*.65)*uDpr*13./(-mv.z),.65,3.3);
+ float distanceFade=1.-smoothstep(9.,21.,-mv.z)*.82;
+ float density=mix(.24+seed*.46,envelope*.46,airborne);
+ vLight=.48+seed*.52+lift*.13+floating*.65;
+ vAlpha=edge(pos.xz)*density*distanceFade*(uOpening<0.?1.:smoothstep(27.,29.75,uOpening));
+ if(isFalling){
+   float ambientReturn=smoothstep(29.8,30.95,uOpening);
+   vAlpha=mix(landingAlpha,vAlpha,ambientReturn);
+ }
+ gl_PointSize+=vDawnLight*uDpr*1.25;
 }
 `;
 const grainFragment=`#version 300 es
-precision highp float;in float vLight;in float vAlpha;out vec4 color;
-void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=(1.-smoothstep(.2,.5,d))*vAlpha;color=vec4(vec3(.71,.64,.49)*vLight,a);}
+precision highp float;in float vLight;in float vAlpha;in float vDawnLight;out vec4 color;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=(1.-smoothstep(.2,.5,d))*vAlpha;color=vec4(mix(vec3(.71,.64,.49)*vLight,vec3(1.,.79,.47),vDawnLight),a);}
 `;
 
 // Geometric gesture classification and filtering; independent from camera/DOM.
@@ -1568,11 +1661,10 @@ class TimeCapsule {
 // 18–29 Where a word lands, light spreads under the sand as drifting grains — the roots of the
 //       language — and spores of light rise from them.
 // 24–31 새벽: the glass scatters, the sky pales into the chosen look and the camera settles on the
-//       live view. 멘붕 and 짱 and the words earlier visitors buried come to rest where they are dug up.
+//       live view. Words from earlier visitors return to their original spots.
 // The hourglass stands on the field: its lower bulb's floor is the sand the visitor will touch.
 const OPENING_LENGTH = 31;
 const STORY = { start: 1990, end: 2026, from: 8, to: 21 };
-const BURIAL = { '멘붕': [-1.85, .25], '짱': [1.65, 1.5] };
 const VISITOR_LIMIT = 6;
 // Half height, neck radius, bulb radii, and how far the neck stands above the field (world y).
 const HOURGLASS = { half: 5, waist: .06, upper: 3.0, lower: 3.4, lift: 5 };
@@ -1612,7 +1704,7 @@ const KEYS = [
   { t: 17, eye: [1.2, L + 1.7, 15], target: [0, L + .6, 0], fov: 41, focus: 14.8, aperture: .022, fit: true },
   { t: 21, eye: [-5.2, L + .2, 12.8], target: [0, L - 1, 0], fov: 42, focus: 13.6, aperture: .022, fit: true },
   { t: 24.5, eye: [-3.4, L - 2.3, 8.2], target: [0, L - 4.2, 0], fov: 46, focus: 8.8, aperture: .03, fit: true },
-  { t: 27.5, eye: [-1, L - .9, 7.6], target: [0, L - 4.4, -.2], fov: 48, focus: 8, aperture: .02 },
+  { t: 27.1, eye: [-1.4, L - 2.1, 7.9], target: [0, L - 4.2, 0], fov: 47, focus: 8.3, aperture: .017 },
 ];
 const LAND = 30.9;
 function catmull(p0, p1, p2, p3, t) { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); }
@@ -1634,7 +1726,7 @@ function openingShot(time, aspect, eye, target, fov) {
 const KIND = { faded: 0, waning: 1, settled: 2, visitor: 3 };
 function openingStory(words, { visitors = [], seed = 20261205 } = {}) {
   const random = rng(seed);
-  const list = (words ?? []).filter(w => w?.term && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
+  const list = (words ?? []).filter(w => w?.term && !['멘붕', '짱'].includes(w.term) && Number.isFinite(w.born)).slice().sort((a, b) => a.born - b.born);
   const entries = [];
   list.forEach((word, k) => {
     const tb = Math.max(STORY.from, yearTime(word.born)) + random() * .3;
@@ -1643,14 +1735,12 @@ function openingStory(words, { visitors = [], seed = 20261205 } = {}) {
     const dies = word.phase === 'faded' && Number.isFinite(word.deathYear) && word.deathYear <= STORY.end;
     let td = 99;
     if (dies) td = Math.max(tp + .9, yearTime(word.deathYear));
-    else if (BURIAL[word.term]) td = SETTLE_FALL;
     const kind = dies ? KIND.faded : settled ? KIND.settled : KIND.waning;
     const lane = k * 2.39996 + random() * .3, y = .8 + ((k * .618034 + random() * .35) % 1) * 3.6;
     let land = null;
     if (td < 99) {
-      const spot = BURIAL[word.term];
-      if (spot) land = [...spot];
-      else { const a = random() * Math.PI * 2, r = .15 + Math.sqrt(random()) * .75; land = [Math.cos(a) * r, Math.sin(a) * r]; }
+      const a = random() * Math.PI * 2, r = .15 + Math.sqrt(random()) * .75;
+      land = [Math.cos(a) * r, Math.sin(a) * r];
     }
     entries.push({ term: word.term, kind, lane, y, tb, tp, td, land, tl: td < 99 ? td + landingDelay : 99 });
   });
@@ -2417,187 +2507,6 @@ class SandKids {
   }
 }
 
-const UNEARTHED_DURATION=8;
-const SAND_TRAIL_LANDING=7.65;
-// Colours of the dug-up word: gold for the night stage, ink when the work is shown in daylight.
-const UNEARTHED_INK={hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'};
-function setUnearthedInk(day){
-  Object.assign(UNEARTHED_INK,day
-    ?{hint:'#4a3a26',hintAlpha:.5,lit:'#35271a',dim:'#5e4a30',shade:'#f6ecd8',trail:'#3c2b19'}
-    :{hint:'#d8bf91',hintAlpha:.28,lit:'#e7c899',dim:'#bda078',shade:'#3e2d1c',trail:'#e2bc85'});
-}
-const unearthEase=(a,b,value)=>{
-  const t=Math.max(0,Math.min(1,(value-a)/(b-a)));
-  return t*t*(3-2*t);
-};
-
-class UnearthedWord {
-  constructor(canvas,year,{x,z,reduced}){
-    this.canvas=canvas;
-    this.ctx=canvas.getContext('2d');
-    this.year=year;
-    this.x=x;
-    this.z=z;
-    this.reduced=reduced;
-    this.reset();
-  }
-
-  setWord(word){
-    if(!this.ctx||!word||this.word)return;
-    const mask=document.createElement('canvas');
-    mask.width=240;
-    mask.height=124;
-    const ctx=mask.getContext('2d',{willReadFrequently:true});
-    ctx.font='700 88px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText(word.term,120,63);
-    const pixels=ctx.getImageData(0,0,240,124).data;
-    let seed=912;
-    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    this.grains=[];
-    for(let y=1;y<124;y+=2){
-      for(let x=1;x<240;x+=2){
-        if(pixels[(y*240+x)*4+3]<128)continue;
-        this.grains.push({
-          x:(x-120+rand()-.5)/64,z:(y-62+rand()-.5)/81,
-          size:rand(),dx:(rand()-.35)*2.5,dz:(rand()-.5)*1.8,exposure:0
-        });
-      }
-    }
-    if(this.grains.length)this.word=word;
-  }
-
-  reset(){
-    this.state='buried';
-    this.elapsed=0;
-    this.covered=0;
-    this.year.hidden=true;
-    this.canvas.hidden=true;
-    for(const grain of this.grains??[])grain.exposure=0;
-  }
-
-  sweep(x,z,distance){
-    if(!this.word||this.state!=='buried'||distance<=0)return false;
-    const dx=x-this.x,dz=z-this.z;
-    if(Math.abs(dx)>2.45||Math.abs(dz)>1.55)return false;
-    for(const grain of this.grains){
-      if(grain.exposure>=1)continue;
-      const reach=1-unearthEase(.14,.91,Math.hypot(grain.x-dx,grain.z-dz));
-      grain.exposure+=distance*reach*3.3;
-      if(grain.exposure>=1)this.covered++;
-    }
-    if(this.covered<this.grains.length*.63)return false;
-    this.state='playing';
-    return true;
-  }
-
-  render(dt,enabled,width,height,dpr,project,sample,destination=null){
-    const settled=this.word?.phase==='settled';
-    if(!this.word||!enabled||(this.state==='finished'&&!settled)){
-      this.canvas.hidden=true;
-      this.year.hidden=true;
-      return;
-    }
-    if(this.state==='playing'){
-      this.elapsed+=dt;
-      if(this.elapsed>=UNEARTHED_DURATION){
-        this.state='finished';
-        this.elapsed=UNEARTHED_DURATION;
-        if(!settled){
-          this.canvas.hidden=true;
-          this.year.hidden=true;
-          return;
-        }
-      }
-    }
-    const y=sample(this.x,this.z)+.025;
-    const origin=project([this.x,y,this.z]);
-    const right=project([this.x+1,y,this.z]);
-    const front=project([this.x,y,this.z+1]);
-    const up=project([this.x,y+1,this.z]);
-    if(!origin||!right||!front||!up)return;
-    const pixelWidth=Math.round(width*dpr),pixelHeight=Math.round(height*dpr);
-    if(this.canvas.width!==pixelWidth||this.canvas.height!==pixelHeight){
-      this.canvas.width=pixelWidth;
-      this.canvas.height=pixelHeight;
-    }
-    this.canvas.hidden=false;
-    const {ctx}=this;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,width,height);
-    const [ox,oy]=origin;
-    const t=this.elapsed,playing=this.state==='playing';
-    const revealed=this.state!=='buried';
-    const lift=revealed?unearthEase(.08,2.35,t):0;
-    const land=settled?unearthEase(3.8,7.4,t):0;
-    const scatter=this.reduced?0:settled?.22*(unearthEase(2.9,4.7,t)-unearthEase(4.7,7.4,t)):unearthEase(3.45,7.65,t);
-    const fade=settled?1:1-unearthEase(4.65,7.85,t);
-    const rise=this.reduced?0:lift*(1-land);
-    if(!revealed&&this.covered<this.grains.length*.23){
-      ctx.globalAlpha=UNEARTHED_INK.hintAlpha*(1-this.covered/(this.grains.length*.23));
-      ctx.strokeStyle=UNEARTHED_INK.hint;
-      ctx.setLineDash([1,6]);
-      ctx.beginPath();
-      ctx.ellipse(ox,oy,36,13,0,0,Math.PI*2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    const rx=right[0]-ox,ry=right[1]-oy;
-    const zx=(front[0]-ox)*(1-rise)-(up[0]-ox)*rise;
-    const zy=(front[1]-oy)*(1-rise)-(up[1]-oy)*rise;
-    const scale=Math.max(.72,Math.min(1.42,Math.abs(rx)/65));
-    ctx.fillStyle=revealed?UNEARTHED_INK.lit:UNEARTHED_INK.dim;
-    for(const grain of this.grains){
-      const exposed=revealed?Math.max(Math.min(1,grain.exposure),lift):Math.min(1,grain.exposure);
-      if(exposed<.055)continue;
-      const x=grain.x+grain.dx*scatter,z=grain.z+grain.dz*scatter;
-      const px=ox+x*rx+z*zx,py=oy+x*ry+z*zy-rise*20;
-      const size=scale*(.75+grain.size);
-      if(land>0){
-        ctx.fillStyle=UNEARTHED_INK.shade;
-        ctx.globalAlpha=land*(.22+grain.size*.4);
-        ctx.fillRect(px+.8,py+1.5,size,size);
-        ctx.fillStyle=UNEARTHED_INK.lit;
-      }
-      ctx.globalAlpha=exposed*fade*(.26+grain.size*.58)*(.63+.37*lift);
-      ctx.fillRect(px,py,size,size);
-    }
-    if(playing&&destination?.word&&!this.reduced){
-      this.drawSandTrail(destination,t,project,sample);
-    }
-    ctx.globalAlpha=1;
-    this.year.hidden=!playing;
-    if(playing){
-      const [year,label]=t<2.35?[this.word.born,'탄생']:t<4.65?[this.word.peakYear,'정점']:settled?[null,'정착']:[this.word.deathYear,'소멸'];
-      const caption=year?year+' · '+label:label;
-      if(this.year.textContent!==caption)this.year.textContent=caption;
-      this.year.style.left=ox+'px';
-      this.year.style.top=(oy+Math.max(41,70*scale-rise*14))+'px';
-    }
-  }
-
-  drawSandTrail(destination,time,project,sample){
-    const {ctx}=this;
-    ctx.fillStyle=UNEARTHED_INK.trail;
-    for(let i=0;i<24;i++){
-      const delay=(i%8)*.14;
-      const progress=(time-4.68-delay)/(SAND_TRAIL_LANDING-4.68-delay);
-      if(progress<=0||progress>=1)continue;
-      const spread=Math.sin(Math.PI*progress);
-      const x=this.x+(destination.x-this.x)*progress+Math.sin(i*9.1)*(.55-.38*progress);
-      const z=this.z+(destination.z-this.z)*progress+Math.cos(i*4.7)*(.34-.22*progress);
-      const lift=.72*(1-progress)+spread*(.42+(i%5)*.13);
-      const screen=project([x,sample(x,z)+lift,z]);
-      if(!screen)continue;
-      ctx.globalAlpha=unearthEase(0,.14,progress)*(1-unearthEase(.9,1,progress))*(.49+(i%4)*.12);
-      const size=1.1+(i%3)*.46;
-      ctx.fillRect(screen[0],screen[1],size,size);
-    }
-  }
-
-}
-
 // ASCII mirror: the camera image rewritten in neologisms. Dark → empty, mid → · : + = #,
 // bright → the next syllables of the word stream, so the visitor's silhouette reads as words.
 // Frames stay in this browser: drawn to a canvas and discarded, never stored or sent.
@@ -3275,24 +3184,6 @@ function start(){
  if(LOOK.id)document.body.classList.add('quiet-ui',LOOK.id===1?'look-day':'look-dusk');
  const mobile=matchMedia('(max-width:700px)').matches;
  const writing=new SandWriting();
- const discoveryPrompt=document.querySelector('#unearthedPrompt');
- const buriedWords=[
-   {term:'멘붕',scene:new UnearthedWord(
-     document.querySelector('#unearthedGrains'),document.querySelector('#unearthedYear'),
-     {x:-1.85,z:.25,reduced}
-   )},
-   {term:'짱',scene:new UnearthedWord(
-     document.querySelector('#settledGrains'),document.querySelector('#settledYear'),
-     {x:1.65,z:1.5,reduced}
-   )}
- ];
- const [{scene:firstFind},{scene:nextFind}]=buriedWords;
- const nextFindReady=()=>!firstFind.word||firstFind.elapsed>=SAND_TRAIL_LANDING;
- const hasBuriedWord=()=>buriedWords.some(({scene})=>scene.state==='buried');
- function resetDiscoveries(){
-   for(const {scene} of buriedWords)scene.reset();
-   discoveryPrompt.hidden=true;
- }
  const field=new SandField(mobile?128:160),n=field.n;
  let inputSource='pointer',handCamera=null;
  let mode='sweep',width=1,height=1,dpr=1,quality=mobile?1.25:1.7;
@@ -3300,26 +3191,76 @@ function start(){
  let pointer={x:0,z:0,px:0,pz:0,down:false,inside:false,speed:0,lastMove:0,clientX:0,clientY:0,keyboard:false};
  // Sound: synthesised live; starts on the first touch or key (browsers allow audio only after a gesture).
  const sound=new SandSound(),soundButton=document.querySelector('#soundButton');
+ const openingScore=document.querySelector('#openingScore');
+ const openingSound=document.querySelector('#openingSound');
+ let scoreEnabled=false,scoreStarting=false;
  let soundOff=false;try{soundOff=localStorage.getItem(SOUND_KEY)==='off';}catch{}
- const showSound=()=>{soundButton.textContent=soundOff?'소리 켜기':'소리 끄기';soundButton.setAttribute('aria-pressed',String(!soundOff));};
- const setSound=off=>{soundOff=off;sound.setMuted(off);try{localStorage.setItem(SOUND_KEY,off?'off':'on');}catch{}showSound();};
+ function showSound(){
+   soundButton.textContent=soundOff?'소리 켜기':'소리 끄기';
+   soundButton.setAttribute('aria-pressed',String(!soundOff));
+   const active=scoreEnabled&&!soundOff;
+   openingSound.textContent=active?'음악 끄기':'음악 켜기';
+   openingSound.setAttribute('aria-pressed',String(active));
+ }
+ function setSound(off){
+   soundOff=off;sound.setMuted(off);
+   try{localStorage.setItem(SOUND_KEY,off?'off':'on');}catch{}
+   if(off)openingScore.pause();
+   showSound();
+ }
+ function syncOpeningScore(forceSeek=false){
+   if(!opening.active||!scoreEnabled||soundOff||document.hidden){
+     openingScore.pause();
+     return;
+   }
+   const time=opening.elapsed+kidStoryTime;
+   const end=31+(reduced?0:kidStoryLength);
+   const fade=Math.min(1,Math.max(0,(end-time)/2.6));
+   openingScore.volume=.64*fade;
+   if(forceSeek||Math.abs(openingScore.currentTime-time)>.7)openingScore.currentTime=time;
+   if(openingScore.paused&&!scoreStarting){
+     scoreStarting=true;
+     openingScore.play().catch(()=>{
+       scoreEnabled=false;
+       showSound();
+     }).finally(()=>{scoreStarting=false;});
+   }
+ }
  sound.setMuted(soundOff);showSound();
  for(const type of ['pointerdown','keydown','touchstart'])addEventListener(type,()=>sound.enable(),{capture:true,passive:true});
  soundButton.onclick=()=>setSound(!soundOff);
+ openingSound.onclick=()=>{
+   scoreEnabled=!(scoreEnabled&&!soundOff);
+   if(scoreEnabled)setSound(false);
+   showSound();
+   syncOpeningScore(true);
+ };
  let soundOpeningT=0;
  let pointerId=null,hidden=document.hidden,accumulator=0,last=performance.now(),elapsed=0,burstIndex=0,lastBurst=-10,frames=0,frameTime=0,statsTime=0,resetting=false;
  const bursts=new Float32Array(48),directions=new Float32Array(24);for(let i=0;i<12;i++)bursts[i*4+2]=-100;
  function program(vs,fs){const p=gl.createProgram();for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
  const surface=program(surfaceVertex,surfaceFragment),grain=program(grainVertex,grainFragment);
- const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uDpr','uCapsule','uCapsuleGlow','uOpening','uLook','uHaze'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const locations=p=>Object.fromEntries(['uHeight','uGrid','uView','uProjection','uEye','uBrush','uRadius','uActive','uBursts[0]','uDirections[0]','uTime','uWindTime','uDpr','uCapsule','uCapsuleGlow','uOpening','uLook','uHaze','uFootprintCount','uFootprints[0]'].map(k=>[k,gl.getUniformLocation(p,k)]));
  const su=locations(surface),gu=locations(grain);
  const opening=new CinematicOpening(gl,program,mobile);
  // 모래 아이들: they rise out of the sand when the opening lands and live on the field from then on.
  const kids=new SandKids(gl,program,{mobile});
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,n,n,0,gl.RG,gl.FLOAT,field.renderHeights());
  function attribute(p,data,size){const vao=gl.createVertexArray();gl.bindVertexArray(vao);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,0,0);return vao;}
- const vertices=new Float32Array(n*n*2);let k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){vertices[k++]=(i/(n-1)-.5)*SIZE;vertices[k++]=(j/(n-1)-.5)*SIZE;}
- const indices=new Uint16Array((n-1)*(n-1)*6);k=0;for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i;for(const index of [a,a+n,a+1,a+1,a+n,a+n+1])indices[k++]=index;}
+ // Keep every simulation vertex, then extend its grid with wider cells toward the horizon.
+ const outerDunes=[7.32,7.72,8.22,8.85,9.65,10.66,11.94,13.57,15.64,18.28,21.63,25.89,31.3,38.16,46.87,57.93,72,88];
+ const axis=[...outerDunes.map(value=>-value).reverse(),
+   ...Array.from({length:n},(_,i)=>(i/(n-1)-.5)*SIZE),...outerDunes];
+ const side=axis.length;
+ const vertices=new Float32Array(side*side*2);
+ let k=0;
+ for(const z of axis)for(const x of axis){vertices[k++]=x;vertices[k++]=z;}
+ const indices=new Uint16Array((side-1)*(side-1)*6);
+ k=0;
+ for(let j=0;j<side-1;j++)for(let i=0;i<side-1;i++){
+   const a=j*side+i;
+   for(const index of [a,a+side,a+1,a+1,a+side,a+side+1])indices[k++]=index;
+ }
  const surfaceVAO=attribute(surface,vertices,2);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
  const grainCount=mobile?65000:155000;const points=new Float32Array(grainCount*3);let seed=1024;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}for(let i=0;i<grainCount;i++){points[i*3]=(random()-.5)*SIZE;points[i*3+1]=random();points[i*3+2]=(random()-.5)*SIZE;}
  const grainVAO=attribute(grain,points,3);gl.bindVertexArray(null);
@@ -3328,10 +3269,10 @@ function start(){
  // Stage 4.1: visitor capsules join the analysed words as newborn words.
  const plants=new PlantStore();let baseWords=[],wordsDirty=false;
  function refreshWords(){const all=[...baseWords,...plantedAsWords(plants.items)];if(capsule.engaged){wordsDirty=true;return;}capsule.setWords(all);capsuleWords=all.length;wordsDirty=false;}
- opening.setDayLook(LOOK.id===1);opening.setSky(LOOK.clear);setUnearthedInk(LOOK.id===1);
- loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);for(const {term,scene} of buriedWords)scene.setWord(words.find(word=>word.term===term));refreshWords();});
+ opening.setDayLook(LOOK.id===1);opening.setSky(LOOK.clear);
+ loadWords().then(words=>{baseWords=words;opening.setWords(words);mirror.setWords([...words.map(w=>w.term),...plants.items.map(r=>r.term).filter(t=>t!=='손글씨')]);refreshWords();});
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.043,.047,.046,1);
- function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;eye=(aspect<.8?[0,12.8,15.5]:[0,9,11.5]).map(v=>v*(LOOK.id?.76:1));}
+ function resize(){width=canvas.clientWidth;height=canvas.clientHeight;aspect=width/height;dpr=Math.min(devicePixelRatio||1,quality);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);fov=aspect<.8?1.02:.74;target=[0,0,0];eye=(aspect<.8?[0,12.8,15.5]:[0,9,11.5]).map(v=>v*(LOOK.id?.76:1));}
  addEventListener('resize',resize);resize();
  function world(clientX,clientY){const rect=canvas.getBoundingClientRect();const r=ray((clientX-rect.left)/width*2-1,1-(clientY-rect.top)/height*2,eye,target,fov,aspect);let t=-eye[1]/r[1];for(let i=0;i<5;i++)t=(field.sample(eye[0]+r[0]*t,eye[2]+r[2]*t)-eye[1])/r[1];return {x:eye[0]+r[0]*t,z:eye[2]+r[2]*t};}
  function updatePointer(e){if(opening.active)return;if(handCamera?.state==='running'||handCamera?.state==='starting')return;pointer.keyboard=false;const p=world(e.clientX,e.clientY),now=performance.now();const delta=(now-pointer.lastMove)/1000;pointer.speed=delta>0&&delta<.15?Math.min(20,Math.hypot(p.x-pointer.x,p.z-pointer.z)/delta):0;pointer.x=p.x;pointer.z=p.z;pointer.inside=Math.hypot(p.x/6.4,p.z/5.3)<.97;pointer.lastMove=now;pointer.clientX=e.clientX;pointer.clientY=e.clientY;}
@@ -3349,20 +3290,15 @@ function start(){
    if(pointerId!==null&&e.pointerId!==pointerId)return;updatePointer(e);});
  function release(){writing.end(performance.now());pointer.down=false;pointer.speed=0;pointerId=null;document.body.classList.remove('working');}
  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});addEventListener('blur',release);
- function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'모래 위의 희미한 자리를 여러 번 쓸어보세요':'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
+ function setMode(next){mode=next;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));document.querySelector('#guidance').textContent=({sweep:'누른 채 움직여 모래를 쓸어보세요',gather:'한곳을 누르고 있으면 모래가 모여듭니다',draw:'모래에 손글씨를 쓰고 잠시 멈춰보세요'})[mode];}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopHandsForPointer();setMode(b.dataset.mode);});
- function reset(){if(capsule.engaged)return;resetDiscoveries();clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
+ function reset(){if(capsule.engaged)return;clearGhost();showPoster(null);clearWritingReplay();setMode(mode);writing.clear();field.clearEngraving();resetting=true;release();status.textContent='모래가 다시 고르게 놓입니다';setTimeout(()=>{field.reset();restoreBurialMounds();bursts.fill(0);for(let i=0;i<12;i++)bursts[i*4+2]=-100;resetting=false;status.textContent=handCamera?.state==='running'?'손으로 참여 중':'순간의 지형 · 4단계 연구';},500);}
  document.querySelector('#reset').onclick=reset;
- document.querySelector('#unearthedWrite').onclick=()=>{
-   release();
-   setMode('draw');
-   canvas.focus({preventScroll:true});
- };
  const help=document.querySelector('#help'),helpButton=document.querySelector('#helpButton');function toggleHelp(open){help.hidden=!open;helpButton.setAttribute('aria-expanded',String(open));release();if(open)document.querySelector('#closeHelp').focus();else helpButton.focus();}helpButton.onclick=()=>toggleHelp(help.hidden);document.querySelector('#closeHelp').onclick=()=>toggleHelp(false);
  document.querySelector('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='브라우저 메뉴에서 전체 화면을 선택해주세요';}};
  document.addEventListener('fullscreenchange',()=>document.querySelector('#fullscreen').textContent=document.fullscreenElement?'전체 화면 나가기':'전체 화면');
  addEventListener('keydown',e=>{if(document.querySelector('#cameraConsent').open||composer.open||document.querySelector('#posterPreview').open)return;
-   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){setSound(!soundOff);return;}
+   if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){if(opening.active){openingSound.click();}else{setSound(!soundOff);}return;}
    if(opening.active){
      if(e.key==='Escape'){e.preventDefault();finishOpening();}
      else if(e.key.toLowerCase()==='r'&&!e.repeat){e.preventDefault();playOpening();}
@@ -3391,7 +3327,7 @@ function start(){
    if(e.key.startsWith('Arrow')){e.preventDefault();pointer.keyboard=true;pointer.inside=true;const dx=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0,dz=e.key==='ArrowUp'?-.12:e.key==='ArrowDown'?.12:0;pointer.x=Math.max(-5,Math.min(5,pointer.x+dx));pointer.z=Math.max(-4,Math.min(4,pointer.z+dz));pointer.speed=2;pointer.lastMove=performance.now();}
    if(e.code==='Space'){e.preventDefault();pointer.keyboard=true;pointer.inside=true;if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}pointer.down=true;document.querySelector('#arrival').style.display='none';}
  });addEventListener('keyup',e=>{if(e.code==='Space')release();});
- document.addEventListener('visibilitychange',()=>{hidden=document.hidden;if(hidden&&handCamera?.state!=='off')handCamera?.stop('카메라를 껐어요. 돌아오면 다시 켜주세요.');release();last=performance.now();accumulator=0;});
+ document.addEventListener('visibilitychange',()=>{hidden=document.hidden;if(hidden)openingScore.pause();if(hidden&&handCamera?.state!=='off')handCamera?.stop('카메라를 껐어요. 돌아오면 다시 켜주세요.');release();last=performance.now();accumulator=0;});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hidden=true;finishOpening();handCamera?.stop();release();fail('그래픽 연결이 중단됐습니다. 다시 열기를 눌러 복구해주세요.');});
 
  const cameraButton=document.querySelector('#cameraButton'),consent=document.querySelector('#cameraConsent');
@@ -3437,7 +3373,7 @@ function start(){
    if(!wasActive||previousMode!==mode){pointer.px=x;pointer.pz=z;}
    document.body.classList.toggle('working',pointer.down);
    document.querySelector('#arrival').style.display='none';
-   document.querySelector('#guidance').textContent=({sweep:nextFind.word&&nextFindReady()&&nextFind.state==='buried'?'모래알이 내려앉은 곳을 쓸어보세요':hasBuriedWord()?'손바닥으로 희미한 자리를 여러 번 쓸어보세요':'펼친 손바닥으로 천천히 쓸어보세요',gather:'주먹을 쥔 자리에 모래가 모여듭니다',draw:'검지 끝으로 선을 그려보세요'})[mode];
+   document.querySelector('#guidance').textContent=({sweep:'펼친 손바닥으로 천천히 쓸어보세요',gather:'주먹을 쥔 자리에 모래가 모여듭니다',draw:'검지 끝으로 선을 그려보세요'})[mode];
    status.textContent=pointer.inside?({sweep:'손바닥 · 쓸기',gather:'주먹 · 모으기',draw:'검지 · 새기기'})[mode]:'손을 화면 중앙 쪽으로 움직여주세요';
  }});
 
@@ -3744,12 +3680,6 @@ function start(){
        field.brush(x,z,mode,pointer.speed,dt/steps);
        if(mode==='sweep'){
          uncoverWriting(x,z,Math.min(distance/steps,.18));
-         for(const {scene} of buriedWords){
-           if(scene===nextFind&&!nextFindReady())continue;
-           if(scene.sweep(x,z,Math.min(distance/steps,.18))){
-             document.querySelector('#guidance').textContent='모래 아래에 남아 있던 말';
-           }
-         }
        }
      }
    }
@@ -3760,51 +3690,154 @@ function start(){
  const introSkip=document.querySelector('#openingSkip');
  const introUI=document.querySelectorAll('header,footer');
  const openingYear=document.querySelector('#openingYear');
+ const invitation=document.querySelector('#openingInvitation');
+ const kidStoryLength=11;
+ const kidStoryWalks=[
+   {start:1.55,end:5.45,from:[-.96,.34],to:[-.09,1.72],steps:5},
+   {start:5.0,end:8.55,from:[.96,.11],to:[.89,1.37],steps:4}
+ ];
+ const footprintUniforms=new Float32Array(13*4);
+ let kidStoryTime=0;
+ const storyEase=(start,end,t)=>{
+   const u=Math.max(0,Math.min(1,(t-start)/(end-start)));
+   return u*u*(3-2*u);
+ };
+ function storyWalkProgress(walk,t){
+   return storyEase(walk.start,walk.end,t);
+ }
+ function poseNewbornKids(t){
+   kids.world.visible=true;
+   const sceneTime=t-2.2;
+   for(let i=0;i<2;i++){
+     const k=kids.world.kids[i];
+     const walk=kidStoryWalks[i];
+     const progress=storyWalkProgress(walk,sceneTime);
+     const lift=storyEase(.35+i*.64,2.25+i*.67,t);
+     const heading=Math.atan2(walk.to[1]-walk.from[1],walk.to[0]-walk.from[0]);
+     const rest=Math.atan2(1.05-walk.to[1],.53-walk.to[0]);
+     const turn=Math.atan2(Math.sin(rest-heading),Math.cos(rest-heading));
+     const glance=storyEase(walk.end,walk.end+.85,sceneTime);
+     k.x=walk.from[0]+(walk.to[0]-walk.from[0])*progress;
+     k.z=walk.from[1]+(walk.to[1]-walk.from[1])*progress;
+     k.h=heading+turn*glance;
+     k.wait=0;
+     k.rise=lift;
+     k.walk=storyEase(walk.start,walk.start+.46,sceneTime)*(1-storyEase(walk.end-.42,walk.end,sceneTime));
+     k.crouch=.55*lift*(1-lift)+.24*glance*(1-storyEase(9.3,10.4,sceneTime));
+     k.ph=progress*walk.steps*Math.PI;
+     k.arm=-.35+.13*Math.sin(k.ph)*k.walk;
+   }
+ }
+ function setStoryFootprints(t){
+   let offset=0;
+   kidStoryWalks.forEach((walk,i)=>{
+     const count=storyWalkProgress(walk,t)*walk.steps;
+     const dx=walk.to[0]-walk.from[0],dz=walk.to[1]-walk.from[1];
+     const heading=Math.atan2(dz,dx);
+     for(let step=0;step<walk.steps;step++){
+       const u=(step+.58)/walk.steps;
+       const side=(step%2===0?-1:1)*.084;
+       const x=walk.from[0]+dx*u-Math.sin(heading)*side;
+       const z=walk.from[1]+dz*u+Math.cos(heading)*side;
+       const visible=storyEase(step+.45,step+.84,count);
+       const worn=i===0?storyEase(4.75+step*.19,6.8+step*.23,t)*.67:0;
+       const depth=visible*(1-worn)*(1-storyEase(10.45,11,t));
+       if(depth<=0)continue;
+       footprintUniforms[offset++]=x;
+       footprintUniforms[offset++]=z;
+       footprintUniforms[offset++]=heading+(step%2===0?-.15:.15);
+       footprintUniforms[offset++]=depth;
+     }
+   });
+   gl.uniform1i(su.uFootprintCount,offset/4);
+   if(offset)gl.uniform4fv(su['uFootprints[0]'],footprintUniforms.subarray(0,offset));
+ }
+ function drawKidStory(t){
+   const focus=storyEase(.65,3.05,t)*(1-storyEase(8.7,10.8,t))*.35;
+   const shotTarget=[target[0],target[1],target[2]+.43*focus/.35];
+   const shotEye=eye.map((value,i)=>value+(shotTarget[i]-value)*focus);
+   const v=view(shotEye,shotTarget),projection=perspective(fov,aspect,.1,100);
+   lastVP=capMul(projection,v);
+   gl.activeTexture(gl.TEXTURE0);
+   gl.bindTexture(gl.TEXTURE_2D,texture);
+   gl.clearColor(...LOOK.clear,1);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   uniforms(surface,su,v,projection);
+   gl.uniform1f(su.uOpening,-1);
+   gl.uniform1f(su.uWindTime,t);
+   setStoryFootprints(t);
+   gl.uniform1f(su.uLook,LOOK.id);
+   gl.uniform3fv(su.uHaze,LOOK.haze);
+   gl.uniform3fv(su.uEye,shotEye);
+   gl.uniform1f(su.uActive,0);
+   gl.uniform4f(su.uCapsule,0,0,1,0);
+   gl.uniform4f(su.uCapsuleGlow,0,0,1,0);
+   gl.bindVertexArray(surfaceVAO);
+   gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+   drawGrains(v,projection,-1,t+storyEase(4.5,6.8,t)*2.6,Math.ceil(grainCount*.24));
+   poseNewbornKids(t+2.2);
+   const breeze=storyEase(4.3,5.2,t)*(1-storyEase(6.45,7.15,t));
+   sound.update({opening:null,wind:breeze*.46});
+   kids.draw(v,projection,n,canvas.height,fov);
+   invitation.hidden=t<8.95;
+   invitation.style.opacity=storyEase(8.95,9.7,t).toFixed(3);
+ }
  // The year runs with the data (1990→2026).
  function storyText(t){
    const yearAlpha=Math.min(1,Math.max(0,(t-8.2)/.8))*(1-Math.min(1,Math.max(0,(t-21.3)/1.1)));
    openingYear.hidden=yearAlpha<=0;
    if(yearAlpha>0){const y=String(storyYear(t));if(openingYear.textContent!==y)openingYear.textContent=y;openingYear.style.opacity=yearAlpha.toFixed(3);}
  }
- function finishOpening(){
+ function finishOpening(keepStoryPoses=false){
    opening.stop();
-   kids.emerge();
+   openingScore.pause();
+   openingSound.hidden=true;
+   document.body.classList.remove('opening-daylight');
+   if(keepStoryPoses===true){
+     kids.world.kids.slice(2).forEach(k=>{k.wait=k.delay;});
+   }else kids.emerge();
    openingYear.hidden=true;
+   invitation.hidden=true;
    document.body.classList.remove('opening-active');
    document.body.classList.add('opening-landed');
    introUI.forEach(element=>{element.inert=false;});
    introSkip.hidden=true;
    if(document.activeElement===introSkip)canvas.focus({preventScroll:true});
  }
- function playOpening(){
-   soundOpeningT=0;
+ function playOpening(from=0){
+   soundOpeningT=from;
+   kidStoryTime=0;
    kids.hide();
    opening.setVisitors(plants.items);
-   try{opening.start();}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
+   try{opening.start();opening.elapsed=from;opening.clock=from;}catch(error){console.error('Opening unavailable',error);finishOpening();return;}
    if(!help.hidden)toggleHelp(false);
-   resetDiscoveries();clearWritingReplay();setMode(mode);
+   clearWritingReplay();setMode(mode);
    stopHandsForPointer();release();pointer.inside=false;
    document.body.classList.remove('quiet','opening-landed');
    document.body.classList.add('opening-active');
    introUI.forEach(element=>{element.inert=true;});
    introSkip.hidden=false;
+   openingSound.hidden=false;
+   syncOpeningScore(true);
    last=performance.now();
  }
  introSkip.onclick=finishOpening;
- function drawGrains(v,projection,openingTime){
+ function drawGrains(v,projection,openingTime,windTime=elapsed,pointCount=grainCount){
    uniforms(grain,gu,v,projection);
    gl.uniform4fv(gu['uBursts[0]'],bursts);
    gl.uniform2fv(gu['uDirections[0]'],directions);
    gl.uniform1f(gu.uTime,elapsed);
+   gl.uniform1f(gu.uWindTime,reduced?-1:windTime);
    gl.uniform1f(gu.uDpr,dpr);
    gl.uniform1f(gu.uOpening,openingTime);
    gl.bindVertexArray(grainVAO);gl.enable(gl.BLEND);
    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   gl.drawArrays(gl.POINTS,0,grainCount);
+   gl.drawArrays(gl.POINTS,0,pointCount);
    gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);
  }
  function drawOpening(){
    const t=opening.elapsed;
+   document.body.classList.toggle('opening-daylight',t>27.8);
    const deaths=opening.story?.deaths;
    if(t>soundOpeningT){const n=Math.min(3,deathsBetween(deaths,soundOpeningT,t));for(let i=0;i<n;i++)sound.crumble();}
    soundOpeningT=t;sound.update({opening:t,deaths});
@@ -3817,7 +3850,9 @@ function start(){
    gl.bindTexture(gl.TEXTURE_2D,texture);
    if(t>=12.1){
      uniforms(surface,su,v,projection);
+     gl.uniform1i(su.uFootprintCount,0);
      gl.uniform1f(su.uOpening,t);
+     gl.uniform1f(su.uWindTime,reduced?-1:elapsed);
      gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);
      gl.uniform3fv(su.uEye,shot.eye);
      gl.uniform1f(su.uActive,0);
@@ -3827,19 +3862,33 @@ function start(){
      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
      if(t>=24.2)drawGrains(v,projection,t);
    }
+   if(!reduced&&t>=28.8){
+     poseNewbornKids(t-28.8);
+     kids.draw(v,projection,n,canvas.height,shot.fov);
+   }
    opening.draw(shot,v,projection,n,canvas.height);
    storyText(t);
  }
  canvas.addEventListener('pointerdown',()=>{if(!opening.active)document.body.classList.remove('opening-landed');});
  addEventListener('keydown',e=>{if(!opening.active&&['1','2','3','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))document.body.classList.remove('opening-landed');});
  document.querySelector('footer').addEventListener('click',()=>document.body.classList.remove('opening-landed'));
- const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},get kids(){return kids.world.kids.map(k=>({x:+k.x.toFixed(2),z:+k.z.toFixed(2),state:k.state,rise:+k.rise.toFixed(2)}))},plants,get discovery(){return buriedWords[0].scene.state},get discoveries(){return Object.fromEntries(buriedWords.map(({term,scene})=>[term,scene.state]))},get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
+ const diagnostics={renderer:'WebGL2',grid:n,grains:grainCount,fps:0,quality:quality,sample:(x,z)=>field.sample(x,z),get energy(){return field.velocity.reduce((s,v)=>s+v*v,0)},get mode(){return mode},get active(){return pointer.down},get input(){return inputSource},get camera(){return handCamera?.state},get cameraError(){return handCamera?.lastError},capsule,get words(){return capsuleWords},get opening(){return {active:opening.active,seconds:opening.elapsed}},get kids(){return kids.world.kids.map(k=>({x:+k.x.toFixed(2),z:+k.z.toFixed(2),state:k.state,rise:+k.rise.toFixed(2)}))},plants,get plantState(){return plant.state},plantSeek(t){if(plant.state==='animating')plant.t=t;return plant.t}};window.sandStudy=diagnostics;
  function frame(now){requestAnimationFrame(frame);if(hidden)return;
    const wallDelta=Math.max(0,(now-last)/1000);last=now;
    if(opening.active){
      idle.touch(performance.now());
-     if(!opening.advance(wallDelta)){drawOpening();return;}
-     finishOpening();
+     if(!opening.advance(wallDelta)){syncOpeningScore();drawOpening();return;}
+     if(!reduced&&kidStoryTime<kidStoryLength){
+       syncOpeningScore();
+       drawKidStory(kidStoryTime);
+       kidStoryTime+=wallDelta;
+       return;
+     }
+     if(!reduced){
+       drawKidStory(kidStoryLength);
+       setMode('draw');
+     }
+     finishOpening(!reduced);
    }
    const dt=Math.min(wallDelta,.05);elapsed+=dt;accumulator+=dt;
    if(inputSource==='hand'&&now-pointer.lastMove>220)release();
@@ -3850,14 +3899,21 @@ function start(){
    updateIdle(now,Math.min(wallDelta,.25));
    sound.update({opening:null,sweep:pointer.down&&pointer.inside&&plant.state==='idle'&&!capsule.engaged?pointer.speed:0,drawing:mode==='draw',wind:windPower});
    if(!pointer.down){pointer.px=pointer.x;pointer.pz=pointer.z;}
-   if(!reduced&&!pointer.down){eye[0]=Math.sin(elapsed*.055)*.10;}
+   // Hold the same view for rendering and ray casting throughout an interaction.
+   const steady=reduced||pointer.down||pointer.inside||['starting','running'].includes(handCamera?.state)
+     ||capsule.engaged||plant.state!=='idle'||composer.open;
+   if(!steady){
+     const ease=1-Math.exp(-dt*1.25);
+     eye[0]+=(Math.sin(elapsed*.15)*.18-eye[0])*ease;
+     target[0]+=(Math.sin(elapsed*.15)*.07-target[0])*ease;
+   }
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,n,n,gl.RG,gl.FLOAT,field.renderHeights());
    capsule.update(dt,elapsed);capsuleStatus();const planting=updatePlanting(dt),garden=plantScene(planting);
    for(let i=0;i<2;i++)parallax[i]+=(parallaxTarget[i]-parallax[i])*Math.min(1,dt*1.2);
    const cam=capsule.camera(eye,target,parallax),shadow=capsule.shadowUniforms();
    if(planting){const f=planting.focus,k=planting.env;cam.eye=cam.eye.map((v,i)=>v+([f[0]-.35,f[1]+1.75,f[2]+2.9][i]-v)*.82*k);cam.target=cam.target.map((v,i)=>v+([f[0],f[1]+.3,f[2]][i]-v)*k);}
    gl.clearColor(...LOOK.clear,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const v=view(cam.eye,cam.target),projection=perspective(fov,aspect,.1,100);lastVP=capMul(projection,v);
-   uniforms(surface,su,v,projection);gl.uniform1f(su.uOpening,-1);gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+   uniforms(surface,su,v,projection);gl.uniform1i(su.uFootprintCount,0);gl.uniform1f(su.uOpening,-1);gl.uniform1f(su.uWindTime,reduced?-1:elapsed);gl.uniform1f(su.uLook,LOOK.id);gl.uniform3fv(su.uHaze,LOOK.haze);gl.uniform3fv(su.uEye,cam.eye);gl.uniform2f(su.uBrush,pointer.x,pointer.z);gl.uniform1f(su.uRadius,plant.state==='placing'?.42:mode==='draw'?.21:mode==='gather'?.7:.84);gl.uniform1f(su.uActive,pointer.inside&&!capsule.engaged&&plant.state!=='animating'?(plant.state==='placing'?1.1:.5):0);gl.uniform4fv(su.uCapsule,shadow.capsule);gl.uniform4fv(su.uCapsuleGlow,shadow.glow);gl.bindVertexArray(surfaceVAO);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
    capsule.drawOpaque(v,projection,cam.eye);capsule.drawMinisOpaque(v,projection,cam.eye,garden.minis);if(planting?.light)capsule.drawLights(v,projection,[planting.light],{halo:false});
    drawGrains(v,projection,-1);
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -3865,24 +3921,8 @@ function start(){
    kids.draw(v,projection,n,canvas.height,fov);
    capsule.drawTransparent(v,projection,cam.eye,{time:elapsed,dpr});capsule.drawMinisGlass(v,projection,cam.eye,garden.minis);capsule.drawLights(v,projection,garden.markers,{core:false,through:true});if(planting?.light)capsule.drawLights(v,projection,[planting.light],{core:false});updateCapsuleLabel();animateWritingTransfer();
    drawWind(Math.min(wallDelta,.25),now);
-   const discoverable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!posterDialogOpen()&&!resetting;
-   renderWritingReplay(now,discoverable&&mode!=='draw');
-   const trailInFlight=!nextFindReady();
-   for(const {scene} of buriedWords){
-     const previous=scene.state,before=scene.elapsed;
-     scene.render(wallDelta,discoverable&&(scene!==nextFind||nextFindReady()),width,height,dpr,capProjectScreen,
-       (x,z)=>field.sample(x,z),scene===firstFind?nextFind:null);
-     if(scene===firstFind&&trailInFlight&&nextFindReady()&&nextFind.word){
-       for(let i=0;i<10;i++)field.brush(nextFind.x,nextFind.z,'gather');
-       document.querySelector('#guidance').textContent='모래알이 내려앉은 곳을 쓸어보세요';
-     }
-     if(previous==='playing'&&scene.state==='finished')setMode(mode);
-     if(previous==='buried'&&scene.state==='playing')sound.reveal();
-     if(scene.state==='playing'&&before<4.65&&scene.elapsed>=4.65){if(scene.word?.phase==='settled')sound.settle();else sound.scatter();}
-   }
-   discoveryPrompt.hidden=!discoverable||mode==='draw'
-     ||buriedWords.some(({scene})=>scene.state==='playing')
-     ||nextFind.state!=='finished'&&(nextFind.word||firstFind.state!=='finished');
+   const writingReplayAvailable=!capsule.engaged&&plant.state==='idle'&&help.hidden&&!composer.open&&!consent.open&&!posterDialogOpen()&&!resetting;
+   renderWritingReplay(now,writingReplayAvailable&&mode!=='draw');
    frames++;frameTime+=dt;if(now-statsTime>2500){const fps=frames/frameTime;diagnostics.fps=Math.round(fps);diagnostics.quality=quality;if(fps<35&&quality>1&&elapsed>5){quality=Math.max(1,quality-.25);resize();}frames=0;frameTime=0;statsTime=now;}
  }
 
@@ -3901,7 +3941,7 @@ function start(){
    ghost=null;ghostYear.hidden=true;
  }
  function spawnGhost(now){
-   const avoid=[[BIG_CAPSULE[0],BIG_CAPSULE[1],1.7],...plants.items.map(r=>[r.x,r.z,1.1]),...buriedWords.map(({scene})=>[scene.x,scene.z,2.1])];
+   const avoid=[[BIG_CAPSULE[0],BIG_CAPSULE[1],1.7],...plants.items.map(r=>[r.x,r.z,1.1])];
    const pick=pickApparition(baseWords,Math.random,avoid,ghostRecent);
    if(!pick)return;
    ghost={...pick,cells:ghostCells(pick.word.term,canvasMask,pick.x,pick.z,n),t:0};
@@ -3924,7 +3964,7 @@ function start(){
    // One clock for every idle decision: input handlers stamp performance.now() too.
    const now=performance.now();
    if(pointer.lastMove>seenMove){seenMove=pointer.lastMove;idle.touch(now);}
-   const busy=plant.state==='animating'||buriedWords.some(({scene})=>scene.state==='playing')||pointer.down||resetting||exhibitResetting||posterDialogOpen();
+   const busy=plant.state==='animating'||pointer.down||resetting||exhibitResetting||posterDialogOpen();
    if(busy)idle.touch(now);
    const phase=idle.phase(now),target=phase==='awake'?0:idle.windStrength(now);
    windPower+=(target-windPower)*Math.min(1,dt*(target>windPower?.9:3.5));
@@ -4024,7 +4064,7 @@ function start(){
  });
  addEventListener('resize',clearWritingReplay);
  restoreBurialMounds();
- playOpening();
+ playOpening(new URLSearchParams(location.search).has('transition')?23.8:0);
  requestAnimationFrame(frame);
 }
 
